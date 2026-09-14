@@ -2,7 +2,6 @@
 	"extends": "../../tsconfig.base.json",
 	"compilerOptions": {
 		"outDir": "build",
-		"rootDir": "src",
 		"module": "esnext",
 		"moduleResolution": "bundler",
 		"composite": true,
@@ -12,6 +11,6 @@
 			"@/*": ["./src/*"]
 		}
 	},
-	"include": ["src"],
+	"include": ["src", "tests"],
 	"exclude": ["node_modules", "build", "scripts"]
 }

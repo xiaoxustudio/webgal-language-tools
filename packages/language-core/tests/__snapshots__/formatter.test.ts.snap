@@ -1,0 +1,304 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`格式化真实语料快照（example/game/scene） > formatText: demo_animation.txt 1`] = `
+"bgm: s_Title.mp3 -volume=80 -enter=3000;
+unlockBgm: s_Title.mp3 -name=ようこそ;
+intro: ■初めに| このデモゲームで使用している画像素材は、AI生成画像です;
+intro: ■クレジット| 「VOICEVOX:小夜/SAYO」;
+intro: まばたき、口パクのアニメーションテストです;
+changeBg: bg.webp;
+changeFigure: 1/open_mouth.webp -left -next -id=test1 -animationFlag=on -eyesOpen=1/open_eyes.webp -eyesClose=1/closed_eyes.webp -mouthOpen=1/open_mouth.webp -mouthHalfOpen=1/halfopen_mouth.webp -mouthClose=1/closed_mouth.webp;
+WebGAL: こんにちは -001_小夜SAYO（ノーマル）_こんにちは。.wav -fontSize=default -animationFlag=on -figureId=test1;
+WebGALは、かつてないまったく新しいビジュアルノベルエンジンです。 -003_小夜SAYO（ノーマル）_ウェブギャルは、か….wav -fontSize=default -animationFlag=on -figureId=test1;
+changeFigure: 2/open_mouth.webp -next -id=test2 -animationFlag=on -eyesOpen=2/open_eyes.webp -eyesClose=2/closed_eyes.webp -mouthOpen=2/open_mouth.webp -mouthHalfOpen=2/halfopen_mouth.webp -mouthClose=2/closed_mouth.webp;
+WebGAL2: WebGALへようこそ -002_小夜SAYO（ノーマル）_ウェブギャルへよう….wav -fontSize=large -right -animationFlag=on;
+Web技術を使用して開発されたエンジンであるため、ウェブページで優れたパフォーマンスを発揮します。 -004_小夜SAYO（ノーマル）_Web技術を使用し….wav -fontSize=default -right -animationFlag=on -figureId=test2;
+changeFigure: 3/open_mouth.webp -right -next -id=test3 -animationFlag=on -eyesOpen=3/open_eyes.webp -eyesClose=3/closed_eyes.webp -mouthOpen=3/open_mouth.webp -mouthHalfOpen=3/halfopen_mouth.webp -mouthClose=3/closed_mouth.webp;
+WebGAL3: この機能のおかげで、ウェブサイト上に公開すると、プレイヤーはリンクを押すだけで -005_小夜SAYO（ノーマル）_この機能のおかげで….wav -fontSize=default -id -figureId=test3;
+いつでも、どこでも、ウェブサイト上でゲームをプレイすることができます！ -006_小夜SAYO（ノーマル）_いつでも、どこでも….wav -fontSize=default -id -figureId=test3;
+changeFigure: -id=test1;
+changeFigure: -id=test2;
+changeFigure: -id=test3;
+choose: 简体中文:demo_zh_cn.txt|日本語:demo_ja.txt|English:demo_en.txt;
+"
+`;
+
+exports[`格式化真实语料快照（example/game/scene） > formatText: demo_changeConfig.txt 1`] = `
+"webgal: 我会修改标题 -hold;
+setVar: Game_name=WebGal_Change - global;
+webgal: 游戏标题已经被我修改为{Game_name} -hold;
+webgal: 我会修改游戏背景 -hold;
+setVar: Title_img=bg.webp - global;
+webgal: 游戏背景已经被我修改为{Title_img} -hold;
+webgal: 获取Debug值：{Debug} -hold;
+setVar: GameNum=15 - global;
+webgal: 获取并修改GameNum的值：{GameNum} -hold;
+setVar: GameNum_Double=GameNum_Double + 5;
+webgal: 获取GameNum_Double的值，但我不会修改它原本的值：{GameNum_Double} -hold;
+webgal: 获取bgm声音：{$stage.bgm.volume} -hold;
+setVar: bgm_calc= $stage.bgm.volume * 2;
+webgal: 获取bgm声音的两倍是{bgm_calc} -hold;
+end;
+"
+`;
+
+exports[`格式化真实语料快照（example/game/scene） > formatText: demo_en.txt 1`] = `
+"bgm: s_Title.mp3 -volume=80 -enter=3000;
+unlockBgm: s_Title.mp3 -name=welcome;
+intro: *Getting started| The image materials used in this demo game are AI-generated images;
+intro: *Credit| Created By ondoku3.com;
+changeBg: bg.webp -next;
+unlockCg: bg.webp -name=良い夜;
+changeFigure: stand.webp -left -enter=enter-from-left -next;
+miniAvatar: miniavatar.webp;
+WebGAL: Hello -e001_Hello.mp3;
+Welcome to WebGAL! -e002_Welcome_to_WebGAL.mp3;
+WebGAL is a completely new web visual engine never seen before. -e003_WebGAL_is_a_completely_new_web.mp3;
+changeFigure: stand2.webp -right -next;
+It is an engine developed using web technology, so it performs well on web pages. -e004_It_is_an_engine_developedusing_web.mp3;
+Thanks to this feature, once published on your website's platform, players can simply click a link to play your game on your website anytime, anywhere! -e005_Thanks_to_this_ feature_once.mp3;
+setAnimation: move-front-and-back -target=fig-left -next;
+Very attractive, don't you think? -e006_Very attractive.mp3;
+changeFigure: none -right -next;
+setAnimation: l2c -target=fig-left -next;
+In addition, WebGAL allows you to add animations and special effects to create high quality games. -e007_In_addition_ WebGAL_allows you.mp3;
+pixiInit;
+pixiPerform: snow;
+For example, let's make it snow as a special effect. -e008_For_example_let's_make.mp3;
+As you can see, WebGAL has attractive features. |Try it out and experience it. -e009_As_you_can see_WebGAL.mp3;
+That's all for the feature introduction. -e010_That's_all_for_the_feature introduction.mp3;
+Next,I will introduce the history and trivia of WebGAL. -e011_Next_I_will introduce_the_ history.mp3;
+pixiInit;
+choose: WebGAL History:choose1|WebGAL Trivia:choose2;
+; 選択１
+label: choose1;
+WebGAL was developed to make it easier for more people to create their own visual novel games. -e012_WebGAL _was_developed to_make_it_ easier.mp3;
+Initially, WebGAL had very few features, supporting only standing and background image display, audio playback, and choices. -e013_Initially_ WebGAL_had_very_few_features.mp3;
+After a long development period, it has now been reborn as an engine with many excellent functions. -e014_After_a_long _development period.mp3;
+Additionally, the release of the WebGAL editor makes creating and outputting games simpler and easier. -e015_Additionally,_the release_of_the WebGAL_editor.mp3;
+jumpLabel: end;
+; 選択２
+label: choose2;
+The WebGAL project has reached 1000 stars on GitHub in just under a year! -e016_The_WebGAL project_has reached_1000.mp3;
+The development process of WebGAL is a process of learning development while developing. -e017_The_development process_of WebGAL_is_a process.mp3;
+WebGAL's scripting language was designed from the ground up to simplify production difficulty! -e018_WebGAL's _scripting language_was designed_from the_ground.mp3;
+; エンド
+label: end;
+; changeFigure: none -left -next;
+; changeFigure: stand.webp -next;
+The WebGAL project supports many keyboard shortcuts and the ability to go back to scenes to more closely match the functionality of a visual novel game engine for the desktop. -e019_The_WebGAL_project_supports_many_keyboard shortcuts.mp3;
+Try pressing the "Backlog" button on the menu or scrolling the mouse wheel up! -e020_Try_pressing the_Backlog button.mp3;
+Features like quick save, quick load, auto mode and skip mode are also supported. -e021_Features_like_quick_save_quick_load.mp3;
+setTempAnimation: [{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+For developers who are developing games for the first time, we provide beautiful general-purpose UI and rich preset functions and animations. -e022_For developers_who_ are_developing_ games.mp3;
+So you can start making games quickly. -e023_So_you_can_ start_making_ games_quickly.mp3;
+We hope that your work will be exhibited at WebGAL. -e024_We_hope_ that_your_work.mp3;
+Thank you for your interest in the WebGAL project! -e025_Thank_you_ for_your_interest_in_the_WebGAL_project!.mp3;
+end;
+"
+`;
+
+exports[`格式化真实语料快照（example/game/scene） > formatText: demo_escape.txt 1`] = `
+"intro: 我会显示出来：\\:\\,\\.\\;不信你看看 -hold;
+WebGal: 我会显示出来：\\:\\,\\.\\;不信你看看;
+choose: 我会显示出来：\\:\\,\\.\\;不信你看看;
+"
+`;
+
+exports[`格式化真实语料快照（example/game/scene） > formatText: demo_ja.txt 1`] = `
+"bgm: s_Title.mp3 -volume=80 -enter=3000;
+unlockBgm: s_Title.mp3 -name=ようこそ;
+intro: ■初めに| このデモゲームで使用している画像素材は、AI生成画像です;
+intro: ■クレジット| 「VOICEVOX:小夜/SAYO」;
+changeBg: bg.webp -next;
+unlockCg: bg.webp -name=良い夜; // CGのロックを解いて、名前をつけます。
+changeFigure: stand.webp -left -enter=enter-from-left -next;
+miniAvatar: miniavatar.webp;
+WebGAL: こんにちは。 -001_小夜SAYO（ノーマル）_こんにちは。.wav;
+WebGALへようこそ！ -002_小夜SAYO（ノーマル）_ウェブギャルへよう….wav;
+WebGALは、かつてないまったく新しいビジュアルノベルエンジンです。 -003_小夜SAYO（ノーマル）_ウェブギャルは、か….wav;
+changeFigure: stand2.webp -right -next;
+Web技術を使用して開発されたエンジンであるため、ウェブページで優れたパフォーマンスを発揮します。 -004_小夜SAYO（ノーマル）_Web技術を使用し….wav;
+この機能のおかげで、ウェブサイト上に公開すると、プレイヤーはリンクを押すだけで、 -005_小夜SAYO（ノーマル）_この機能のおかげで….wav;
+いつでも、どこでも、ウェブサイト上でゲームをプレイすることができます！ -006_小夜SAYO（ノーマル）_いつでも、どこでも….wav;
+setAnimation: move-front-and-back -target=fig-left -next;
+とっても、魅力的ではありませんか？ -007_小夜SAYO（ノーマル）_とっても、魅力的で….wav;
+changeFigure: none -right -next;
+setAnimation: l2c -target=fig-left -next;
+さらに、WebGALでは、アニメーションや特殊効果を追加することができ、クオリティの高いゲームを作成することができます。 -008_小夜SAYO（ノーマル）_さらに、ウェブギャ….wav;
+pixiInit;
+pixiPerform: snow;
+例えば、特殊効果として、雪を降らせてみます。 -009_小夜SAYO（ノーマル）_例えば、特殊効果と….wav;
+こんな感じに、WebGALには、魅力的な機能があります。| ぜひ、使ってみて体験してみてください。 -010_小夜SAYO（ノーマル）_こんな感じに、ウェ….wav;
+機能の紹介は以上です。 -011_小夜SAYO（ノーマル）_機能の紹介は以上で….wav;
+次に、WebGALの歴史と豆知識について紹介します。 -012_小夜SAYO（ノーマル）_次に、ウェブギャル….wav;
+興味があれば、引き続きお聞きください。 -013_小夜SAYO（ノーマル）_興味があれば、引き….wav;
+pixiInit;
+choose: WebGAL 歴史:choose1|WebGAL 豆知識:choose2;
+
+; 選択１
+label: choose1;
+WebGALは、より多くの人が自分のビジュアルノベルゲームを簡単に作成できるようにと、開発されました。 -014_小夜SAYO（ノーマル）_ウェブギャルは、よ….wav;
+当初のWebGALには、機能がほとんどなく、立ち絵と背景画像の表示、音声再生、選択肢の選択機能のみをサポートしていました。 -015_小夜SAYO（ノーマル）_当初のウェブギャル….wav;
+長きにわたる開発期間を経て、今では多くの優れた機能があるエンジンとして、生まれ変わりました。 -016_小夜SAYO（ノーマル）_長きにわたる開発期….wav;
+さらに、WebGALエディターのリリースにより、ゲームの作成と出力がよりシンプルかつ容易になりました。 -017_小夜SAYO（ノーマル）_さらに、ウェブギャ….wav;
+jumpLabel: end;
+
+; 選択２
+label: choose2;
+WebGALプロジェクトは、わずか1年足らずでGitHubで1000スターを獲得しました！ -019_小夜SAYO（ノーマル）_ウェブギャルプロジ….wav;
+WebGALの開発過程は、開発しながら開発を学ぶプロセスです。 -020_小夜SAYO（ノーマル）_ウェブギャルの開発….wav;
+そのため、彼女は3回のリファクタリングを経験し、毎回ほぼゼロからやり直す形となりました。 -021_小夜SAYO（ノーマル）_そのため、彼女は3….wav;
+WebGALのスクリプト言語は、制作の難易度を簡素化するためにゼロから設計されました！ -022_小夜SAYO（ノーマル）_ウェブギャルのスク….wav;
+; 
+; l2d
+; label: l2d;
+; changeFigure: hiyori/hiyori_pro_t11.model3.json -left -motion=Idle -next;
+; WebGALプロジェクトでは、現在Live2Dの実験的なサポートも始まっています！これからは正式な機能として成長する可能性もあります！ -023_小夜SAYO（ノーマル）_ウェブギャルプロジ….wav
+; 
+; エンド
+label: end;
+; changeFigure: none -left -next;
+; changeFigure: stand.webp -next;
+WebGALプロジェクトは、デスクトップ向けのビジュアルノベルゲームエンジンの機能により近づくため、多くのショートカットキーとシーンの戻る機能をサポートしています。 -024_小夜SAYO（ノーマル）_ウェブギャルプロジ….wav;
+メニューの「LOG」ボタンを押すか、マウスホイールを上にスクロールしてみてください！ -025_小夜SAYO（ノーマル）_メニューのログボタ….wav;
+豊富な設定、クイックセーブ、クイックロード、自動モード、スキップモードなどの機能もサポートされています。 -026_小夜SAYO（ノーマル）_豊富な設定、クイッ….wav;
+setTempAnimation: [{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+初めてゲームを開発する開発者のために、美しい汎用UIと豊富なプリセット機能やアニメーションを提供しています。 -028_小夜SAYO（ノーマル）_初めてゲームを開発….wav;
+ですから、心配せずに素早くゲーム制作を始めることができます。 -029_小夜SAYO（ノーマル）_ですから、心配せず….wav;
+WebGALプロジェクトチームは、あなたの作品がWebGALで展示されることを期待しています！ -030_小夜SAYO（ノーマル）_ウェブギャルプロジ….wav;
+リンクを1つ用意するだけで、無数のユーザーがあなたの作品をすぐに楽しめるようになります。 -031_小夜SAYO（ノーマル）_リンクを1つ用意す….wav;
+WebGALプロジェクトへのご注目、ありがとうございます！ -032_小夜SAYO（ノーマル）_ウェブギャルプロジ….wav;
+end;
+"
+`;
+
+exports[`格式化真实语料快照（example/game/scene） > formatText: demo_performs.txt 1`] = `
+"label: performs;
+choose: cherryBlossoms:cherryBlossoms | rain:rain | snow:snow | heavySnow:heavySnow;
+
+label: cherryBlossoms;
+pixiInit;
+pixiPerform: cherryBlossoms;
+jumpLabel: performs;
+
+label: rain;
+pixiInit;
+pixiPerform: rain;
+jumpLabel: performs;
+
+label: snow;
+pixiInit;
+pixiPerform: snow;
+jumpLabel: performs;
+
+label: heavySnow;
+pixiInit;
+pixiPerform: heavySnow;
+jumpLabel: performs;"
+`;
+
+exports[`格式化真实语料快照（example/game/scene） > formatText: demo_var.txt 1`] = `
+"setVar: bg=bg.webp;
+changeBg: {bg} -next;
+setVar: speaker=WebGAL;
+{speaker}: Background now is {bg}.;
+{speaker}: \\{bg\\} is not use interpolation.;
+setVar: a=3;
+setVar: bg=WebGalEnter.webp - when = a > 2;
+changeBg: {bg} -next;
+setVar: func=variable interpolation;
+{speaker}: Bg changed! Welcome to {speaker} {func}!;
+end;
+"
+`;
+
+exports[`格式化真实语料快照（example/game/scene） > formatText: demo_zh_cn.txt 1`] = `
+"bgm: s_Title.mp3 -volume=80 -enter=3000;
+unlockBgm: s_Title.mp3 -name=雲を追いかけて;
+intro: 你好|欢迎来到 {egine} 的世界;
+changeBg: WebGalEnter.webp -next;
+setTransition: -target=bg-main -exit=shockwaveOut;
+: 你好|欢迎来到 {egine} 的世界;
+changeBg: bg.webp -next;
+setTransition: -target=bg-main -enter=shockwaveIn -next;
+unlockCg: bg.webp -name=良い夜; // 解锁CG并赋予名称
+changeFigure: stand.webp -left -enter=enter-from-left -next;
+miniAvatar: miniavatar.webp;
+{heroine}: 欢迎使用 {egine}！这是一款全新的网页端视觉小说引擎。 -v1.wav;
+changeFigure: stand2.webp -right -next;
+{egine} 是使用 Web 技术开发的引擎，因此在网页端有良好的表现。 -v2.wav;
+由于这个特性，如果你将 {egine} 部署到服务器或网页托管平台上，玩家只需要一串链接就可以开始游玩！ -v3.wav;
+setAnimation: move-front-and-back -target=fig-left -continue;
+听起来是不是非常吸引人？ -v4.wav;
+changeFigure: none -right -next;
+setTransform: {"position": {"x": 500,"y": 0}} -target=fig-left -next;
+{egine} 引擎也具有动画系统和特效系统，使用 {egine} 开发的游戏可以拥有很好的表现效果。 -v5.wav;
+pixiInit;
+pixiPerform: snow;
+比如，这个下起小雪的特效。 -v6.wav;
+除此以外，分支选择的功能也必不可少。 -v7.wav;
+pixiInit;
+WebGAL: 接下来介绍一些新版本功能！;
+WebGAL: 比如这个[注](zhù)[音](yīn)功能，可以为游戏带来更好的体验！;
+WebGAL: 我们也支持了[文本拓展语法](style=color:#B5495B\\;)，可以为[文](wen)[本](ben)带来[富文本支持](style-alltext=font-style:italic\\; style=color:#66327C\\;)、交互等特性。
+WebGAL: 新版本添加了特性：获取用户输入，你要尝试一下吗？;
+choose: 尝试一下:userInput|算了吧:toNextPart;
+
+label: userInput;
+getUserInput: name -title=如何称呼你 -buttonText=确认 -defaultValue=WebGALPlayer;
+WebGAL: 很高兴遇见你，{name}！;
+jumpLabel: toNextPart;
+
+label: toNextPart;
+你可以通过以下两个分支了解 {egine} 的更多故事。 -v8.wav;
+choose: {egine} 发展历程:choose1|{egine} 冷知识:choose2;
+
+; 分支1
+label: choose1;
+{egine} 的开发初衷是能够让更多人可以更方便地制作属于自己的视觉小说。 -v9.wav;
+在一开始，{egine} 只具备很少的功能，仅仅能支持立绘和背景的显示、语音播放和分支选择。 -v10.wav;
+setAnimation: move-front-and-back -target=fig-left -next;
+在经历一年的发展后，现在已经是支持了很多优秀的表现效果的引擎了！ -v11.wav;
+除此以外，{egine} 编辑器的加入也使得制作和导出一个游戏更加方便快捷。 -v12.wav;
+jumpLabel: end;
+
+; 分支2
+label: choose2;
+这个演示游戏使用的素材是 AI 生成的。 -v13.wav;
+{egine} 项目只用了一年不到就在 GitHub 获得了 1000 星标！ -v14.wav;
+{egine} 的开发历程，是一个在开发中学习开发的过程。因此她经历了3次重构，并且每次几乎都是推倒重来式的。 -v15.wav;
+{egine} 的脚本语言是为了简化制作难度而全新设计的！ -v16.wav;
+; 
+; l2d
+; label: l2d;
+; changeFigure: hiyori/hiyori_pro_t11.model3.json -left -motion=Idle -next;
+; {egine} 项目现在也开始尝试实验性支持 live2D！今后可能会成为一个正式功能！
+; 
+; 结束分支
+label: end;
+; changeFigure: none -left -next;
+; changeFigure: stand.webp -next;
+为了更接近桌面端视觉小说引擎的能力，我们支持很多快捷键以及可跳转的剧情回溯。 -v17.wav;
+按下菜单中的“回想”按钮或者向上滚动鼠标滚轮试试吧！ -v18.wav;
+快速存读挡、丰富的选项、自动播放以及快进等功能，也是应有尽有。 -v19.wav;
+setTempAnimation: [{"position": {"x": 500,"y": 0},"duration": 0},{"position": {"x": 400,"y": 0},"duration": 250},{"position": {"x": 600,"y": 0},"duration": 500},{"position": {"x": 500,"y": 0},"duration": 250}] -target=fig-left -next;
+当然，这不算什么，因为大多数成熟的引擎都有这些功能。但是在 Web 端，这却是很少见的。 -v20.wav;
+我们为可能初次开发游戏的开发者提供了美观的通用 UI 和丰富的预设功能与动画。所以你可以没有顾虑地快速开始制作游戏。 -v21.wav;
+{egine} 项目组期待你的作品能够在 {egine} 上呈现！只需要一个链接就可以让万千用户立刻开始享受你的作品。 -v22.wav;
+感谢你关注 {egine} 项目！ -v23.wav;
+end;
+"
+`;
+
+exports[`格式化真实语料快照（example/game/scene） > formatText: function_test.txt 1`] = `
+"choose: Lip Sync Animation Test:demo_animation.txt | Variable interpolation test:demo_var.txt | Change Config:demo_changeConfig.txt | Performs:demo_performs.txt;
+"
+`;
+
+exports[`格式化真实语料快照（example/game/scene） > formatText: start.txt 1`] = `
+"setVar: heroine=WebGAL;
+setVar: egine=WebGAL;
+choose: 简体中文:demo_zh_cn.txt|日本語:demo_ja.txt|English:demo_en.txt|Test:function_test.txt;
+"
+`;

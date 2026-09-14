@@ -55,9 +55,14 @@ export const runCode = (text: string, ops?: expressions.CompileFuncOptions) => {
 	return expressions.compile(text, ops);
 };
 
+/**
+ * 向上收集紧邻的注释行，作为变量的描述文档。
+ *
+ * 注释行之间允许出现空行；遇到任何非空且非注释的行即停止。
+ */
 export const getVariableDesc = (lines: string[], startLine: number) => {
 	const desc: string[] = [];
-	for (let index = startLine - 2; index > 0; index--) {
+	for (let index = startLine - 1; index >= 0; index--) {
 		const line = lines[index];
 		if (line.startsWith(";") && line.length > 0) {
 			desc.unshift(line.substring(1));
@@ -194,3 +199,5 @@ export const analyzeWebgalText = (text: string): IDefinetionMap => {
 export * from "./types";
 export * from "./formatter";
 export * from "./diagnostics";
+export * from "./path";
+export * from "./schema";

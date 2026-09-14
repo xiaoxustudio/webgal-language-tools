@@ -4,6 +4,7 @@ import {
 	type FileSystem
 } from "@volar/language-service";
 import type { Connection } from "@volar/language-server";
+import { stripWindowsDrivePrefix } from "@webgal/language-core";
 import type { URI } from "vscode-uri";
 
 export function createClientVfsFileSystem(
@@ -14,16 +15,10 @@ export function createClientVfsFileSystem(
 ): FileSystem {
 	const uriToPath =
 		options?.uriToPath ??
-		((uri: URI) => {
-			if (uri.scheme === "file") {
-				const pathValue = uri.path;
-				if (/^\/[a-zA-Z]:\//.test(pathValue)) {
-					return pathValue.slice(1);
-				}
-				return pathValue;
-			}
-			return uri.path;
-		});
+		((uri: URI) =>
+			uri.scheme === "file"
+				? stripWindowsDrivePrefix(uri.path)
+				: uri.path);
 	return {
 		stat: async (uri) => {
 			const pathValue = uriToPath(uri);

@@ -4,7 +4,7 @@ import {
 	createWebgalVirtualCode,
 	updateWebgalVirtualCode
 } from "./virtualCode";
-import { languageConfigId, languageId } from "@/utils/resources";
+import { languageConfigId, languageId } from "@webgal/language-core";
 
 const webgalLanguagePlugin: LanguagePlugin<URI> = {
 	getLanguageId(scriptId) {

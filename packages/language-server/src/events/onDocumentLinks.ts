@@ -1,6 +1,7 @@
-import { getTypeDirectory } from "@/utils/resources";
+import { getTypeDirectory } from "@webgal/language-core";
 import type { Connection, DocumentLink } from "@volar/language-server";
 import { Range, Position } from "@volar/language-server";
+import { isGameConfigUri } from "@webgal/language-core";
 import type { TextDocument } from "vscode-languageserver-textdocument";
 import { URI } from "vscode-uri";
 import type { WebgalDocumentLinkCandidate } from "@/types";
@@ -82,21 +83,11 @@ export default function () {
 			}
 			return URI.file(path).toString();
 		};
-		const pathArray = document.uri.split("/");
 		const currentDirectory = await connection.sendRequest<string>(
 			"client/currentDirectory"
 		);
 		const documentLinks: DocumentLink[] = [];
-		const pathName =
-			pathArray[
-				pathArray.length - 3 > 0
-					? pathArray.length - 3
-					: pathArray.length - 2
-			];
-		const isConfig =
-			pathArray[pathArray.length - 1] === "config.txt" &&
-			pathArray[pathArray.length - 2] === "game" &&
-			pathName === pathArray[pathArray.length - 3];
+		const isConfig = isGameConfigUri(document.uri);
 		for (const candidate of candidates) {
 			const resolvedPath = await resolveCandidateFile(
 				candidate,

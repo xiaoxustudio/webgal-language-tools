@@ -1,0 +1,60 @@
+import { describe, expect, it } from "vitest";
+import { defaultConfig, formatLine, formatText } from "../src";
+import { listScenes, readScene } from "./fixtures";
+
+describe("formatLine", () => {
+	it("补齐结尾分号", () => {
+		expect(formatLine("changeBg:bg.webp")).toBe("changeBg: bg.webp;");
+	});
+
+	it("已有分号时不再追加", () => {
+		expect(formatLine("changeBg:bg.webp;")).toBe("changeBg: bg.webp;");
+	});
+
+	it("冒号后补空格", () => {
+		expect(formatLine("changeBg:bg.webp;")).toBe("changeBg: bg.webp;");
+	});
+
+	it("空行保持为空", () => {
+		expect(formatLine("")).toBe("");
+	});
+
+	it("注释行规范为分号加一个空格", () => {
+		expect(formatLine(";;; 注释")).toBe("; 注释");
+	});
+});
+
+describe("formatText", () => {
+	it("折叠指令参数前多余的空格", () => {
+		expect(formatText("changeBg:bg.webp    -next;")).toBe(
+			"changeBg: bg.webp -next;"
+		);
+	});
+
+	it("对空文本安全", () => {
+		expect(formatText("")).toBe("");
+	});
+
+	it("幂等：格式化一次后再格式化结果不变", () => {
+		const once = formatText("changeBg:bg.webp   -next;");
+		expect(formatText(once)).toBe(once);
+	});
+});
+
+describe("格式化真实语料快照（example/game/scene）", () => {
+	for (const name of listScenes()) {
+		it(`formatText: ${name}`, () => {
+			expect(formatText(readScene(name))).toMatchSnapshot();
+		});
+	}
+});
+
+describe("defaultConfig", () => {
+	it("默认值保持 2 空格缩进与尾随分号", () => {
+		expect(defaultConfig).toMatchObject({
+			indentSize: 2,
+			indentStyle: "space",
+			trailingSemicolon: true
+		});
+	});
+});

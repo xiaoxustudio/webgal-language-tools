@@ -6,10 +6,9 @@ import {
 	fullCodeInformation,
 	getLineCommandType,
 	getLineFromOffset,
-	getSnapshotText,
-	registerWebgalVirtualCode
+	getSnapshotText
 } from "@/utils";
-import { languageId } from "@/utils/resources";
+import { languageId } from "@webgal/language-core";
 import type { IScriptSnapshot } from "@volar/language-core";
 import { FoldingRangeKind, type FoldingRange } from "vscode-languageserver";
 import type { URI } from "vscode-uri";
@@ -105,7 +104,6 @@ export const createWebgalVirtualCode = (
 		webgalLineCommandTypes: lineCommandTypes,
 		webgalDeps: deps
 	};
-	registerWebgalVirtualCode(virtualCode);
 	return virtualCode;
 };
 
@@ -149,6 +147,5 @@ export const updateWebgalVirtualCode = (
 		virtualCode.webgalLineCommandTypes = [];
 		virtualCode.webgalDeps = [];
 	}
-	registerWebgalVirtualCode(virtualCode);
 	return virtualCode;
 };

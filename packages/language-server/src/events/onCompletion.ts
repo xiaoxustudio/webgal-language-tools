@@ -4,14 +4,14 @@ import {
 	getStageCompletionContext,
 	getWordAtPosition
 } from "@/utils";
-import type { CommandNameSpecial } from "@/utils/provider";
 import {
 	globalArgs,
+	resourcesMap,
 	WebGALConfigCompletionMap,
 	WebGALKeywords,
 	WebgGALKeywordsCompletionMap
-} from "@/utils/provider";
-import { resourcesMap } from "@/utils/resources";
+} from "@webgal/language-core";
+import type { CommandNameSpecial } from "@webgal/language-core";
 import type { Connection, CompletionItem } from "@volar/language-server";
 import { CompletionItemKind, Position } from "@volar/language-server";
 import type {

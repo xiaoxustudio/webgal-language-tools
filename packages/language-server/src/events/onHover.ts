@@ -1,14 +1,15 @@
 import { getPatternAtPosition, getWordAtPosition } from "@/utils";
-import type { CommandNameSpecial } from "@/utils/provider";
 import {
-	WebGALConfigMap,
-	WebGALKeywords,
+	argsMap,
 	WebGALCommandPrefix,
-	argsMap
-} from "@/utils/provider";
+	WebGALConfigMap,
+	WebGALKeywords
+} from "@webgal/language-core";
+import type { CommandNameSpecial } from "@webgal/language-core";
 import type { Connection, Hover, MarkupContent } from "@volar/language-server";
 import { Position } from "@volar/language-server";
 import { MarkupKind, Range } from "@volar/language-server";
+import { isGameConfigUri } from "@webgal/language-core";
 import type { IDefinetionMap, StateMap } from "@webgal/language-core";
 import type { TextDocument } from "vscode-languageserver-textdocument";
 import { URI } from "vscode-uri";
@@ -52,21 +53,11 @@ export default function (settings: LanguageServerSettings) {
 					}
 
 					// 解析文件路径
-					const pathArray = document.uri.split("/");
 					const currentDirectory =
 						await connection.sendRequest<string>(
 							"client/currentDirectory"
 						);
-					const pathName =
-						pathArray[
-							pathArray.length - 3 > 0
-								? pathArray.length - 3
-								: pathArray.length - 2
-						];
-					const isConfig =
-						pathArray[pathArray.length - 1] === "config.txt" &&
-						pathArray[pathArray.length - 2] === "game" &&
-						pathName === pathArray[pathArray.length - 3];
+					const isConfig = isGameConfigUri(document.uri);
 
 					const resolvedPath = await resolveCandidateFile(
 						candidate,

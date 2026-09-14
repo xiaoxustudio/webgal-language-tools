@@ -1,0 +1,943 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`真实语料快照（example/game/scene） > documentLinks: demo_animation.txt 1`] = `
+[
+  {
+    "command": "bgm",
+    "end": 15,
+    "line": 0,
+    "start": 4,
+    "text": "s_Title.mp3",
+  },
+  {
+    "command": "unlockBgm",
+    "end": 21,
+    "line": 1,
+    "start": 10,
+    "text": "s_Title.mp3",
+  },
+  {
+    "command": "changeBg",
+    "end": 16,
+    "line": 5,
+    "start": 9,
+    "text": "bg.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 30,
+    "line": 6,
+    "start": 15,
+    "text": "open_mouth.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 97,
+    "line": 6,
+    "start": 83,
+    "text": "open_eyes.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 128,
+    "line": 6,
+    "start": 112,
+    "text": "closed_eyes.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 157,
+    "line": 6,
+    "start": 142,
+    "text": "open_mouth.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 194,
+    "line": 6,
+    "start": 175,
+    "text": "halfopen_mouth.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 226,
+    "line": 6,
+    "start": 209,
+    "text": "closed_mouth.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 30,
+    "line": 9,
+    "start": 15,
+    "text": "open_mouth.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 91,
+    "line": 9,
+    "start": 77,
+    "text": "open_eyes.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 122,
+    "line": 9,
+    "start": 106,
+    "text": "closed_eyes.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 151,
+    "line": 9,
+    "start": 136,
+    "text": "open_mouth.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 188,
+    "line": 9,
+    "start": 169,
+    "text": "halfopen_mouth.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 220,
+    "line": 9,
+    "start": 203,
+    "text": "closed_mouth.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 30,
+    "line": 12,
+    "start": 15,
+    "text": "open_mouth.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 98,
+    "line": 12,
+    "start": 84,
+    "text": "open_eyes.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 128,
+    "line": 12,
+    "start": 112,
+    "text": "closed_eyes.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 157,
+    "line": 12,
+    "start": 142,
+    "text": "open_mouth.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 194,
+    "line": 12,
+    "start": 175,
+    "text": "halfopen_mouth.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 226,
+    "line": 12,
+    "start": 209,
+    "text": "closed_mouth.webp",
+  },
+  {
+    "command": "choose",
+    "end": 26,
+    "line": 18,
+    "start": 12,
+    "text": "demo_zh_cn.txt",
+  },
+  {
+    "command": "choose",
+    "end": 42,
+    "line": 18,
+    "start": 31,
+    "text": "demo_ja.txt",
+  },
+  {
+    "command": "choose",
+    "end": 62,
+    "line": 18,
+    "start": 51,
+    "text": "demo_en.txt",
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > documentLinks: demo_changeConfig.txt 1`] = `
+[
+  {
+    "command": "setVar",
+    "end": 24,
+    "line": 4,
+    "start": 17,
+    "text": "bg.webp",
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > documentLinks: demo_en.txt 1`] = `
+[
+  {
+    "command": "bgm",
+    "end": 15,
+    "line": 0,
+    "start": 4,
+    "text": "s_Title.mp3",
+  },
+  {
+    "command": "unlockBgm",
+    "end": 21,
+    "line": 1,
+    "start": 10,
+    "text": "s_Title.mp3",
+  },
+  {
+    "command": "intro",
+    "end": 37,
+    "line": 3,
+    "start": 26,
+    "text": "ondoku3.com",
+  },
+  {
+    "command": "changeBg",
+    "end": 16,
+    "line": 4,
+    "start": 9,
+    "text": "bg.webp",
+  },
+  {
+    "command": "unlockCg",
+    "end": 16,
+    "line": 5,
+    "start": 9,
+    "text": "bg.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 23,
+    "line": 6,
+    "start": 13,
+    "text": "stand.webp",
+  },
+  {
+    "command": "miniAvatar",
+    "end": 26,
+    "line": 7,
+    "start": 11,
+    "text": "miniavatar.webp",
+  },
+  {
+    "command": "WebGAL",
+    "end": 28,
+    "line": 8,
+    "start": 14,
+    "text": "e001_Hello.mp3",
+  },
+  {
+    "command": "Welcome to WebGAL! -e002_Welcome_to_WebGAL.mp3",
+    "end": 46,
+    "line": 9,
+    "start": 20,
+    "text": "e002_Welcome_to_WebGAL.mp3",
+  },
+  {
+    "command": "WebGAL is a completely new web visual engine never seen before. -e003_WebGAL_is_a_completely_new_web.mp3",
+    "end": 104,
+    "line": 10,
+    "start": 65,
+    "text": "e003_WebGAL_is_a_completely_new_web.mp3",
+  },
+  {
+    "command": "changeFigure",
+    "end": 24,
+    "line": 11,
+    "start": 13,
+    "text": "stand2.webp",
+  },
+  {
+    "command": "It is an engine developed using web technology, so it performs well on web pages. -e004_It_is_an_engine_developedusing_web.mp3",
+    "end": 126,
+    "line": 12,
+    "start": 83,
+    "text": "e004_It_is_an_engine_developedusing_web.mp3",
+  },
+  {
+    "command": "Thanks to this feature, once published on your website's platform, players can simply click a link to play your game on your website anytime, anywhere! -e005_Thanks_to_this_ feature_once.mp3",
+    "end": 190,
+    "line": 13,
+    "start": 174,
+    "text": "feature_once.mp3",
+  },
+  {
+    "command": "Very attractive, don't you think? -e006_Very attractive.mp3",
+    "end": 59,
+    "line": 15,
+    "start": 45,
+    "text": "attractive.mp3",
+  },
+  {
+    "command": "In addition, WebGAL allows you to add animations and special effects to create high quality games. -e007_In_addition_ WebGAL_allows you.mp3",
+    "end": 139,
+    "line": 18,
+    "start": 132,
+    "text": "you.mp3",
+  },
+  {
+    "command": "For example, let's make it snow as a special effect. -e008_For_example_let's_make.mp3",
+    "end": 85,
+    "line": 21,
+    "start": 75,
+    "text": "s_make.mp3",
+  },
+  {
+    "command": "As you can see, WebGAL has attractive features. |Try it out and experience it. -e009_As_you_can see_WebGAL.mp3",
+    "end": 110,
+    "line": 22,
+    "start": 96,
+    "text": "see_WebGAL.mp3",
+  },
+  {
+    "command": "That's all for the feature introduction. -e010_That's_all_for_the_feature introduction.mp3",
+    "end": 90,
+    "line": 23,
+    "start": 74,
+    "text": "introduction.mp3",
+  },
+  {
+    "command": "Next,I will introduce the history and trivia of WebGAL. -e011_Next_I_will introduce_the_ history.mp3",
+    "end": 100,
+    "line": 24,
+    "start": 89,
+    "text": "history.mp3",
+  },
+  {
+    "command": "WebGAL was developed to make it easier for more people to create their own visual novel games. -e012_WebGAL _was_developed to_make_it_ easier.mp3",
+    "end": 145,
+    "line": 29,
+    "start": 135,
+    "text": "easier.mp3",
+  },
+  {
+    "command": "Initially, WebGAL had very few features, supporting only standing and background image display, audio playback, and choices. -e013_Initially_ WebGAL_had_very_few_features.mp3",
+    "end": 174,
+    "line": 30,
+    "start": 142,
+    "text": "WebGAL_had_very_few_features.mp3",
+  },
+  {
+    "command": "After a long development period, it has now been reborn as an engine with many excellent functions. -e014_After_a_long _development period.mp3",
+    "end": 142,
+    "line": 31,
+    "start": 132,
+    "text": "period.mp3",
+  },
+  {
+    "command": "Additionally, the release of the WebGAL editor makes creating and outputting games simpler and easier. -e015_Additionally,_the release_of_the WebGAL_editor.mp3",
+    "end": 159,
+    "line": 32,
+    "start": 142,
+    "text": "WebGAL_editor.mp3",
+  },
+  {
+    "command": "The WebGAL project has reached 1000 stars on GitHub in just under a year! -e016_The_WebGAL project_has reached_1000.mp3",
+    "end": 119,
+    "line": 36,
+    "start": 103,
+    "text": "reached_1000.mp3",
+  },
+  {
+    "command": "The development process of WebGAL is a process of learning development while developing. -e017_The_development process_of WebGAL_is_a process.mp3",
+    "end": 145,
+    "line": 37,
+    "start": 134,
+    "text": "process.mp3",
+  },
+  {
+    "command": "WebGAL's scripting language was designed from the ground up to simplify production difficulty! -e018_WebGAL's _scripting language_was designed_from the_ground.mp3",
+    "end": 162,
+    "line": 38,
+    "start": 148,
+    "text": "the_ground.mp3",
+  },
+  {
+    "command": ";changeFigure",
+    "end": 24,
+    "line": 42,
+    "start": 14,
+    "text": "stand.webp",
+  },
+  {
+    "command": "The WebGAL project supports many keyboard shortcuts and the ability to go back to scenes to more closely match the functionality of a visual novel game engine for the desktop. -e019_The_WebGAL_project_supports_many_keyboard shortcuts.mp3",
+    "end": 237,
+    "line": 43,
+    "start": 224,
+    "text": "shortcuts.mp3",
+  },
+  {
+    "command": "Try pressing the "Backlog" button on the menu or scrolling the mouse wheel up! -e020_Try_pressing the_Backlog button.mp3",
+    "end": 120,
+    "line": 44,
+    "start": 110,
+    "text": "button.mp3",
+  },
+  {
+    "command": "Features like quick save, quick load, auto mode and skip mode are also supported. -e021_Features_like_quick_save_quick_load.mp3",
+    "end": 127,
+    "line": 45,
+    "start": 83,
+    "text": "e021_Features_like_quick_save_quick_load.mp3",
+  },
+  {
+    "command": "For developers who are developing games for the first time, we provide beautiful general-purpose UI and rich preset functions and animations. -e022_For developers_who_ are_developing_ games.mp3",
+    "end": 193,
+    "line": 47,
+    "start": 184,
+    "text": "games.mp3",
+  },
+  {
+    "command": "So you can start making games quickly. -e023_So_you_can_ start_making_ games_quickly.mp3",
+    "end": 88,
+    "line": 48,
+    "start": 71,
+    "text": "games_quickly.mp3",
+  },
+  {
+    "command": "We hope that your work will be exhibited at WebGAL. -e024_We_hope_ that_your_work.mp3",
+    "end": 85,
+    "line": 49,
+    "start": 67,
+    "text": "that_your_work.mp3",
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > documentLinks: demo_escape.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > documentLinks: demo_ja.txt 1`] = `
+[
+  {
+    "command": "bgm",
+    "end": 15,
+    "line": 0,
+    "start": 4,
+    "text": "s_Title.mp3",
+  },
+  {
+    "command": "unlockBgm",
+    "end": 21,
+    "line": 1,
+    "start": 10,
+    "text": "s_Title.mp3",
+  },
+  {
+    "command": "changeBg",
+    "end": 16,
+    "line": 4,
+    "start": 9,
+    "text": "bg.webp",
+  },
+  {
+    "command": "unlockCg",
+    "end": 16,
+    "line": 5,
+    "start": 9,
+    "text": "bg.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 23,
+    "line": 6,
+    "start": 13,
+    "text": "stand.webp",
+  },
+  {
+    "command": "miniAvatar",
+    "end": 26,
+    "line": 7,
+    "start": 11,
+    "text": "miniavatar.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 24,
+    "line": 11,
+    "start": 13,
+    "text": "stand2.webp",
+  },
+  {
+    "command": ";changeFigure",
+    "end": 42,
+    "line": 47,
+    "start": 21,
+    "text": "hiyori_pro_t11.model3",
+  },
+  {
+    "command": ";changeFigure",
+    "end": 24,
+    "line": 53,
+    "start": 14,
+    "text": "stand.webp",
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > documentLinks: demo_performs.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > documentLinks: demo_var.txt 1`] = `
+[
+  {
+    "command": "setVar",
+    "end": 17,
+    "line": 0,
+    "start": 10,
+    "text": "bg.webp",
+  },
+  {
+    "command": "setVar",
+    "end": 26,
+    "line": 6,
+    "start": 10,
+    "text": "WebGalEnter.webp",
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > documentLinks: demo_zh_cn.txt 1`] = `
+[
+  {
+    "command": "bgm",
+    "end": 15,
+    "line": 0,
+    "start": 4,
+    "text": "s_Title.mp3",
+  },
+  {
+    "command": "unlockBgm",
+    "end": 21,
+    "line": 1,
+    "start": 10,
+    "text": "s_Title.mp3",
+  },
+  {
+    "command": "changeBg",
+    "end": 25,
+    "line": 3,
+    "start": 9,
+    "text": "WebGalEnter.webp",
+  },
+  {
+    "command": "changeBg",
+    "end": 16,
+    "line": 6,
+    "start": 9,
+    "text": "bg.webp",
+  },
+  {
+    "command": "unlockCg",
+    "end": 16,
+    "line": 8,
+    "start": 9,
+    "text": "bg.webp",
+  },
+  {
+    "command": "changeFigure",
+    "end": 23,
+    "line": 9,
+    "start": 13,
+    "text": "stand.webp",
+  },
+  {
+    "command": "miniAvatar",
+    "end": 26,
+    "line": 10,
+    "start": 11,
+    "text": "miniavatar.webp",
+  },
+  {
+    "command": "{heroine}",
+    "end": 48,
+    "line": 11,
+    "start": 42,
+    "text": "v1.wav",
+  },
+  {
+    "command": "changeFigure",
+    "end": 24,
+    "line": 12,
+    "start": 13,
+    "text": "stand2.webp",
+  },
+  {
+    "command": "{egine} 是使用 Web 技术开发的引擎，因此在网页端有良好的表现。 -v2.wav",
+    "end": 45,
+    "line": 13,
+    "start": 39,
+    "text": "v2.wav",
+  },
+  {
+    "command": "由于这个特性，如果你将 {egine} 部署到服务器或网页托管平台上，玩家只需要一串链接就可以开始游玩！ -v3.wav",
+    "end": 60,
+    "line": 14,
+    "start": 54,
+    "text": "v3.wav",
+  },
+  {
+    "command": "听起来是不是非常吸引人？ -v4.wav",
+    "end": 20,
+    "line": 16,
+    "start": 14,
+    "text": "v4.wav",
+  },
+  {
+    "command": "{egine} 引擎也具有动画系统和特效系统，使用 {egine} 开发的游戏可以拥有很好的表现效果。 -v5.wav",
+    "end": 59,
+    "line": 19,
+    "start": 53,
+    "text": "v5.wav",
+  },
+  {
+    "command": "比如，这个下起小雪的特效。 -v6.wav",
+    "end": 21,
+    "line": 22,
+    "start": 15,
+    "text": "v6.wav",
+  },
+  {
+    "command": "除此以外，分支选择的功能也必不可少。 -v7.wav",
+    "end": 26,
+    "line": 23,
+    "start": 20,
+    "text": "v7.wav",
+  },
+  {
+    "command": "你可以通过以下两个分支了解 {egine} 的更多故事。 -v8.wav",
+    "end": 36,
+    "line": 37,
+    "start": 30,
+    "text": "v8.wav",
+  },
+  {
+    "command": "{egine} 的开发初衷是能够让更多人可以更方便地制作属于自己的视觉小说。 -v9.wav",
+    "end": 46,
+    "line": 42,
+    "start": 40,
+    "text": "v9.wav",
+  },
+  {
+    "command": "在一开始，{egine} 只具备很少的功能，仅仅能支持立绘和背景的显示、语音播放和分支选择。 -v10.wav",
+    "end": 55,
+    "line": 43,
+    "start": 48,
+    "text": "v10.wav",
+  },
+  {
+    "command": "在经历一年的发展后，现在已经是支持了很多优秀的表现效果的引擎了！ -v11.wav",
+    "end": 41,
+    "line": 45,
+    "start": 34,
+    "text": "v11.wav",
+  },
+  {
+    "command": "除此以外，{egine} 编辑器的加入也使得制作和导出一个游戏更加方便快捷。 -v12.wav",
+    "end": 47,
+    "line": 46,
+    "start": 40,
+    "text": "v12.wav",
+  },
+  {
+    "command": "这个演示游戏使用的素材是 AI 生成的。 -v13.wav",
+    "end": 29,
+    "line": 51,
+    "start": 22,
+    "text": "v13.wav",
+  },
+  {
+    "command": "{egine} 项目只用了一年不到就在 GitHub 获得了 1000 星标！ -v14.wav",
+    "end": 48,
+    "line": 52,
+    "start": 41,
+    "text": "v14.wav",
+  },
+  {
+    "command": "{egine} 的开发历程，是一个在开发中学习开发的过程。因此她经历了3次重构，并且每次几乎都是推倒重来式的。 -v15.wav",
+    "end": 64,
+    "line": 53,
+    "start": 57,
+    "text": "v15.wav",
+  },
+  {
+    "command": "{egine} 的脚本语言是为了简化制作难度而全新设计的！ -v16.wav",
+    "end": 38,
+    "line": 54,
+    "start": 31,
+    "text": "v16.wav",
+  },
+  {
+    "command": ";changeFigure",
+    "end": 42,
+    "line": 58,
+    "start": 21,
+    "text": "hiyori_pro_t11.model3",
+  },
+  {
+    "command": ";changeFigure",
+    "end": 24,
+    "line": 64,
+    "start": 14,
+    "text": "stand.webp",
+  },
+  {
+    "command": "为了更接近桌面端视觉小说引擎的能力，我们支持很多快捷键以及可跳转的剧情回溯。 -v17.wav",
+    "end": 47,
+    "line": 65,
+    "start": 40,
+    "text": "v17.wav",
+  },
+  {
+    "command": "按下菜单中的“回想”按钮或者向上滚动鼠标滚轮试试吧！ -v18.wav",
+    "end": 35,
+    "line": 66,
+    "start": 28,
+    "text": "v18.wav",
+  },
+  {
+    "command": "快速存读挡、丰富的选项、自动播放以及快进等功能，也是应有尽有。 -v19.wav",
+    "end": 40,
+    "line": 67,
+    "start": 33,
+    "text": "v19.wav",
+  },
+  {
+    "command": "当然，这不算什么，因为大多数成熟的引擎都有这些功能。但是在 Web 端，这却是很少见的。 -v20.wav",
+    "end": 53,
+    "line": 69,
+    "start": 46,
+    "text": "v20.wav",
+  },
+  {
+    "command": "我们为可能初次开发游戏的开发者提供了美观的通用 UI 和丰富的预设功能与动画。所以你可以没有顾虑地快速开始制作游戏。 -v21.wav",
+    "end": 67,
+    "line": 70,
+    "start": 60,
+    "text": "v21.wav",
+  },
+  {
+    "command": "{egine} 项目组期待你的作品能够在 {egine} 上呈现！只需要一个链接就可以让万千用户立刻开始享受你的作品。 -v22.wav",
+    "end": 68,
+    "line": 71,
+    "start": 61,
+    "text": "v22.wav",
+  },
+  {
+    "command": "感谢你关注 {egine} 项目！ -v23.wav",
+    "end": 26,
+    "line": 72,
+    "start": 19,
+    "text": "v23.wav",
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > documentLinks: function_test.txt 1`] = `
+[
+  {
+    "command": "choose",
+    "end": 50,
+    "line": 0,
+    "start": 32,
+    "text": "demo_animation.txt",
+  },
+  {
+    "command": "choose",
+    "end": 93,
+    "line": 0,
+    "start": 81,
+    "text": "demo_var.txt",
+  },
+  {
+    "command": "choose",
+    "end": 131,
+    "line": 0,
+    "start": 110,
+    "text": "demo_changeConfig.txt",
+  },
+  {
+    "command": "choose",
+    "end": 160,
+    "line": 0,
+    "start": 143,
+    "text": "demo_performs.txt",
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > documentLinks: start.txt 1`] = `
+[
+  {
+    "command": "choose",
+    "end": 26,
+    "line": 2,
+    "start": 12,
+    "text": "demo_zh_cn.txt",
+  },
+  {
+    "command": "choose",
+    "end": 42,
+    "line": 2,
+    "start": 31,
+    "text": "demo_ja.txt",
+  },
+  {
+    "command": "choose",
+    "end": 62,
+    "line": 2,
+    "start": 51,
+    "text": "demo_en.txt",
+  },
+  {
+    "command": "choose",
+    "end": 85,
+    "line": 2,
+    "start": 68,
+    "text": "function_test.txt",
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > foldingRanges: demo_animation.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > foldingRanges: demo_changeConfig.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > foldingRanges: demo_en.txt 1`] = `
+[
+  {
+    "collapsedText": "choose1",
+    "endLine": 34,
+    "kind": "region",
+    "startLine": 28,
+  },
+  {
+    "collapsedText": "choose2",
+    "endLine": 39,
+    "kind": "region",
+    "startLine": 35,
+  },
+  {
+    "collapsedText": "end",
+    "endLine": 50,
+    "kind": "region",
+    "startLine": 40,
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > foldingRanges: demo_escape.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > foldingRanges: demo_ja.txt 1`] = `
+[
+  {
+    "collapsedText": "choose1",
+    "endLine": 38,
+    "kind": "region",
+    "startLine": 31,
+  },
+  {
+    "collapsedText": "choose2",
+    "endLine": 50,
+    "kind": "region",
+    "startLine": 39,
+  },
+  {
+    "collapsedText": "end",
+    "endLine": 62,
+    "kind": "region",
+    "startLine": 51,
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > foldingRanges: demo_performs.txt 1`] = `
+[
+  {
+    "collapsedText": "performs",
+    "endLine": 1,
+    "kind": "region",
+    "startLine": 0,
+  },
+  {
+    "collapsedText": "cherryBlossoms",
+    "endLine": 6,
+    "kind": "region",
+    "startLine": 3,
+  },
+  {
+    "collapsedText": "rain",
+    "endLine": 11,
+    "kind": "region",
+    "startLine": 8,
+  },
+  {
+    "collapsedText": "snow",
+    "endLine": 16,
+    "kind": "region",
+    "startLine": 13,
+  },
+  {
+    "collapsedText": "heavySnow",
+    "endLine": 21,
+    "kind": "region",
+    "startLine": 18,
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > foldingRanges: demo_var.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > foldingRanges: demo_zh_cn.txt 1`] = `
+[
+  {
+    "collapsedText": "userInput",
+    "endLine": 34,
+    "kind": "region",
+    "startLine": 31,
+  },
+  {
+    "collapsedText": "toNextPart",
+    "endLine": 40,
+    "kind": "region",
+    "startLine": 36,
+  },
+  {
+    "collapsedText": "choose1",
+    "endLine": 49,
+    "kind": "region",
+    "startLine": 41,
+  },
+  {
+    "collapsedText": "choose2",
+    "endLine": 61,
+    "kind": "region",
+    "startLine": 50,
+  },
+  {
+    "collapsedText": "end",
+    "endLine": 72,
+    "kind": "region",
+    "startLine": 62,
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > foldingRanges: function_test.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > foldingRanges: start.txt 1`] = `[]`;

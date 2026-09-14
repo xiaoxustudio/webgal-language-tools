@@ -1,0 +1,742 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_animation.txt 1`] = `
+[
+  {
+    "command": "choose",
+    "fileName": "demo_zh_cn.txt",
+    "line": 18,
+    "position": {
+      "character": 0,
+      "line": 18,
+    },
+  },
+  {
+    "command": "choose",
+    "fileName": "demo_ja.txt",
+    "line": 18,
+    "position": {
+      "character": 0,
+      "line": 18,
+    },
+  },
+  {
+    "command": "choose",
+    "fileName": "demo_en.txt",
+    "line": 18,
+    "position": {
+      "character": 0,
+      "line": 18,
+    },
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_changeConfig.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_en.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_escape.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_ja.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_performs.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_var.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_zh_cn.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: function_test.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: start.txt 1`] = `
+[
+  {
+    "command": "choose",
+    "fileName": "demo_zh_cn.txt",
+    "line": 2,
+    "position": {
+      "character": 0,
+      "line": 2,
+    },
+  },
+  {
+    "command": "choose",
+    "fileName": "demo_ja.txt",
+    "line": 2,
+    "position": {
+      "character": 0,
+      "line": 2,
+    },
+  },
+  {
+    "command": "choose",
+    "fileName": "demo_en.txt",
+    "line": 2,
+    "position": {
+      "character": 0,
+      "line": 2,
+    },
+  },
+  {
+    "command": "choose",
+    "fileName": "function_test.txt",
+    "line": 2,
+    "position": {
+      "character": 0,
+      "line": 2,
+    },
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_animation.txt 1`] = `
+{
+  "choose": {
+    "18": {
+      "line": 18,
+      "options": [
+        {
+          "text": "简体中文",
+          "value": "demo_zh_cn.txt",
+        },
+        {
+          "text": "日本語",
+          "value": "demo_ja.txt",
+        },
+        {
+          "text": "English",
+          "value": "demo_en.txt",
+        },
+      ],
+    },
+  },
+  "deps": [
+    {
+      "command": "choose",
+      "fileName": "demo_zh_cn.txt",
+      "line": 18,
+      "position": {
+        "character": 0,
+        "line": 18,
+      },
+    },
+    {
+      "command": "choose",
+      "fileName": "demo_ja.txt",
+      "line": 18,
+      "position": {
+        "character": 0,
+        "line": 18,
+      },
+    },
+    {
+      "command": "choose",
+      "fileName": "demo_en.txt",
+      "line": 18,
+      "position": {
+        "character": 0,
+        "line": 18,
+      },
+    },
+  ],
+  "label": {},
+  "setVar": {},
+}
+`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_changeConfig.txt 1`] = `
+{
+  "choose": {},
+  "deps": [],
+  "label": {},
+  "setVar": {
+    "GameNum": [
+      {
+        "desc": "",
+        "input": "setVar:GameNum=15 -global;",
+        "isGetUserInput": false,
+        "isGlobal": true,
+        "position": {
+          "character": 7,
+          "line": 7,
+        },
+        "value": "15",
+        "word": "GameNum",
+      },
+    ],
+    "GameNum_Double": [
+      {
+        "desc": "",
+        "input": "setVar:GameNum_Double=GameNum_Double + 5;",
+        "isGetUserInput": false,
+        "isGlobal": false,
+        "position": {
+          "character": 7,
+          "line": 9,
+        },
+        "value": "GameNum_Double",
+        "word": "GameNum_Double",
+      },
+    ],
+    "Game_name": [
+      {
+        "desc": "",
+        "input": "setVar:Game_name=WebGal_Change -global;",
+        "isGetUserInput": false,
+        "isGlobal": true,
+        "position": {
+          "character": 7,
+          "line": 1,
+        },
+        "value": "WebGal_Change",
+        "word": "Game_name",
+      },
+    ],
+    "Title_img": [
+      {
+        "desc": "",
+        "input": "setVar:Title_img=bg.webp -global;",
+        "isGetUserInput": false,
+        "isGlobal": true,
+        "position": {
+          "character": 7,
+          "line": 4,
+        },
+        "value": "bg.webp",
+        "word": "Title_img",
+      },
+    ],
+    "bgm_calc": [
+      {
+        "desc": "",
+        "input": "setVar:bgm_calc= $stage.bgm.volume * 2 ;",
+        "isGetUserInput": false,
+        "isGlobal": false,
+        "position": {
+          "character": 7,
+          "line": 12,
+        },
+        "value": "$stage.bgm.volume",
+        "word": "bgm_calc",
+      },
+    ],
+  },
+}
+`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_en.txt 1`] = `
+{
+  "choose": {
+    "26": {
+      "line": 26,
+      "options": [
+        {
+          "text": "WebGAL",
+          "value": undefined,
+        },
+      ],
+    },
+  },
+  "deps": [],
+  "label": {
+    "choose1": [
+      {
+        "input": "label:choose1;",
+        "position": {
+          "character": 6,
+          "line": 28,
+        },
+        "value": "label:choose1;",
+        "word": "choose1",
+      },
+    ],
+    "choose2": [
+      {
+        "input": "label:choose2;",
+        "position": {
+          "character": 6,
+          "line": 35,
+        },
+        "value": "label:choose2;",
+        "word": "choose2",
+      },
+    ],
+    "end": [
+      {
+        "input": "label:end;",
+        "position": {
+          "character": 6,
+          "line": 40,
+        },
+        "value": "label:end;",
+        "word": "end",
+      },
+    ],
+  },
+  "setVar": {},
+}
+`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_escape.txt 1`] = `
+{
+  "choose": {
+    "2": {
+      "line": 2,
+      "options": [
+        {
+          "text": "我会显示出来：\\",
+          "value": "\\,\\.\\",
+        },
+      ],
+    },
+  },
+  "deps": [],
+  "label": {},
+  "setVar": {},
+}
+`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_ja.txt 1`] = `
+{
+  "choose": {
+    "28": {
+      "line": 28,
+      "options": [
+        {
+          "text": "WebGAL",
+          "value": undefined,
+        },
+      ],
+    },
+  },
+  "deps": [],
+  "label": {
+    "choose1": [
+      {
+        "input": "label:choose1;",
+        "position": {
+          "character": 6,
+          "line": 31,
+        },
+        "value": "label:choose1;",
+        "word": "choose1",
+      },
+    ],
+    "choose2": [
+      {
+        "input": "label:choose2;",
+        "position": {
+          "character": 6,
+          "line": 39,
+        },
+        "value": "label:choose2;",
+        "word": "choose2",
+      },
+    ],
+    "end": [
+      {
+        "input": "label:end;",
+        "position": {
+          "character": 6,
+          "line": 51,
+        },
+        "value": "label:end;",
+        "word": "end",
+      },
+    ],
+    "l2d": [
+      {
+        "input": ";label:l2d;",
+        "position": {
+          "character": 6,
+          "line": 46,
+        },
+        "value": ";label:l2d;",
+        "word": "l2d",
+      },
+    ],
+  },
+  "setVar": {},
+}
+`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_performs.txt 1`] = `
+{
+  "choose": {
+    "1": {
+      "line": 1,
+      "options": [
+        {
+          "text": "cherryBlossoms",
+          "value": "cherryBlossoms",
+        },
+      ],
+    },
+  },
+  "deps": [],
+  "label": {
+    "cherryBlossoms": [
+      {
+        "input": "label: cherryBlossoms;",
+        "position": {
+          "character": 6,
+          "line": 3,
+        },
+        "value": "label: cherryBlossoms;",
+        "word": "cherryBlossoms",
+      },
+    ],
+    "heavySnow": [
+      {
+        "input": "label: heavySnow;",
+        "position": {
+          "character": 6,
+          "line": 18,
+        },
+        "value": "label: heavySnow;",
+        "word": "heavySnow",
+      },
+    ],
+    "performs": [
+      {
+        "input": "label: performs;",
+        "position": {
+          "character": 6,
+          "line": 0,
+        },
+        "value": "label: performs;",
+        "word": "performs",
+      },
+    ],
+    "rain": [
+      {
+        "input": "label: rain;",
+        "position": {
+          "character": 6,
+          "line": 8,
+        },
+        "value": "label: rain;",
+        "word": "rain",
+      },
+    ],
+    "snow": [
+      {
+        "input": "label: snow;",
+        "position": {
+          "character": 6,
+          "line": 13,
+        },
+        "value": "label: snow;",
+        "word": "snow",
+      },
+    ],
+  },
+  "setVar": {},
+}
+`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_var.txt 1`] = `
+{
+  "choose": {},
+  "deps": [],
+  "label": {},
+  "setVar": {
+    "a": [
+      {
+        "desc": "",
+        "input": "setVar:a=3;",
+        "isGetUserInput": false,
+        "isGlobal": false,
+        "position": {
+          "character": 7,
+          "line": 5,
+        },
+        "value": "3",
+        "word": "a",
+      },
+    ],
+    "bg": [
+      {
+        "desc": "",
+        "input": "setVar:bg=bg.webp;",
+        "isGetUserInput": false,
+        "isGlobal": false,
+        "position": {
+          "character": 7,
+          "line": 0,
+        },
+        "value": "bg.webp",
+        "word": "bg",
+      },
+      {
+        "desc": "",
+        "input": "setVar:bg=WebGalEnter.webp -when=a>2;",
+        "isGetUserInput": false,
+        "isGlobal": false,
+        "position": {
+          "character": 7,
+          "line": 6,
+        },
+        "value": "WebGalEnter.webp",
+        "word": "bg",
+      },
+    ],
+    "func": [
+      {
+        "desc": "",
+        "input": "setVar:func=variable interpolation;",
+        "isGetUserInput": false,
+        "isGlobal": false,
+        "position": {
+          "character": 7,
+          "line": 8,
+        },
+        "value": "variable",
+        "word": "func",
+      },
+    ],
+    "speaker": [
+      {
+        "desc": "",
+        "input": "setVar:speaker=WebGAL;",
+        "isGetUserInput": false,
+        "isGlobal": false,
+        "position": {
+          "character": 7,
+          "line": 2,
+        },
+        "value": "WebGAL",
+        "word": "speaker",
+      },
+    ],
+  },
+}
+`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_zh_cn.txt 1`] = `
+{
+  "choose": {
+    "29": {
+      "line": 29,
+      "options": [
+        {
+          "text": "尝试一下",
+          "value": "userInput",
+        },
+        {
+          "text": "算了吧",
+          "value": "toNextPart",
+        },
+      ],
+    },
+    "38": {
+      "line": 38,
+      "options": [
+        {
+          "text": "{egine}",
+          "value": undefined,
+        },
+      ],
+    },
+  },
+  "deps": [],
+  "label": {
+    "choose1": [
+      {
+        "input": "label:choose1;",
+        "position": {
+          "character": 6,
+          "line": 41,
+        },
+        "value": "label:choose1;",
+        "word": "choose1",
+      },
+    ],
+    "choose2": [
+      {
+        "input": "label:choose2;",
+        "position": {
+          "character": 6,
+          "line": 50,
+        },
+        "value": "label:choose2;",
+        "word": "choose2",
+      },
+    ],
+    "end": [
+      {
+        "input": "label:end;",
+        "position": {
+          "character": 6,
+          "line": 62,
+        },
+        "value": "label:end;",
+        "word": "end",
+      },
+    ],
+    "l2d": [
+      {
+        "input": ";label:l2d;",
+        "position": {
+          "character": 6,
+          "line": 57,
+        },
+        "value": ";label:l2d;",
+        "word": "l2d",
+      },
+    ],
+    "toNextPart": [
+      {
+        "input": "label:toNextPart;",
+        "position": {
+          "character": 6,
+          "line": 36,
+        },
+        "value": "label:toNextPart;",
+        "word": "toNextPart",
+      },
+    ],
+    "userInput": [
+      {
+        "input": "label:userInput;",
+        "position": {
+          "character": 6,
+          "line": 31,
+        },
+        "value": "label:userInput;",
+        "word": "userInput",
+      },
+    ],
+  },
+  "setVar": {
+    "name": [
+      {
+        "input": "getUserInput:name -title=如何称呼你 -buttonText=确认 -defaultValue=WebGALPlayer;",
+        "isGetUserInput": true,
+        "position": {
+          "character": 13,
+          "line": 32,
+        },
+        "value": "getUserInput:name -title=如何称呼你 -buttonText=确认 -defaultValue=WebGALPlayer;",
+        "word": "name",
+      },
+    ],
+  },
+}
+`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalText: function_test.txt 1`] = `
+{
+  "choose": {
+    "0": {
+      "line": 0,
+      "options": [
+        {
+          "text": "Lip",
+          "value": undefined,
+        },
+      ],
+    },
+  },
+  "deps": [],
+  "label": {},
+  "setVar": {},
+}
+`;
+
+exports[`真实语料快照（example/game/scene） > analyzeWebgalText: start.txt 1`] = `
+{
+  "choose": {
+    "2": {
+      "line": 2,
+      "options": [
+        {
+          "text": "简体中文",
+          "value": "demo_zh_cn.txt",
+        },
+        {
+          "text": "日本語",
+          "value": "demo_ja.txt",
+        },
+        {
+          "text": "English",
+          "value": "demo_en.txt",
+        },
+        {
+          "text": "Test",
+          "value": "function_test.txt",
+        },
+      ],
+    },
+  },
+  "deps": [
+    {
+      "command": "choose",
+      "fileName": "demo_zh_cn.txt",
+      "line": 2,
+      "position": {
+        "character": 0,
+        "line": 2,
+      },
+    },
+    {
+      "command": "choose",
+      "fileName": "demo_ja.txt",
+      "line": 2,
+      "position": {
+        "character": 0,
+        "line": 2,
+      },
+    },
+    {
+      "command": "choose",
+      "fileName": "demo_en.txt",
+      "line": 2,
+      "position": {
+        "character": 0,
+        "line": 2,
+      },
+    },
+    {
+      "command": "choose",
+      "fileName": "function_test.txt",
+      "line": 2,
+      "position": {
+        "character": 0,
+        "line": 2,
+      },
+    },
+  ],
+  "label": {},
+  "setVar": {
+    "egine": [
+      {
+        "desc": "",
+        "input": "setVar:egine=WebGAL;",
+        "isGetUserInput": false,
+        "isGlobal": false,
+        "position": {
+          "character": 7,
+          "line": 1,
+        },
+        "value": "WebGAL",
+        "word": "egine",
+      },
+    ],
+    "heroine": [
+      {
+        "desc": "",
+        "input": "setVar:heroine=WebGAL;",
+        "isGetUserInput": false,
+        "isGlobal": false,
+        "position": {
+          "character": 7,
+          "line": 0,
+        },
+        "value": "WebGAL",
+        "word": "heroine",
+      },
+    ],
+  },
+}
+`;
