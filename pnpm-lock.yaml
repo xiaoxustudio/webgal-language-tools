@@ -271,9 +271,6 @@ importers:
       vscode-languageserver-textdocument:
         specifier: ^1.0.11
         version: 1.0.14
-      webgal-parser:
-        specifier: ^4.5.18
-        version: 4.6.3
       ws:
         specifier: ^8.17.1
         version: 8.21.3
@@ -323,6 +320,9 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
+      webgal-parser:
+        specifier: ^4.6.5
+        version: 4.6.5
 
   packages/language-client:
     dependencies:
@@ -5051,8 +5051,8 @@ packages:
   wcwidth@1.0.1:
     resolution: {integrity: sha512-XHPEwS0q6TaxcvG85+8EYkbiCux2XtWG2mkc47Ng2A77BQu9+DqIOJldST4HgPkuea7dvKSj5VgX3P1d4rW8Tg==}
 
-  webgal-parser@4.6.3:
-    resolution: {integrity: sha512-edfz2pROjUEtZXQqqTS/2RIFocU5Att8Ei82Dl2Gl0FBQAhvmyP1v+aWOhQIW55nTy0IZ54L5tR3BXopM9SC9w==}
+  webgal-parser@4.6.5:
+    resolution: {integrity: sha512-e/cimA4uUA4tY3cJc7yGTosS2MuhgVc8zVGo6lBBOXDrz4z8a4oq4kYOpj0FMJalWQ/0rFoa5bf+OibT3VliBQ==}
 
   which@2.0.2:
     resolution: {integrity: sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA==}
@@ -10202,7 +10202,7 @@ snapshots:
     dependencies:
       defaults: 1.0.4
 
-  webgal-parser@4.6.3: {}
+  webgal-parser@4.6.5: {}
 
   which@2.0.2:
     dependencies:

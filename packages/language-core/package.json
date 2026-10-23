@@ -24,6 +24,12 @@
 			"browser": "./build/index.mjs",
 			"import": "./build/index.mjs",
 			"require": "./build/index.cjs"
+		},
+		"./syntax": {
+			"types": "./build/syntax.d.cts",
+			"browser": "./build/syntax.mjs",
+			"import": "./build/syntax.mjs",
+			"require": "./build/syntax.cjs"
 		}
 	},
 	"scripts": {
