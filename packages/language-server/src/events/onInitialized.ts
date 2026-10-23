@@ -1,16 +1,11 @@
 import type { ConnectionHandler } from "@/types";
-import { DidChangeConfigurationNotification } from "@volar/language-server";
+import { ClientMethod } from "@webgal/protocol";
 import type { LanguageServerSettings } from "@/server/setting";
 
 export default function (settings: LanguageServerSettings) {
 	return <ConnectionHandler>function (_, connection) {
-		if (settings.hasConfigurationCapability) {
-			connection.client.register(
-				DidChangeConfigurationNotification.type,
-				undefined
-			);
-		}
-		if (settings.hasWorkspaceFolderCapability) {
+		const { hasWorkspaceFolderCapability } = settings.clientCapabilities;
+		if (hasWorkspaceFolderCapability) {
 			connection.workspace.onDidChangeWorkspaceFolders(() => {
 				connection.console.log(
 					"Workspace folder change event received."
@@ -18,6 +13,6 @@ export default function (settings: LanguageServerSettings) {
 			});
 		}
 
-		connection.sendRequest("client/showTip", "WebGal LSP Initialized");
+		connection.sendRequest(ClientMethod.showTip, "WebGal LSP Initialized");
 	};
 }

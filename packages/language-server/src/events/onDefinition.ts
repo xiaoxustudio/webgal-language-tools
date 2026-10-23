@@ -1,71 +1,42 @@
-import { getWordAtPosition } from "@/utils";
 import type { DefinitionLink } from "@volar/language-server";
-import { LocationLink, Range, Position } from "@volar/language-server";
-import type { IDefinetionMap } from "@webgal/language-core";
+import { LocationLink, Range } from "@volar/language-server";
+import type { ScriptIndex, Span, WebGalScript } from "@webgal/language-core";
+import { offsetToPosition } from "@webgal/language-core";
+import { findDefinitionsAt } from "@webgal/language-service";
 import type { TextDocument } from "vscode-languageserver-textdocument";
+
+const toRange = (script: WebGalScript, span: Span): Range =>
+	Range.create(
+		offsetToPosition(script.lineStarts, span.start),
+		offsetToPosition(script.lineStarts, span.end)
+	);
 
 export default function () {
 	return function provideDefinition(
 		document: TextDocument,
-		position: Position,
-		definitionMap: IDefinetionMap
+		position: { line: number; character: number },
+		index: ScriptIndex | undefined,
+		script?: WebGalScript
 	): DefinitionLink[] {
-		const text = document.getText();
-		const findWord = getWordAtPosition(document, position);
-		const definitionLinks: DefinitionLink[] = [];
-		if (!findWord) {
-			return definitionLinks;
+		if (!script || !index) {
+			return [];
 		}
-		const documentTextArray = text.split("\n");
-		const currentLine = documentTextArray[position.line];
-
-		const commandType = currentLine.substring(
-			0,
-			currentLine.indexOf(":") !== -1
-				? currentLine.indexOf(":")
-				: currentLine.indexOf(";")
+		const result = findDefinitionsAt(
+			script,
+			index,
+			document.offsetAt(position)
 		);
-
-		const jumpLabelMap = definitionMap.label;
-		const setVarMap = definitionMap.setVar;
-
-		const targetPool = ["jumpLabel", "choose"].includes(commandType)
-			? jumpLabelMap
-			: setVarMap;
-		if (!targetPool) {
-			return definitionLinks;
+		if (!result || result.targets.length === 0) {
+			return [];
 		}
-		const targetPoolArray = targetPool[findWord.word];
-		if (!targetPoolArray) {
-			return definitionLinks;
-		}
-		for (const current of targetPoolArray) {
-			if (current.word === findWord.word && current.position) {
-				definitionLinks.push(
-					LocationLink.create(
-						document.uri,
-						Range.create(
-							Position.create(position.line, findWord.start),
-							Position.create(position.line, findWord.end)
-						),
-						Range.create(
-							Position.create(
-								current.position.line,
-								current.position.character
-							),
-							Position.create(
-								current.position.line,
-								current.position.character
-							)
-						),
-						Range.create(
-							Position.create(0, 0),
-							Position.create(0, 0)
-						)
-					)
-				);
-			}
-		}
-		return definitionLinks;
+		const originRange = toRange(script, result.originSpan);
+		return result.targets.map((target) =>
+			LocationLink.create(
+				document.uri,
+				toRange(script, target.span),
+				toRange(script, target.selectionSpan),
+				originRange
+			)
+		);
 	};
 }

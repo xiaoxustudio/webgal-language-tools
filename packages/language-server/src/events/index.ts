@@ -7,21 +7,30 @@ import type {
 	FoldingRange,
 	Hover,
 	InlayHint,
+	Location,
 	Position,
 	Range,
+	ReferenceContext,
+	SemanticTokensLegend,
+	WorkspaceEdit,
 	LanguageServicePlugin
 } from "@volar/language-server";
 import type { ConnectionDocumentsType } from "@/types";
 import type { TextDocument } from "vscode-languageserver-textdocument";
+import { WebGalProject } from "@webgal/language-core";
 import {
-	getWebgalDefinitionMap,
+	SEMANTIC_TOKEN_MODIFIERS,
+	SEMANTIC_TOKEN_TYPES
+} from "@webgal/language-service";
+import {
+	getCommandTypeAtPosition,
 	getWebgalDocumentLinkCandidates,
 	getWebgalFoldingRanges,
-	getWebgalLineCommandTypes,
+	getWebgalIndex,
+	getWebgalScript,
 	getWebgalSourceUriString,
 	getWebgalVirtualCodeText
 } from "@/utils";
-import { getWebgalVirtualCodeLines } from "@/utils";
 
 import onDid from "./onDid";
 import onInitialized from "./onInitialized";
@@ -29,18 +38,45 @@ import onDocumentFormattingConnection from "./onDocumentFormattingConnection";
 import onCompletion from "./onCompletion";
 import onDefinition from "./onDefinition";
 import onDocumentLinks from "./onDocumentLinks";
-import onFoldingRanges from "./onFoldingRanges";
 import onHover from "./onHover";
 import onInlayHint from "./onInlayHint";
 import onDiagnostics from "./onDiagnostics";
+import onReferences from "./onReferences";
+import onSemanticTokens from "./onSemanticTokens";
+import { prepareRenameAt, renameAt } from "./onRename";
+import { createConnectionHost } from "@/server/host";
+import { refreshSceneCatalog } from "@/server/sceneCatalog";
 import type { LanguageServerSettings } from "../server/setting";
+
+export interface WebgalSession {
+	project: WebGalProject;
+	invalidateSceneCatalog(): void;
+	ensureSceneCatalog(): Promise<void>;
+}
+
+export function createWebgalSession(connection: Connection): WebgalSession {
+	const project = new WebGalProject();
+	let pending: Promise<void> | undefined;
+	return {
+		project,
+		invalidateSceneCatalog() {
+			pending = undefined;
+			project.clearSceneCatalog();
+		},
+		ensureSceneCatalog() {
+			pending ??= refreshSceneCatalog(project, connection);
+			return pending;
+		}
+	};
+}
 
 export function registerConnectionHandlers(
 	documents: ConnectionDocumentsType,
 	connection: Connection,
-	settings: LanguageServerSettings
+	settings: LanguageServerSettings,
+	session: WebgalSession
 ) {
-	const onDidHandler = onDid(settings);
+	const onDidHandler = onDid(settings, session);
 	const onInitializedHandler = onInitialized(settings);
 
 	onInitializedHandler(documents, connection);
@@ -50,16 +86,19 @@ export function registerConnectionHandlers(
 
 export function createWebgalService(
 	connection: Connection,
-	settings: LanguageServerSettings
+	settings: LanguageServerSettings,
+	session: WebgalSession
 ): LanguageServicePlugin {
 	const featureOptions = settings.getFeatureOptions();
-	const onCompletionHandler = onCompletion();
-	const onHoverHandler = onHover(settings);
+	const host = createConnectionHost(connection);
+	const onCompletionHandler = onCompletion(host);
+	const onHoverHandler = onHover(host);
 	const onDefinitionHandler = onDefinition();
-	const onDocumentLinksHandler = onDocumentLinks();
-	const onFoldingRangesHandler = onFoldingRanges();
-	const onDiagnosticsHandler = onDiagnostics(settings);
-	const onInlayHintHandler = onInlayHint(settings);
+	const onDocumentLinksHandler = onDocumentLinks(host);
+	const onDiagnosticsHandler = onDiagnostics(settings.clientCapabilities);
+	const onInlayHintHandler = onInlayHint();
+	const onReferencesHandler = onReferences();
+	const onSemanticTokensHandler = onSemanticTokens();
 	const services: LanguageServicePlugin = {
 		name: "webgal-service",
 		capabilities: {
@@ -90,23 +129,46 @@ export function createWebgalService(
 				? { foldingRangeProvider: true }
 				: {}),
 			...(featureOptions.definition ? { definitionProvider: true } : {}),
-			...(featureOptions.inlayHint ? { inlayHintProvider: {} } : {})
+			...(featureOptions.references ? { referencesProvider: true } : {}),
+			...(featureOptions.inlayHint ? { inlayHintProvider: {} } : {}),
+			...(featureOptions.semanticTokens
+				? {
+						semanticTokensProvider: {
+							legend: {
+								tokenTypes: [...SEMANTIC_TOKEN_TYPES],
+								tokenModifiers: [...SEMANTIC_TOKEN_MODIFIERS]
+							}
+						}
+					}
+				: {})
 		},
 		create(context) {
-			const getDefinitionMap = (document: TextDocument) =>
-				getWebgalDefinitionMap(context, document);
 			const getVirtualCodeText = (document: TextDocument) =>
 				getWebgalVirtualCodeText(context, document);
-			const getVirtualCodeLines = (document: TextDocument) =>
-				getWebgalVirtualCodeLines(context, document);
-			const getLineCommandTypes = (document: TextDocument) =>
-				getWebgalLineCommandTypes(context, document);
+			const getScript = (document: TextDocument) =>
+				getWebgalScript(context, document, session.project);
+			const getIndex = (document: TextDocument) =>
+				getWebgalIndex(context, document, session.project);
+			const getCommandTypeAt = (
+				document: TextDocument,
+				position: Position
+			) =>
+				getCommandTypeAtPosition(
+					context,
+					document,
+					position,
+					session.project
+				);
 			const getSourceUriString = (document: TextDocument) =>
 				getWebgalSourceUriString(context, document);
 			const getDocumentLinkCandidates = (document: TextDocument) =>
-				getWebgalDocumentLinkCandidates(context, document);
+				getWebgalDocumentLinkCandidates(
+					context,
+					document,
+					session.project
+				);
 			const getFoldingRanges = (document: TextDocument) =>
-				getWebgalFoldingRanges(context, document);
+				getWebgalFoldingRanges(context, document, session.project);
 			return {
 				...(featureOptions.completion
 					? {
@@ -119,10 +181,8 @@ export function createWebgalService(
 									items: await onCompletionHandler(
 										document,
 										position,
-										connection,
-										getDefinitionMap(document),
-										getVirtualCodeLines(document),
-										getLineCommandTypes(document),
+										getIndex(document),
+										getScript(document),
 										getSourceUriString(document),
 										featureOptions.resourceCompletion
 									)
@@ -131,23 +191,24 @@ export function createWebgalService(
 						}
 					: {}),
 				...(featureOptions.hover
-						? {
-								async provideHover(
-									document: TextDocument,
-									position: Position
-								): Promise<Hover> {
-									return onHoverHandler(
-										document,
-										position,
-										connection,
-										getDefinitionMap(document),
-										getLineCommandTypes(document),
-										getSourceUriString(document),
-										getDocumentLinkCandidates(document)
-									);
-								}
+					? {
+							async provideHover(
+								document: TextDocument,
+								position: Position
+							): Promise<Hover> {
+								return onHoverHandler(
+									document,
+									position,
+									getIndex(document),
+									getScript(document),
+									getCommandTypeAt(document, position),
+									getSourceUriString(document),
+									getDocumentLinkCandidates(document),
+									settings.snapshot
+								);
 							}
-						: {}),
+						}
+					: {}),
 				...(featureOptions.definition
 					? {
 							provideDefinition(
@@ -157,7 +218,56 @@ export function createWebgalService(
 								return onDefinitionHandler(
 									document,
 									position,
-									getDefinitionMap(document)
+									getIndex(document),
+									getScript(document)
+								);
+							}
+						}
+					: {}),
+				...(featureOptions.references
+					? {
+							provideReferences(
+								document: TextDocument,
+								position: Position,
+								referenceContext: ReferenceContext
+							): Location[] {
+								return onReferencesHandler(
+									document,
+									position,
+									referenceContext,
+									getSourceUriString(document),
+									getIndex(document),
+									getScript(document),
+									session.project
+								);
+							}
+						}
+					: {}),
+				...(featureOptions.rename
+					? {
+							prepareRename(
+								document: TextDocument,
+								position: Position
+							) {
+								return prepareRenameAt(
+									document,
+									position,
+									getScript(document)
+								);
+							},
+							provideRenameEdits(
+								document: TextDocument,
+								position: Position,
+								newName: string
+							): WorkspaceEdit {
+								return renameAt(
+									document,
+									position,
+									newName,
+									getScript(document),
+									getIndex(document),
+									session.project,
+									getSourceUriString(document)
 								);
 							}
 						}
@@ -169,7 +279,6 @@ export function createWebgalService(
 							): Promise<DocumentLink[]> {
 								return onDocumentLinksHandler(
 									document,
-									connection,
 									getDocumentLinkCandidates(document)
 								);
 							}
@@ -180,10 +289,7 @@ export function createWebgalService(
 							provideFoldingRanges(
 								document: TextDocument
 							): FoldingRange[] {
-								return onFoldingRangesHandler(
-									document,
-									getFoldingRanges(document)
-								);
+								return getFoldingRanges(document);
 							}
 						}
 					: {}),
@@ -191,14 +297,34 @@ export function createWebgalService(
 					? {
 							async provideInlayHints(
 								document: TextDocument,
-								range: Range
+								_range: Range
 							): Promise<InlayHint[]> {
 								return onInlayHintHandler(
+									getIndex(document),
+									getScript(document),
+									settings.snapshot
+								);
+							}
+						}
+					: {}),
+				...(featureOptions.semanticTokens
+					? {
+							provideDocumentSemanticTokens(
+								document: TextDocument,
+								range: Range,
+								legend: SemanticTokensLegend
+							) {
+								if (
+									!settings.snapshot
+										.isShowSemanticHighlighting
+								) {
+									return [];
+								}
+								return onSemanticTokensHandler(
+									getScript(document),
 									document,
 									range,
-									connection,
-									getDefinitionMap(document),
-									getVirtualCodeLines(document)
+									legend
 								);
 							}
 						}
@@ -208,10 +334,13 @@ export function createWebgalService(
 							async provideDiagnostics(
 								document: TextDocument
 							): Promise<Diagnostic[]> {
+								await session.ensureSceneCatalog();
 								return onDiagnosticsHandler(
 									document,
-									connection,
-									getVirtualCodeText(document)
+									getVirtualCodeText(document),
+									getSourceUriString(document),
+									session.project,
+									settings.snapshot
 								);
 							}
 						}

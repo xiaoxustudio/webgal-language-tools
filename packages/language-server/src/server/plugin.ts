@@ -4,9 +4,15 @@ import {
 	createWebgalVirtualCode,
 	updateWebgalVirtualCode
 } from "./virtualCode";
-import { languageConfigId, languageId } from "@webgal/language-core";
+import {
+	languageConfigId,
+	languageId,
+	type WebGalProject
+} from "@webgal/language-core";
 
-const webgalLanguagePlugin: LanguagePlugin<URI> = {
+export const createWebgalLanguagePlugin = (
+	project: WebGalProject
+): LanguagePlugin<URI> => ({
 	getLanguageId(scriptId) {
 		const path = scriptId.path.toLowerCase();
 		if (scriptId.scheme !== "file") {
@@ -33,13 +39,12 @@ const webgalLanguagePlugin: LanguagePlugin<URI> = {
 		if (![languageId, languageConfigId].includes(langId)) {
 			return;
 		}
-		return createWebgalVirtualCode(scriptId, languageId, snapshot);
+		return createWebgalVirtualCode(project, scriptId, langId, snapshot);
 	},
 	updateVirtualCode(_scriptId, virtualCode, newSnapshot) {
 		if (![languageId, languageConfigId].includes(virtualCode.languageId)) {
 			return;
 		}
-		return updateWebgalVirtualCode(virtualCode, newSnapshot);
+		return updateWebgalVirtualCode(project, virtualCode, newSnapshot);
 	}
-};
-export default webgalLanguagePlugin;
+});

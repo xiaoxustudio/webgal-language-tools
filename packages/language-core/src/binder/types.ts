@@ -1,0 +1,86 @@
+import type { Span, WebGalLanguageId } from "../ast/types";
+
+export type VariableValueType = "number" | "boolean" | "string";
+
+export interface VarSymbol {
+	name: string;
+	span: Span;
+	line: number;
+	isGlobal: boolean;
+	isGetUserInput: boolean;
+	inferredType: VariableValueType;
+	initText?: string;
+	doc?: string;
+	statementText: string;
+}
+
+export interface LabelSymbol {
+	name: string;
+	span: Span;
+	line: number;
+	statementText: string;
+}
+
+export type ReferenceKind = "variable" | "label" | "scene";
+
+export type ReferenceSyntax = "interpolation" | "expression" | "literal";
+
+export interface ScriptReference {
+	kind: ReferenceKind;
+	name: string;
+	span: Span;
+	line: number;
+	command: string;
+	fromFlagArgument: boolean;
+	syntax: ReferenceSyntax;
+	crossFile: boolean;
+}
+
+export interface SceneDep {
+	fileName: string;
+	command: string;
+	span: Span;
+	line: number;
+}
+
+export type SemanticDiagnosticSeverity = "error" | "warning" | "hint";
+
+export type SemanticDiagnosticCode =
+	| "undefined-label"
+	| "duplicate-label"
+	| "undefined-variable"
+	| "unknown-scene-file"
+	| "unused-variable"
+	| "unreachable-label"
+	| "unreachable-code";
+
+export interface SemanticDiagnostic {
+	code: SemanticDiagnosticCode;
+	severity: SemanticDiagnosticSeverity;
+	message: string;
+	span: Span;
+	line: number;
+}
+
+export interface ScriptIndex {
+	uri: string;
+	languageId: WebGalLanguageId;
+	variables: Map<string, VarSymbol[]>;
+	labels: Map<string, LabelSymbol[]>;
+	references: ScriptReference[];
+	deps: SceneDep[];
+	diagnostics: SemanticDiagnostic[];
+}
+
+export const emptyScriptIndex = (
+	uri = "",
+	languageId: WebGalLanguageId = "webgal"
+): ScriptIndex => ({
+	uri,
+	languageId,
+	variables: new Map(),
+	labels: new Map(),
+	references: [],
+	deps: [],
+	diagnostics: []
+});

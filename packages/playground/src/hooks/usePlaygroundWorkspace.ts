@@ -2,12 +2,12 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import * as Monaco from "monaco-editor";
 import type { EditorProps } from "@monaco-editor/react";
 import initWorker from "../init-worker";
-import { pathToUri, uriToPath } from "@webgal/language-service";
-import type { VirtualEntry, VirtualFileSystem } from "@webgal/language-service";
+import { pathToUri, uriToPath } from "@webgal/language-client";
+import type { VirtualEntry, VirtualFileSystem } from "@webgal/language-client";
 import {
 	createWebgalMonacoWorkspace,
 	type WebgalMonacoWorkspace
-} from "@webgal/language-service/monaco";
+} from "@webgal/language-client/monaco";
 
 type ApplyRemoteVfsInput = {
 	vfs: VirtualFileSystem;

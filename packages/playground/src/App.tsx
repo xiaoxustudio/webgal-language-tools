@@ -1,13 +1,13 @@
 import { useCallback, useMemo } from "react";
 import { loader } from "@monaco-editor/react";
 import * as Monaco from "monaco-editor";
-import { initWebgalMonaco } from "@webgal/language-service/monaco";
+import { initWebgalMonaco } from "@webgal/language-client/monaco";
 
 import StartText from "./assets/start.txt?raw";
 import ConfigText from "./assets/config.txt?raw";
 import corePackage from "../../language-core/package.json";
 import serverPackage from "../../language-server/package.json";
-import servicePackage from "../../language-service/package.json";
+import servicePackage from "../../language-client/package.json";
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 import EditorPane from "./components/EditorPane";

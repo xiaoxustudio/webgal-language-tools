@@ -1,16 +1,6 @@
 import { URI } from "vscode-uri";
 
-/**
- * 路径 / URI 纯字符串工具。
- *
- * 这里不做任何 I/O，也不依赖 Node，因此 Node、浏览器、Worker 中行为一致。
- * 以前 `language-server` 与 `language-service` 各写了一套（且行为略有差异），
- * 现统一到此处，两个包共用同一份实现。
- */
-
-/** Windows 盘符形式的本地路径，如 `C:\Users` 或 `C:/Users` */
 const WINDOWS_DRIVE_PATH = /^[a-zA-Z]:[\\/]/;
-/** URI 中带前导斜杠的 Windows 盘符路径，如 `/C:/Users` */
 const WINDOWS_DRIVE_URI_PATH = /^\/[a-zA-Z]:\//;
 
 /** 规范化路径：反斜杠转正斜杠、折叠重复斜杠、补齐前导斜杠、去掉尾部斜杠 */
@@ -80,8 +70,7 @@ export const toVfsPath = (value: string) =>
 /**
  * 取 URI 的路径段数组，忽略 scheme、authority、查询串、hash 与空段。
  *
- * 以前代码里用 `uri.split("/")` 再取 `length - 3` 之类的下标来访问，
- * 既读不懂又在边界长度下行为异常，改用此函数后按下标语义访问即可。
+ * 按下标语义访问（`uri.split("/")` 再取 `length - 3` 这类写法在边界长度下行为异常）。
  */
 export const getUriPathSegments = (uri: string): string[] => {
 	const withoutQuery = uri.split(/[?#]/)[0] ?? "";

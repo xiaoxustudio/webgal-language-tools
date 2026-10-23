@@ -1,0 +1,48 @@
+{
+	"name": "@webgal/protocol",
+	"version": "0.2.0",
+	"type": "module",
+	"main": "build/index.cjs",
+	"module": "build/index.mjs",
+	"types": "build/index.d.cts",
+	"license": "MPL-2.0",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/xiaoxustudio/webgal-language-tools.git",
+		"directory": "packages/protocol"
+	},
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	},
+	"files": [
+		"build/**/*"
+	],
+	"exports": {
+		".": {
+			"browser": {
+				"types": "./build/index.d.mts",
+				"default": "./build/index.mjs"
+			},
+			"import": {
+				"types": "./build/index.d.mts",
+				"default": "./build/index.mjs"
+			},
+			"require": {
+				"types": "./build/index.d.cts",
+				"default": "./build/index.cjs"
+			}
+		}
+	},
+	"scripts": {
+		"build": "tsdown",
+		"format": " prettier --write \"src/**/*.ts\"",
+		"lint": "eslint \"src/**/*.ts\" --fix",
+		"typecheck": "tsc --noEmit",
+		"watch": "tsdown --watch"
+	},
+	"devDependencies": {
+		"tsdown": "catalog:",
+		"typescript": "catalog:"
+	}
+}

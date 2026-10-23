@@ -14,11 +14,50 @@ const fromRoot = (relative: string) =>
  */
 export default defineConfig({
 	test: {
+		/**
+		 * 覆盖率只统计**源码**（架构文档 §5「可测试」验收项写的就是
+		 * 「packages 下每个包的 src」）。不限定的话，`language-server` 会 import 到
+		 * `@webgal/language-service` 的 `build/index.mjs`，
+		 * 于是打包产物混进报告 —— 那不是我们要考核的代码。
+		 *
+		 * 跑法：`pnpm test:coverage`（需要 `@vitest/coverage-v8`，已进 catalog）。
+		 */
+		coverage: {
+			include: ["packages/*/src/**/*.ts"],
+			exclude: [
+				// 生成物（由 `pnpm gen` 从引擎类型产出，不手写）
+				"packages/language-core/src/schema/state.generated.ts",
+				// 纯 re-export / 常量声明，没有可执行逻辑
+				"packages/*/src/**/index.ts"
+			],
+			reporter: ["text", "json-summary"]
+		},
 		projects: [
 			{
 				test: {
 					name: "core",
 					include: ["packages/language-core/tests/**/*.test.ts"]
+				}
+			},
+			{
+				test: {
+					name: "protocol",
+					include: ["packages/protocol/tests/**/*.test.ts"]
+				}
+			},
+			{
+				// language-service 的纯 feature 测试：不启动 LSP，是「验收标准」的落点
+				test: {
+					name: "service",
+					include: ["packages/language-service/tests/**/*.test.ts"]
+				}
+			},
+			{
+				// language-client 的纯逻辑测试（内存 VFS 等）：它依赖 monaco /
+				// @codingame/*，所以只在需要时按 project 单独跑，别拖慢其它套件
+				test: {
+					name: "client",
+					include: ["packages/language-client/tests/**/*.test.ts"]
 				}
 			},
 			{

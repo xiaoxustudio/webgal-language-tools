@@ -1,1 +1,0 @@
-export { toLspDiagnostics } from "./convert";

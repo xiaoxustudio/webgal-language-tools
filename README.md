@@ -6,12 +6,14 @@
 
 ## Packages
 
-| packages                                                | 版本                                                                      | 描述                   |
-| :------------------------------------------------------ | :------------------------------------------------------------------------ | :--------------------- |
-| [@webgal/language-core](./packages/language-core)       | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-core)    | 包含部分配置与核心工具 |
-| [@webgal/language-server](./packages/language-server)   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-server)  | LSP 语言服务器         |
-| [@webgal/language-service](./packages/language-service) | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-service) | LSP 语言服务           |
-| [playground](./packages/playground)                     |                                                                           | 演示                   |
+| packages                                                  | 版本                                                                        | 描述                                          |
+| :-------------------------------------------------------- | :-------------------------------------------------------------------------- | :-------------------------------------------- |
+| [@webgal/language-core](./packages/language-core)         | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-core)      | 语言内核：Lexer / Parser / Binder / Project / Schema |
+| [@webgal/protocol](./packages/protocol)                   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Fprotocol)           | 自定义 LSP 协议契约（方法名与类型）            |
+| [@webgal/language-service](./packages/language-service)   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-service)   | 纯语言服务（无 LSP / I/O）                     |
+| [@webgal/language-client](./packages/language-client)     | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-client)    | 客户端集成：VFS / Monaco / 语法与主题          |
+| [@webgal/language-server](./packages/language-server)     | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-server)    | LSP 语言服务器                                 |
+| [playground](./packages/playground)                       |                                                                             | 演示                                          |
 
 
 | extension                                        | 描述        |
@@ -71,7 +73,7 @@ import {
 	createMemoryFileSystem,
 	initWebgalMonaco,
 	createWebgalMonacoLanguageClient
-} from "@webgal/language-service/monaco";
+} from "@webgal/language-client/monaco";
 
 await initWebgalMonaco();
 
@@ -117,7 +119,7 @@ export function WebgalEditor() {
 ###### 基础用法：VFS 文件操作
 
 ```ts
-import { createMemoryFileSystem } from "@webgal/language-service/monaco";
+import { createMemoryFileSystem } from "@webgal/language-client/monaco";
 
 const vfs = createMemoryFileSystem({ root: "file:///game" });
 
@@ -138,7 +140,7 @@ import * as monaco from "monaco-editor";
 import {
   createMemoryFileSystem,
   createWebgalMonacoWorkspace
-} from "@webgal/language-service/monaco";
+} from "@webgal/language-client/monaco";
 
 const editor = monaco.editor.create(document.getElementById("editor")!);
 const vfs = createMemoryFileSystem({ root: "file:///game" });
@@ -160,7 +162,7 @@ const displayPath = workspace.getDisplayPath("file:///game/scene/start.txt");
 
 ```ts
 import path from "path";
-import { createNodeFileSystem } from "@webgal/language-service/node";
+import { createNodeFileSystem } from "@webgal/language-client/node";
 import { startServer } from "@webgal/language-server/node";
 import type { LspFeatureOptions } from "@webgal/language-server";
 
@@ -207,7 +209,7 @@ import {
   initWebgalMonaco,
   createWebgalMonacoLanguageClientWithWorker,
   createMemoryFileSystem
-} from "@webgal/language-service/monaco";
+} from "@webgal/language-client/monaco";
 
 export function WebgalEditor() {
   const clientRef = useRef<{ worker: Worker } | null>(null);

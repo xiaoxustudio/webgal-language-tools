@@ -2,8 +2,8 @@ import * as monaco from "monaco-editor";
 import {
 	createMemoryFileSystem,
 	createWebgalMonacoLanguageClient
-} from "@webgal/language-service/monaco";
-import type { VirtualEntry } from "@webgal/language-service";
+} from "@webgal/language-client/monaco";
+import type { VirtualEntry } from "@webgal/language-client";
 
 type InitWSOptions = {
 	tree?: VirtualEntry;

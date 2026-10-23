@@ -2,7 +2,12 @@
 
 English | [中文](./README.md) 
 
-WebGAL language service integration package, providing capabilities such as Monaco initialization, syntax and theme resources, VFS, and client processors.
+WebGAL language service package: pure language logic — `(doc, project, host, cfg)`
+in, completion / hover / definition / references / diagnostics out.
+
+It does not depend on LSP, does no I/O, and has no Monaco / vscode dependency.
+Monaco initialization, VFS and client request handlers live in
+**`@webgal/language-client`**; this package no longer re-exports any client code.
 
 ## Install
 

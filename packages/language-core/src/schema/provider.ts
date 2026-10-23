@@ -1,34 +1,30 @@
-import type { CompletionItem, MarkupContent } from "@volar/language-server";
-import {
-	CompletionItemKind,
-	MarkupKind,
-	InsertTextFormat
-} from "@volar/language-server";
+import type { CompletionItem, MarkupContent } from "./tableTypes";
+import { CompletionItemKind, MarkupKind, InsertTextFormat } from "./tableTypes";
 
 export const WebGALCommandPrefix =
 	"https://docs.openwebgal.com/script-reference/commands/";
 
 export enum commandType {
-	say, // 对话
-	changeBg, // 更改背景
-	changeFigure, // 更改立绘
-	bgm, // 更改背景音乐
-	video, // 播放视频
-	pixi, // pixi演出
-	pixiInit, // pixi初始化
-	intro, // 黑屏文字演示
-	miniAvatar, // 小头像
-	changeScene, // 切换场景
-	choose, // 分支选择
-	end, // 结束游戏
-	setComplexAnimation, // 动画演出
-	setFilter, // 设置效果
-	label, // 标签
-	jumpLabel, // 跳转标签
-	chooseLabel, // 选择标签
-	setVar, // 设置变量
-	if, // 条件跳转
-	callScene, // 调用场景
+	say,
+	changeBg,
+	changeFigure,
+	bgm,
+	video,
+	pixi,
+	pixiInit,
+	intro,
+	miniAvatar,
+	changeScene,
+	choose,
+	end,
+	setComplexAnimation,
+	setFilter,
+	label,
+	jumpLabel,
+	chooseLabel,
+	setVar,
+	if,
+	callScene,
 	showVars,
 	unlockCg,
 	unlockBgm,
@@ -43,20 +39,11 @@ export enum commandType {
 	getUserInput,
 	applyStyle,
 	wait,
-	callSteam
+	callSteam,
+	return
 }
 
-export type CommandName = Extract<keyof typeof commandType, string>;
-export type CommandNameSpecial = Exclude<
-	CommandName,
-	| "playVideo"
-	| "video"
-	| "pixi"
-	| "setFilter"
-	| "chooseLabel"
-	| "if"
-	| "comment"
->;
+export type CommandNameSpecial = keyof typeof WebGALKeywords;
 
 export function markdown(content: string): MarkupContent {
 	return {
@@ -378,6 +365,13 @@ changeFigure:xxx.png -blendMode=add;
 		detail: `option -none`,
 		insertText: "none"
 	},
+	clearFigure: {
+		label: "clear",
+		kind: CompletionItemKind.Constant,
+		documentation: markdown(`将语句内容替换为空字符串`),
+		detail: `option -clear`,
+		insertText: "clear"
+	},
 	animationFlag: {
 		kind: CompletionItemKind.Constant,
 		label: "animationFlag",
@@ -485,6 +479,21 @@ changeFigure:xxx.json -motion=angry -expression=angry01;
 
 \`\`\`webgal
 changeFigure:xxx.json -motion=angry -expression=angry01;
+\`\`\`
+  `)
+	},
+	skin: {
+		kind: CompletionItemKind.Constant,
+		label: "skin",
+		insertText: "skin=",
+		detail: "Spine 皮肤",
+		documentation: markdown(`
+对于 Spine 立绘，填写皮肤名称，切换到对应的 skin。
+如需同时切换 Spine 的动画与皮肤，继续使用 \`motion\` 指定动画，使用 \`skin\` 指定皮肤。
+
+\`\`\`webgal
+changeFigure:character_x/model.json?type=spine -skin=default;
+changeFigure:character_x/model.json?type=spine -motion=anime_00_wait -skin=03_surprise;
 \`\`\`
   `)
 	},
@@ -670,6 +679,27 @@ label:turn-2;
 二周目;
 changeScene:二周目剧情.txt;
 \`\`\`
+  `)
+	},
+	local: {
+		kind: CompletionItemKind.Constant,
+		label: "local",
+		insertText: "local",
+		detail: "局部变量",
+		documentation: markdown(`
+写入当前场景的局部变量，也就是 \`callScene\` 传进来的参数所在的那个命名空间。
+局部变量随场景调用结束而消失，不会影响调用方的同名变量。
+
+不加 \`-local\` 时，\`setVar:hp=hp-30;\` 写的是普通变量，而读取 \`{hp}\` 时局部变量优先，
+结果就是这次写入读不出来。要改传进来的参数，必须加 \`-local\`。
+
+\`\`\`webgal
+; battle.txt，由 callScene:battle.txt -hp=100 调用
+setVar:hp=hp-30 -local; 改的是传进来的 hp
+旁白:受到攻击，剩余血量 {hp}。
+\`\`\`
+
+> \`-local\` 与 \`-global\` 互斥，同时写时按 \`-global\` 处理。
   `)
 	},
 	ease: {
@@ -882,15 +912,15 @@ getUserInput:player_name -rule=^.{1,2}$ -ruleText=$0不符合1-2个字符;
 	},
 	ruleButtonText: {
 		kind: CompletionItemKind.Constant,
-		label: "ruleText",
-		insertText: "ruleText=",
+		label: "ruleButtonText",
+		insertText: "ruleButtonText=",
 		detail: "错误弹窗按钮文本",
 		documentation: markdown(`
 设置校验不通过时弹出的错误弹窗的按钮文本。
 
 默认为\`OK\`
 \`\`\`webgal
-getUserInput:player_name -rule=^.{1,2}$ -ruleText=$0不符合1-2个字符;
+getUserInput:player_name -rule=^.{1,2}$ -ruleText=$0不符合1-2个字符 -ruleButtonText=确定;
 \`\`\`
   `)
 	},
@@ -902,29 +932,124 @@ getUserInput:player_name -rule=^.{1,2}$ -ruleText=$0不符合1-2个字符;
 		documentation: markdown(`
 等待时不可打断
   `)
+	},
+	writeReturnTo: {
+		kind: CompletionItemKind.Constant,
+		label: "writeReturnTo",
+		insertText: "writeReturnTo=",
+		detail: "接收返回值的变量名",
+		documentation: markdown(`
+\`callScene\` 的参数：把被调用场景 \`return\` 的返回值写入调用方的哪个变量。
+不写该参数时返回值被丢弃。
+  `)
+	},
+	ignoreDefault: {
+		kind: CompletionItemKind.Constant,
+		label: "ignoreDefault",
+		insertText: "ignoreDefault",
+		detail: "动画只写显式字段",
+		documentation: markdown(`
+让本条命令的动画**只应用显式写出的变换字段**，不把整份变换补全写进去。
+
+- 在 \`changeFigure\` / \`changeBg\` / \`setTransition\` 上：作用于入/退场动画
+  （引擎写入 \`enterAnimationIgnoreDefault\` / \`exitAnimationIgnoreDefault\`）。
+- 在 \`setTransform\` / \`setAnimation\` / \`setTempAnimation\` 上：效果与 \`-parallel\` 相同，
+  只改写出来的字段，其余字段保持原样（引擎里是 \`writeFullEffect = !parallel && !ignoreDefault\`）。
+
+\`\`\`webgal
+changeFigure:1/open_eyes.png -enter=fadeIn -ignoreDefault;
+\`\`\`
+  `)
+	},
+	parallel: {
+		kind: CompletionItemKind.Constant,
+		label: "parallel",
+		insertText: "parallel",
+		detail: "动画并行播放",
+		documentation: markdown(`
+让动画与目标对象上**已有的动画并行**播放，而不是顶掉它。
+
+不加 \`-parallel\` 时，同目标的旧动画会被卸载（后写的命令顶掉先写的）；
+加上之后，两条动画可以同时作用在同一个对象上。
+
+\`\`\`webgal
+setTransform:{"position":{"x":500}} -target=aaa -parallel;
+\`\`\`
+  `)
+	},
+	order: {
+		kind: CompletionItemKind.Constant,
+		label: "order",
+		insertText: "order=",
+		detail: "鉴赏排序",
+		documentation: markdown(`
+在鉴赏（CG / 背景）里的排序号。
+
+- \`unlockCg\`：直接指定这张 CG 在鉴赏中的位置。
+- \`changeBg\`：要同时写 \`-unlockname\`（把这张背景收进鉴赏）才起作用。
+
+\`\`\`webgal
+unlockCg:xgmain.jpeg -name=星光咖啡馆与死神之蝶 -series=1 -order=1;
+\`\`\`
+  `)
+	},
+	left13: {
+		kind: CompletionItemKind.Constant,
+		label: "left13",
+		insertText: "left13",
+		detail: "左起 1/3 处",
+		documentation: markdown(`
+舞台**左起 1/3** 处的位置。
+
+- 在 \`changeFigure\` 上：立绘出场的初始位置（配合 \`-id\` 可以摆多个立绘）。
+- 在 \`say\` 上：指定本句对话所属的、位于该位置的立绘。
+  `)
+	},
+	right13: {
+		kind: CompletionItemKind.Constant,
+		label: "right13",
+		insertText: "right13",
+		detail: "左起 2/3 处",
+		documentation: markdown(`
+舞台**左起 2/3** 处的位置（与 \`-left13\` 左右对称）。
+
+- 在 \`changeFigure\` 上：立绘出场的初始位置。
+- 在 \`say\` 上：指定本句对话所属的、位于该位置的立绘。
+  `)
+	},
+	left14: {
+		kind: CompletionItemKind.Constant,
+		label: "left14",
+		insertText: "left14",
+		detail: "左起 1/4 处",
+		documentation: markdown(`
+舞台**左起 1/4** 处的位置。
+
+- 在 \`changeFigure\` 上：立绘出场的初始位置。
+- 在 \`say\` 上：指定本句对话所属的、位于该位置的立绘。
+  `)
+	},
+	right14: {
+		kind: CompletionItemKind.Constant,
+		label: "right14",
+		insertText: "right14",
+		detail: "左起 3/4 处",
+		documentation: markdown(`
+舞台**左起 3/4** 处的位置（与 \`-left14\` 左右对称）。
+
+- 在 \`changeFigure\` 上：立绘出场的初始位置。
+- 在 \`say\` 上：指定本句对话所属的、位于该位置的立绘。
+  `)
 	}
 } as const;
 
-// 通用全局参数
 export const globalArgs = [argsMap.when, argsMap.next, argsMap.continue];
 
 export const commandURL =
 	"https://docs.openwebgal.com/script-reference/commands/";
 
-export type IArgs = Record<keyof typeof argsMap, Partial<CompletionItem>>;
+export type IArgs = (typeof argsMap)[keyof typeof argsMap];
 
-export type WebGALKeyWords = Record<
-	CommandNameSpecial,
-	{
-		type: commandType;
-		desc: string;
-		args: IArgs[];
-	} & Partial<CompletionItem>
->;
-
-/**
- * @description: 关键字
- */
 export const WebGALKeywords = {
 	say: {
 		type: commandType.say,
@@ -934,14 +1059,17 @@ export const WebGALKeywords = {
 			argsMap.notend,
 			argsMap.concat,
 			argsMap.fontSize,
-			argsMap.idFigure,
 			argsMap.figureId,
 			argsMap.speaker,
 			argsMap.vocal,
 			argsMap.clear,
 			argsMap.leftSay,
 			argsMap.rightSay,
-			argsMap.centerSay
+			argsMap.centerSay,
+			argsMap.left13,
+			argsMap.right13,
+			argsMap.left14,
+			argsMap.right14
 		],
 		label: "say",
 		kind: CompletionItemKind.Function,
@@ -968,7 +1096,9 @@ say:<text>;
 			argsMap.series,
 			argsMap.enterAnimation,
 			argsMap.exitAnimation,
-			argsMap.ease
+			argsMap.ease,
+			argsMap.order,
+			argsMap.ignoreDefault
 		],
 		label: "changeBg",
 		kind: CompletionItemKind.Function,
@@ -1009,7 +1139,15 @@ changeBg:<fileName> [-next] [-enter=animationName] [-exit=animationName];
 			argsMap.ease,
 			argsMap.blink,
 			argsMap.focus,
-			argsMap.blendMode
+			argsMap.blendMode,
+			argsMap.skin,
+			argsMap.clearFigure,
+			argsMap.noneFigure,
+			argsMap.ignoreDefault,
+			argsMap.left13,
+			argsMap.right13,
+			argsMap.left14,
+			argsMap.right14
 		],
 		label: "changeFigure",
 		kind: CompletionItemKind.Function,
@@ -1235,7 +1373,7 @@ label:part_2; // 创建名为 part_2 的 label
 	setVar: {
 		type: commandType.setVar,
 		desc: "设置变量命令。",
-		args: [argsMap.when, argsMap.global],
+		args: [argsMap.when, argsMap.global, argsMap.local],
 		label: "setVar",
 		kind: CompletionItemKind.Function,
 		documentation: `\`\`\`webgal
@@ -1250,14 +1388,16 @@ setVar:<expression>;
 	callScene: {
 		type: commandType.callScene,
 		desc: "调用场景命令。",
-		args: [argsMap.when],
+		args: [argsMap.when, argsMap.writeReturnTo],
 		label: "callScene",
 		kind: CompletionItemKind.Function,
 		documentation: `如果你需要在执行完调用的场景后回到先前的场景（即父场景），你可以使用 callScene 来调用场景
 \`\`\`webgal
 callScene:Chapter-2.txt;
+callScene:check_key.txt -writeReturnTo=has_key;
 callScene:<newSceneFileName>;
-\`\`\``,
+\`\`\`
+加 \`-writeReturnTo=<变量名>\` 可以接住被调用场景里 \`return:<值>\` 的返回值。`,
 		detail: `场景调用`,
 		insertText: "callScene:$1;$2"
 	},
@@ -1277,7 +1417,7 @@ showVars;
 	unlockCg: {
 		type: commandType.unlockCg,
 		desc: "解锁立绘命令。",
-		args: [argsMap.when, argsMap.name, argsMap.series],
+		args: [argsMap.when, argsMap.name, argsMap.series, argsMap.order],
 		label: "unlockCg",
 		kind: CompletionItemKind.Function,
 		documentation: `\`\`\`webgal
@@ -1334,7 +1474,9 @@ setTextbox:[hide] [others];
 			argsMap.continue,
 			argsMap.target,
 			argsMap.writeDefault,
-			argsMap.keep
+			argsMap.keep,
+			argsMap.parallel,
+			argsMap.ignoreDefault
 		],
 		label: "setAnimation",
 		kind: CompletionItemKind.Function,
@@ -1367,7 +1509,9 @@ playEffect:<fileName>;
 			argsMap.continue,
 			argsMap.target,
 			argsMap.writeDefault,
-			argsMap.keep
+			argsMap.keep,
+			argsMap.parallel,
+			argsMap.ignoreDefault
 		],
 		label: "setTempAnimation",
 		kind: CompletionItemKind.Function,
@@ -1390,7 +1534,9 @@ setTempAnimation: -target=<targetId>r;
 			argsMap.ease,
 			argsMap.writeDefault,
 			argsMap.keep,
-			argsMap.duration
+			argsMap.duration,
+			argsMap.parallel,
+			argsMap.ignoreDefault
 		],
 		label: "setTransform",
 		kind: CompletionItemKind.Function,
@@ -1409,7 +1555,8 @@ setTransform: -target=<targetId> -duration=number;
 			argsMap.when,
 			argsMap.target,
 			argsMap.enterAnimation,
-			argsMap.exitAnimation
+			argsMap.exitAnimation,
+			argsMap.ignoreDefault
 		],
 		label: "setTransition",
 		kind: CompletionItemKind.Function,
@@ -1484,6 +1631,25 @@ callSteam: -achievementId=achievementId;
 \`\`\``,
 		detail: `调用 Steam`,
 		insertText: "callSteam:$1;$2"
+	},
+	return: {
+		type: commandType.return,
+		desc: "返回命令。从被 callScene 调用的场景中返回。",
+		args: [argsMap.when],
+		label: "return",
+		kind: CompletionItemKind.Function,
+		documentation: `从被 \`callScene\` 调用的场景中返回，用于中途提前结束该场景
+\`\`\`webgal
+callScene:check_key.txt -writeReturnTo=has_key;
+return:true -when=key_count>0;
+return:false;
+return;
+\`\`\`
+冒号后是返回值，求值规则与 \`setVar\` 相同；写回调用方的哪个变量由调用方的
+\`-writeReturnTo\` 决定，未指定则丢弃。不写返回值时返回空字符串。
+只对 \`callScene\` 调用进来的场景有效，在最外层场景使用没有任何效果。`,
+		detail: `从被调用的场景返回`,
+		insertText: "return:$1;$2"
 	}
 };
 
@@ -1491,7 +1657,6 @@ export const WebGALKeywordsKeys = Object.keys(
 	WebGALKeywords
 ) as CommandNameSpecial[];
 
-/* server可用补全Map */
 export const WebgGALKeywordsCompletionMap = WebGALKeywordsKeys.map(
 	(v) =>
 		({
@@ -1512,8 +1677,8 @@ export const WebgGALKeywordsCompletionMap = WebGALKeywordsKeys.map(
 );
 
 export interface WebGALConfigToken extends Partial<CompletionItem> {
-	desc: string; // 描述
-	require?: boolean; // 是否必须
+	desc: string;
+	require?: boolean;
 }
 
 export const WebGALConfigMap: Record<string, WebGALConfigToken> = {

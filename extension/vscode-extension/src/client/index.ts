@@ -6,6 +6,7 @@ import { LanguageClient, TransportKind } from "vscode-languageclient/node";
 import type { ExtensionContext } from "vscode";
 import { Uri, workspace } from "vscode";
 import { selector, selectorConfig } from "@/utils/utils";
+import { ServerNotification } from "@webgal/protocol";
 
 export async function createClient(
 	context: ExtensionContext
@@ -49,9 +50,9 @@ export async function createClient(
 	);
 
 	const { createWebgalClientHandlers, registerWebgalClientHandlers } =
-		await import("@webgal/language-service");
+		await import("@webgal/language-client");
 	const { createNodeFileSystem } =
-		await import("@webgal/language-service/node");
+		await import("@webgal/language-client/node");
 
 	const rootPath =
 		workspace.workspaceFolders?.[0]?.uri.fsPath ?? process.cwd();
@@ -63,31 +64,26 @@ export async function createClient(
 
 	registerWebgalClientHandlers(client, handlers);
 
-	/**
-	 * 从 VSCode 配置中提取 WebGalLanguageServer 节的完整配置对象。
-	 * 不能直接使用 workspace.getConfiguration().get("WebGalLanguageServer")，
-	 * 因为 "WebGalLanguageServer" 是 section 名而非 property 名，该调用返回 undefined。
-	 */
 	function extractWebGalConfig(): {
-			maxNumberOfProblems: number;
-			isShowWarning: boolean;
-			isShowHint: string;
-			isShowImagePreview: boolean;
-		} {
-			const cfg = workspace.getConfiguration("WebGalLanguageServer");
-			return {
-				maxNumberOfProblems: cfg.get<number>("maxNumberOfProblems", 1000),
-				isShowWarning: cfg.get<boolean>("isShowWarning", true),
-				isShowHint: cfg.get<string>("isShowHint", "变量名后"),
-				isShowImagePreview: cfg.get<boolean>("isShowImagePreview", true)
-			};
-		}
+		maxNumberOfProblems: number;
+		isShowWarning: boolean;
+		isShowHint: string;
+		isShowImagePreview: boolean;
+		isShowSemanticHighlighting: boolean;
+	} {
+		const cfg = workspace.getConfiguration("WebGalLanguageServer");
+		return {
+			maxNumberOfProblems: cfg.get<number>("maxNumberOfProblems", 1000),
+			isShowWarning: cfg.get<boolean>("isShowWarning", true),
+			isShowHint: cfg.get<string>("isShowHint", "变量名后"),
+			isShowImagePreview: cfg.get<boolean>("isShowImagePreview", true),
+			isShowSemanticHighlighting: cfg.get<boolean>(
+				"isShowSemanticHighlighting",
+				false
+			)
+		};
+	}
 
-	/**
-	 * 将当前配置推送给语言服务器。
-	 * 使用自定义通知 "webgal/updateConfiguration" 而非标准 didChangeConfiguration，
-	 * 避免 @volar/language-server 或 vscode-languageclient@9 拦截/吞掉通知。
-	 */
 	function pushConfigurationToServer() {
 		const config = extractWebGalConfig();
 		console.log(
@@ -95,7 +91,7 @@ export async function createClient(
 			JSON.stringify(config)
 		);
 		client
-			.sendNotification("webgal/updateConfiguration", config)
+			.sendNotification(ServerNotification.updateConfiguration, config)
 			.catch((e) =>
 				console.error(
 					"[WebGalLanguageServer] Failed to send config:",
@@ -104,16 +100,12 @@ export async function createClient(
 			);
 	}
 
-	// 服务端就绪后主动推送一次初始配置（vscode-languageclient@9 已废弃自动同步）
-	// v9 没有 onReady()，改用 onDidChangeState 监听（State.Running === 2）
 	client.onDidChangeState((e) => {
 		if (e.newState === 2) {
 			pushConfigurationToServer();
 		}
 	});
 
-	// vscode-languageclient@9 的 SyncConfigurationFeature 已废弃，不会发送 didChangeConfiguration
-	// 这里手动监听配置变更并通知服务器
 	context.subscriptions.push(
 		workspace.onDidChangeConfiguration((event) => {
 			if (event.affectsConfiguration("WebGalLanguageServer")) {

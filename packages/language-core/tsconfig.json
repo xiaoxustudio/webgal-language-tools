@@ -11,6 +11,6 @@
 			"@/*": ["./src/*"]
 		}
 	},
-	"include": ["src", "tests"],
-	"exclude": ["node_modules", "build", "scripts"]
+	"include": ["src", "tests", "scripts"],
+	"exclude": ["node_modules", "build"]
 }

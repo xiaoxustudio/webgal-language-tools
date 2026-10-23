@@ -9,11 +9,16 @@ import { DebugAdapterDescriptorFactory } from "./debug/activeDebug";
 import { debug } from "vscode";
 import { selector } from "./utils/utils";
 import { DebugConfigurationProvider } from "./ws/config";
-import { defaultConfig } from "@webgal/language-core";
+import { defaultConfig, setFsAccessor } from "@webgal/language-core";
+import { ServerNotification } from "@webgal/protocol";
 
 let client: BaseLanguageClient;
 
 export async function activate(context: vscode.ExtensionContext) {
+	const { createNodeFileAccessor } =
+		await import("@webgal/language-client/node");
+	setFsAccessor(createNodeFileAccessor());
+
 	client = await createClient(context);
 	await client.start();
 	activateAutoInsertion("webgal", client);
@@ -59,7 +64,7 @@ export function deactivate() {
 async function restartLspServer() {
 	try {
 		if (client) {
-			await client.sendNotification("webgal/restartServer");
+			await client.sendNotification(ServerNotification.restartServer);
 			vscode.window.showInformationMessage("WebGal 语言服务器已重启");
 		}
 	} catch (e) {

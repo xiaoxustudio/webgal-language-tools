@@ -1,4 +1,4 @@
-let Game_Data = {}; // 游戏全局配置
+let Game_Data = {};
 let WS: any = null;
 
 export function getGameData() {

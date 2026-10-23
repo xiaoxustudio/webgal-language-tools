@@ -186,6 +186,12 @@
 					"type": "boolean",
 					"default": true,
 					"description": "%WebGalLanguageServer.isShowImagePreview.description%"
+				},
+				"WebGalLanguageServer.isShowSemanticHighlighting": {
+					"scope": "resource",
+					"type": "boolean",
+					"default": false,
+					"description": "%WebGalLanguageServer.isShowSemanticHighlighting.description%"
 				}
 			}
 		},
@@ -199,6 +205,21 @@
 				"language": "webgal-config",
 				"scopeName": "source.webgal-config",
 				"path": "./syntaxes/webgal-config.tmLanguage.json"
+			}
+		],
+		"semanticTokenScopes": [
+			{
+				"language": "webgal",
+				"scopes": {
+					"keyword": ["support.function.command.webgal"],
+					"function": ["variable.parameter.webgal"],
+					"variable": ["variable.other.webgal"],
+					"parameter": ["variable.parameter.webgal"],
+					"string": ["variable.other.webgal"],
+					"number": ["variable.other.webgal"],
+					"property": ["variable.other.webgal"],
+					"comment": ["comment.line.webgal"]
+				}
 			}
 		]
 	},
@@ -231,9 +252,10 @@
 	},
 	"dependencies": {
 		"@vscode/debugadapter": "^1.65.0",
-		"@webgal/language-core": "workspace:*",
-		"@webgal/language-server": "workspace:*",
-		"@webgal/language-service": "workspace:*",
+    "@webgal/language-client": "workspace:*",
+    "@webgal/language-core": "workspace:*",
+    "@webgal/language-server": "workspace:*",
+    "@webgal/protocol": "workspace:*",
 		"angular-expressions": "^1.5.1",
 		"vscode-debugadapter": "^1.51.0",
 		"vscode-debugprotocol": "^1.51.0",

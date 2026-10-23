@@ -1,4 +1,4 @@
-import type { VirtualEntry, VirtualFileSystem } from "@webgal/language-service";
+import type { VirtualEntry, VirtualFileSystem } from "@webgal/language-client";
 
 const treeJson = {
 	type: "dir",

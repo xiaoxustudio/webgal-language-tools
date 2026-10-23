@@ -2,16 +2,15 @@
 	"extends": "../../tsconfig.base.json",
 	"compilerOptions": {
 		"outDir": "build",
-		"lib": ["ES2021", "DOM"],
+		"lib": ["ES2021"],
 		"module": "esnext",
 		"moduleResolution": "bundler",
-		"resolveJsonModule": true,
 		"types": ["@types/node"],
 		"paths": {
 			"@/*": ["./src/*"]
 		}
 	},
-	"include": ["src/**/*.ts", "syntaxes/**/*.json", "themes/**/*.json"],
+	"include": ["src/**/*.ts", "tests/**/*.ts"],
 	"exclude": ["node_modules", "build", "scripts"],
 	"references": [
 		{

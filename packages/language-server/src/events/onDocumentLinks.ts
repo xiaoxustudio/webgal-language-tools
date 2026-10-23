@@ -1,119 +1,37 @@
-import { getTypeDirectory } from "@webgal/language-core";
-import type { Connection, DocumentLink } from "@volar/language-server";
-import { Range, Position } from "@volar/language-server";
-import { isGameConfigUri } from "@webgal/language-core";
-import type { TextDocument } from "vscode-languageserver-textdocument";
+import type { DocumentLink } from "@volar/language-server";
+import { Position, Range } from "@volar/language-server";
+import type { DocumentLinkCandidate } from "@webgal/language-core";
+import {
+	resolveDocumentLinks,
+	type WebGalHost
+} from "@webgal/language-service";
 import { URI } from "vscode-uri";
-import type { WebgalDocumentLinkCandidate } from "@/types";
 
-/** 图片文件扩展名 */
-const IMAGE_EXTENSIONS = /\.(png|jpg|jpeg|gif|bmp|webp|svg)$/i;
+const toFileTarget = (path: string): string =>
+	path.startsWith("file://")
+		? URI.parse(path).toString()
+		: URI.file(path).toString();
 
-/** 判断文件路径是否为图片 */
-export function isImageFile(path: string): boolean {
-	return IMAGE_EXTENSIONS.test(path);
-}
-
-/** 构建图片预览 Markdown 内容 */
-export function buildImagePreviewMarkdown(fileUri: string, filePath: string): string {
-	return `![Preview](${fileUri}|height=200)\n\n${filePath}`;
-}
-
-/** 解析候选文件的实际路径 */
-export async function resolveCandidateFile(
-	candidate: WebgalDocumentLinkCandidate,
-	currentDirectory: string,
-	isConfig: boolean,
-	connection: Connection
-): Promise<string | null> {
-	const matchText = candidate.text;
-	const dirResources = getTypeDirectory(candidate.command, matchText);
-	let targetPath: string;
-	if (isConfig) {
-		targetPath = await connection.sendRequest<string>(
-			"client/FJoin",
-			currentDirectory + "/"
-		);
-	} else {
-		targetPath = await connection.sendRequest<string>(
-			"client/FJoin",
-			currentDirectory + "/" + dirResources
-		);
-	}
-	const defaultPath = await connection.sendRequest<string>(
-		"client/FJoin",
-		targetPath + "/" + matchText
-	);
-
-	let stat = await connection.sendRequest<unknown>(
-		"client/FStat",
-		defaultPath
-	);
-	let resolvedPath = defaultPath;
-
-	if (!stat) {
-		const foundPath = await connection.sendRequest<string>(
-			"client/findFile",
-			[currentDirectory, matchText]
-		);
-		if (foundPath) {
-			resolvedPath = foundPath;
-			stat = await connection.sendRequest<unknown>(
-				"client/FStat",
-				resolvedPath
-			);
-		}
-	}
-
-	return stat ? resolvedPath : null;
-}
-
-export default function () {
+export default function (host: WebGalHost) {
 	return async function provideDocumentLinks(
-		document: TextDocument,
-		connection: Connection,
-		candidates: WebgalDocumentLinkCandidate[]
+		document: { uri: string },
+		candidates: DocumentLinkCandidate[]
 	): Promise<DocumentLink[]> {
-		const toFileTarget = (path: string | null) => {
-			if (!path) {
-				return undefined;
-			}
-			if (path.startsWith("file://")) {
-				return URI.parse(path).toString();
-			}
-			return URI.file(path).toString();
-		};
-		const currentDirectory = await connection.sendRequest<string>(
-			"client/currentDirectory"
+		const links = await resolveDocumentLinks({
+			uri: document.uri,
+			candidates,
+			host
+		});
+		return links.map(
+			(link) =>
+				({
+					target: toFileTarget(link.path),
+					range: Range.create(
+						Position.create(link.line, link.start),
+						Position.create(link.line, link.end)
+					),
+					tooltip: link.tooltip
+				}) as DocumentLink
 		);
-		const documentLinks: DocumentLink[] = [];
-		const isConfig = isGameConfigUri(document.uri);
-		for (const candidate of candidates) {
-			const resolvedPath = await resolveCandidateFile(
-				candidate,
-				currentDirectory,
-				isConfig,
-				connection
-			);
-
-			if (!resolvedPath) {
-				continue;
-			}
-
-			const fileUri = toFileTarget(resolvedPath)!;
-			// 图片预览由 hover handler 负责，这里 tooltip 只显示路径
-			const tooltip = resolvedPath;
-
-			documentLinks.push({
-				target: fileUri,
-				range: Range.create(
-					Position.create(candidate.line, candidate.start),
-					Position.create(candidate.line, candidate.end)
-				),
-				tooltip
-			} as DocumentLink);
-		}
-
-		return [...documentLinks];
 	};
 }

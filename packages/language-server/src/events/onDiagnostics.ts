@@ -1,27 +1,59 @@
-import type { Connection, Diagnostic } from "@volar/language-server";
+import type { Diagnostic } from "@volar/language-server";
+import { DiagnosticSeverity, Range } from "@volar/language-server";
+import type { WebGalProject } from "@webgal/language-core";
+import {
+	computeDiagnostics,
+	type DiagnosticDescriptor
+} from "@webgal/language-service";
 import type { TextDocument } from "vscode-languageserver-textdocument";
-import { validateText } from "@webgal/language-core";
-import { toLspDiagnostics } from "@/diagnostics/convert";
-import type { LanguageServerSettings } from "@/server/setting";
-import { defaultSettings } from "@/server/setting";
+import type { ClientCapabilities, WebGalSettings } from "@/types";
 
-export default function (settings: LanguageServerSettings) {
+const SEVERITY: Record<DiagnosticDescriptor["severity"], DiagnosticSeverity> = {
+	error: DiagnosticSeverity.Error,
+	warning: DiagnosticSeverity.Warning,
+	info: DiagnosticSeverity.Information,
+	hint: DiagnosticSeverity.Hint
+};
+
+export default function (capabilities: ClientCapabilities) {
 	return async function provideDiagnostics(
 		document: TextDocument,
-		connection: Connection,
-		text: string
+		text: string,
+		uri: string,
+		project: WebGalProject,
+		config: Readonly<WebGalSettings>
 	): Promise<Diagnostic[]> {
-		const config =
-			(await settings.getDocumentSettings(connection, document.uri)) ??
-			defaultSettings;
-		if (!config.isShowWarning) {
-			return [];
-		}
-		const items = validateText(text, config.maxNumberOfProblems);
-		return toLspDiagnostics(
-			items,
-			document,
-			settings.hasDiagnosticRelatedInformationCapability
+		return computeDiagnostics({ text, uri, project, config }).map(
+			(item) => {
+				const range = Range.create(
+					document.positionAt(item.span.start),
+					document.positionAt(item.span.end)
+				);
+				const diagnostic: Diagnostic = {
+					severity: SEVERITY[item.severity],
+					range,
+					message: item.message,
+					source: item.source
+				};
+				if (item.code) {
+					diagnostic.code = item.code;
+				}
+				if (
+					item.related &&
+					capabilities.hasDiagnosticRelatedInformationCapability
+				) {
+					diagnostic.relatedInformation = [
+						{
+							location: {
+								uri: document.uri,
+								range: { ...range }
+							},
+							message: item.related
+						}
+					];
+				}
+				return diagnostic;
+			}
 		);
 	};
 }

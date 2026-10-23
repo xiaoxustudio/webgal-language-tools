@@ -1,7 +1,7 @@
 import {
 	createMemoryFileSystem,
 	createWebgalMonacoLanguageClient
-} from "@webgal/language-service/monaco";
+} from "@webgal/language-client/monaco";
 import * as monaco from "monaco-editor";
 
 export const initWebSocketAndStartClient = (

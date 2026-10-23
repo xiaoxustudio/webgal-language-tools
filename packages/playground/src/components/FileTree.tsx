@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { ReactNode } from "react";
-import type { VirtualEntry } from "@webgal/language-service";
+import type { VirtualEntry } from "@webgal/language-client";
 
 type FileTreeProps = {
 	tree: VirtualEntry | null;
@@ -32,7 +32,8 @@ export default function FileTree({
 		depth: number
 	): ReactNode => {
 		const isDir = entry.type === "dir";
-		const name = path === rootPath ? "game" : (path.split("/").pop() ?? path);
+		const name =
+			path === rootPath ? "game" : (path.split("/").pop() ?? path);
 		const isSelected = selectedPath === path;
 		if (isDir) {
 			const collapsedState = !isExpanded(path);

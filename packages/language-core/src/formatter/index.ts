@@ -2,12 +2,12 @@ import jsBeautify from "js-beautify";
 const formatRegex = /(\s{2,}-\S+)/;
 
 export interface FormatConfig {
-	indentSize: number; // 缩进大小
-	indentStyle: "space" | "tab"; // 缩进风格
-	trailingSemicolon: boolean; // 是否添加尾随分号
-	keyValueSpace: boolean; // 键值对之间是否添加空格
-	normalizeWhitespace: boolean; // 是否规范化空白字符
-	keepWhitespaceBeginComment: boolean; // 注释开头保留空格
+	indentSize: number;
+	indentStyle: "space" | "tab";
+	trailingSemicolon: boolean;
+	keyValueSpace: boolean;
+	normalizeWhitespace: boolean;
+	keepWhitespaceBeginComment: boolean;
 }
 
 export const defaultConfig: FormatConfig = {

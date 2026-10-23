@@ -1,5 +1,5 @@
 import type { ChangeEvent } from "react";
-import type { VirtualEntry } from "@webgal/language-service";
+import type { VirtualEntry } from "@webgal/language-client";
 import FileTree from "./FileTree";
 
 type SidebarProps = {

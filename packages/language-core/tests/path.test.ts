@@ -11,11 +11,6 @@ import {
 	uriToPath
 } from "../src/path";
 
-/**
- * 这些用例同时是 Phase 0 重构的验收点：
- * `isGameConfigUri` 必须等价替换原先散落在 onHover / onDocumentLinks 里的
- * `pathArray[length - 3]` 魔法下标写法。
- */
 describe("path / uri 工具", () => {
 	describe("normalizePath", () => {
 		it("反斜杠转正斜杠并折叠重复斜杠", () => {

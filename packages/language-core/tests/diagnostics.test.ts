@@ -25,8 +25,6 @@ describe("validateText", () => {
 	});
 
 	it("冒号后带空格的规范语句不报错", () => {
-		// MISSING_SPACE_AFTER_COLON 规则要求 `key: value` 形式，
-		// 这也是 formatText 产出的格式，两者定义保持一致。
 		expect(ids("changeBg: bg.webp -next;\nsetVar: a=1;\n")).toEqual([]);
 	});
 

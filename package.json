@@ -1,6 +1,6 @@
 {
 	"private": true,
-	"packageManager": "pnpm@11.26.0+sha512.fc0e2bf890b9f983611f1ab68c0637bce914390653699f83c1a78b005ed25f2c81e77920c8fd8eee2ecf0b58b28cdcb00a84d97f69bcf7c56b2f344710238664",
+	"packageManager": "pnpm@12.9.0",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/xiaoxustudio/webgal-language-tools.git"
@@ -9,7 +9,8 @@
 		"node": ">=22.0.0"
 	},
 	"scripts": {
-		"dev": "lerna run dev --scope playground",
+		"dev": "lerna run dev:ws --scope playground",
+		"dev:web": "lerna run dev --scope playground",
 		"dev:lsp": "lerna run dev:ws --scope playground",
 		"dev:nlsp": "lerna run dev --scope @webgal/language-server",
 		"dev:nlsp-ws": "lerna run dev:ws --scope @webgal/language-server",
@@ -27,6 +28,8 @@
 		"pack": "lerna run pack --scope webgal-for-vscode",
 		"release": "lerna run release --scope webgal-for-vscode",
 		"publish": "lerna run publish --scope webgal-for-vscode",
+		"gen": "lerna run gen --scope @webgal/language-core",
+		"gen:check": "lerna run gen:check --scope @webgal/language-core",
 		"lint": "lerna run lint",
 		"lint:vsc": "lerna run lint --scope webgal-for-vscode",
 		"lint:core": "lerna run lint --scope @webgal/language-core",
@@ -46,12 +49,14 @@
 		"typecheck:server": "lerna run typecheck --scope @webgal/language-server",
 		"typecheck:playground": "lerna run typecheck --scope playground",
 		"test": "vitest run",
-		"test:watch": "vitest"
+		"test:watch": "vitest",
+		"test:coverage": "vitest run --coverage"
 	},
 	"devDependencies": {
 		"@types/node": "latest",
 		"@typescript-eslint/eslint-plugin": "^7.18.0",
 		"@typescript-eslint/parser": "^7.18.0",
+		"@vitest/coverage-v8": "catalog:",
 		"eslint": "^8.57.1",
 		"lerna": "^9.0.7",
 		"prettier": "^3.9.6",

@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { createServer } from "http";
 import path from "path";
-import { createNodeFileSystem } from "@webgal/language-service/node";
+import { createNodeFileSystem } from "@webgal/language-client/node";
 
 const lspPort = Number(process.env.WEBGAL_LSP_PORT ?? "5882");
 const lspPath = process.env.WEBGAL_LSP_PATH ?? "/webgal-lsp";

@@ -1,95 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_animation.txt 1`] = `
-[
-  {
-    "command": "choose",
-    "fileName": "demo_zh_cn.txt",
-    "line": 18,
-    "position": {
-      "character": 0,
-      "line": 18,
-    },
-  },
-  {
-    "command": "choose",
-    "fileName": "demo_ja.txt",
-    "line": 18,
-    "position": {
-      "character": 0,
-      "line": 18,
-    },
-  },
-  {
-    "command": "choose",
-    "fileName": "demo_en.txt",
-    "line": 18,
-    "position": {
-      "character": 0,
-      "line": 18,
-    },
-  },
-]
-`;
-
-exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_changeConfig.txt 1`] = `[]`;
-
-exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_en.txt 1`] = `[]`;
-
-exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_escape.txt 1`] = `[]`;
-
-exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_ja.txt 1`] = `[]`;
-
-exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_performs.txt 1`] = `[]`;
-
-exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_var.txt 1`] = `[]`;
-
-exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: demo_zh_cn.txt 1`] = `[]`;
-
-exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: function_test.txt 1`] = `[]`;
-
-exports[`真实语料快照（example/game/scene） > analyzeWebgalDeps: start.txt 1`] = `
-[
-  {
-    "command": "choose",
-    "fileName": "demo_zh_cn.txt",
-    "line": 2,
-    "position": {
-      "character": 0,
-      "line": 2,
-    },
-  },
-  {
-    "command": "choose",
-    "fileName": "demo_ja.txt",
-    "line": 2,
-    "position": {
-      "character": 0,
-      "line": 2,
-    },
-  },
-  {
-    "command": "choose",
-    "fileName": "demo_en.txt",
-    "line": 2,
-    "position": {
-      "character": 0,
-      "line": 2,
-    },
-  },
-  {
-    "command": "choose",
-    "fileName": "function_test.txt",
-    "line": 2,
-    "position": {
-      "character": 0,
-      "line": 2,
-    },
-  },
-]
-`;
-
-exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_animation.txt 1`] = `
+exports[`真实语料快照（example/game/scene） > scriptToDefinitionMap: demo_animation.txt 1`] = `
 {
   "choose": {
     "18": {
@@ -116,7 +27,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_an
       "fileName": "demo_zh_cn.txt",
       "line": 18,
       "position": {
-        "character": 0,
+        "character": 12,
         "line": 18,
       },
     },
@@ -125,7 +36,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_an
       "fileName": "demo_ja.txt",
       "line": 18,
       "position": {
-        "character": 0,
+        "character": 31,
         "line": 18,
       },
     },
@@ -134,7 +45,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_an
       "fileName": "demo_en.txt",
       "line": 18,
       "position": {
-        "character": 0,
+        "character": 51,
         "line": 18,
       },
     },
@@ -144,7 +55,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_an
 }
 `;
 
-exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_changeConfig.txt 1`] = `
+exports[`真实语料快照（example/game/scene） > scriptToDefinitionMap: demo_changeConfig.txt 1`] = `
 {
   "choose": {},
   "deps": [],
@@ -174,7 +85,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_ch
           "character": 7,
           "line": 9,
         },
-        "value": "GameNum_Double",
+        "value": "GameNum_Double + 5",
         "word": "GameNum_Double",
       },
     ],
@@ -216,7 +127,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_ch
           "character": 7,
           "line": 12,
         },
-        "value": "$stage.bgm.volume",
+        "value": "$stage.bgm.volume * 2",
         "word": "bgm_calc",
       },
     ],
@@ -224,15 +135,19 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_ch
 }
 `;
 
-exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_en.txt 1`] = `
+exports[`真实语料快照（example/game/scene） > scriptToDefinitionMap: demo_en.txt 1`] = `
 {
   "choose": {
     "26": {
       "line": 26,
       "options": [
         {
-          "text": "WebGAL",
-          "value": undefined,
+          "text": "WebGAL History",
+          "value": "choose1",
+        },
+        {
+          "text": "WebGAL Trivia",
+          "value": "choose2",
         },
       ],
     },
@@ -277,17 +192,12 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_en
 }
 `;
 
-exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_escape.txt 1`] = `
+exports[`真实语料快照（example/game/scene） > scriptToDefinitionMap: demo_escape.txt 1`] = `
 {
   "choose": {
     "2": {
       "line": 2,
-      "options": [
-        {
-          "text": "我会显示出来：\\",
-          "value": "\\,\\.\\",
-        },
-      ],
+      "options": [],
     },
   },
   "deps": [],
@@ -296,15 +206,19 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_es
 }
 `;
 
-exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_ja.txt 1`] = `
+exports[`真实语料快照（example/game/scene） > scriptToDefinitionMap: demo_ja.txt 1`] = `
 {
   "choose": {
     "28": {
       "line": 28,
       "options": [
         {
-          "text": "WebGAL",
-          "value": undefined,
+          "text": "WebGAL 歴史",
+          "value": "choose1",
+        },
+        {
+          "text": "WebGAL 豆知識",
+          "value": "choose2",
         },
       ],
     },
@@ -344,23 +258,12 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_ja
         "word": "end",
       },
     ],
-    "l2d": [
-      {
-        "input": ";label:l2d;",
-        "position": {
-          "character": 6,
-          "line": 46,
-        },
-        "value": ";label:l2d;",
-        "word": "l2d",
-      },
-    ],
   },
   "setVar": {},
 }
 `;
 
-exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_performs.txt 1`] = `
+exports[`真实语料快照（example/game/scene） > scriptToDefinitionMap: demo_performs.txt 1`] = `
 {
   "choose": {
     "1": {
@@ -369,6 +272,18 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_pe
         {
           "text": "cherryBlossoms",
           "value": "cherryBlossoms",
+        },
+        {
+          "text": "rain",
+          "value": "rain",
+        },
+        {
+          "text": "snow",
+          "value": "snow",
+        },
+        {
+          "text": "heavySnow",
+          "value": "heavySnow",
         },
       ],
     },
@@ -379,7 +294,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_pe
       {
         "input": "label: cherryBlossoms;",
         "position": {
-          "character": 6,
+          "character": 7,
           "line": 3,
         },
         "value": "label: cherryBlossoms;",
@@ -390,7 +305,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_pe
       {
         "input": "label: heavySnow;",
         "position": {
-          "character": 6,
+          "character": 7,
           "line": 18,
         },
         "value": "label: heavySnow;",
@@ -401,7 +316,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_pe
       {
         "input": "label: performs;",
         "position": {
-          "character": 6,
+          "character": 7,
           "line": 0,
         },
         "value": "label: performs;",
@@ -412,7 +327,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_pe
       {
         "input": "label: rain;",
         "position": {
-          "character": 6,
+          "character": 7,
           "line": 8,
         },
         "value": "label: rain;",
@@ -423,7 +338,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_pe
       {
         "input": "label: snow;",
         "position": {
-          "character": 6,
+          "character": 7,
           "line": 13,
         },
         "value": "label: snow;",
@@ -435,7 +350,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_pe
 }
 `;
 
-exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_var.txt 1`] = `
+exports[`真实语料快照（example/game/scene） > scriptToDefinitionMap: demo_var.txt 1`] = `
 {
   "choose": {},
   "deps": [],
@@ -491,7 +406,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_va
           "character": 7,
           "line": 8,
         },
-        "value": "variable",
+        "value": "variable interpolation",
         "word": "func",
       },
     ],
@@ -513,7 +428,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_va
 }
 `;
 
-exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_zh_cn.txt 1`] = `
+exports[`真实语料快照（example/game/scene） > scriptToDefinitionMap: demo_zh_cn.txt 1`] = `
 {
   "choose": {
     "29": {
@@ -533,8 +448,12 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_zh
       "line": 38,
       "options": [
         {
-          "text": "{egine}",
-          "value": undefined,
+          "text": "{egine} 发展历程",
+          "value": "choose1",
+        },
+        {
+          "text": "{egine} 冷知识",
+          "value": "choose2",
         },
       ],
     },
@@ -574,17 +493,6 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_zh
         "word": "end",
       },
     ],
-    "l2d": [
-      {
-        "input": ";label:l2d;",
-        "position": {
-          "character": 6,
-          "line": 57,
-        },
-        "value": ";label:l2d;",
-        "word": "l2d",
-      },
-    ],
     "toNextPart": [
       {
         "input": "label:toNextPart;",
@@ -611,13 +519,15 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_zh
   "setVar": {
     "name": [
       {
+        "desc": "",
         "input": "getUserInput:name -title=如何称呼你 -buttonText=确认 -defaultValue=WebGALPlayer;",
         "isGetUserInput": true,
+        "isGlobal": false,
         "position": {
           "character": 13,
           "line": 32,
         },
-        "value": "getUserInput:name -title=如何称呼你 -buttonText=确认 -defaultValue=WebGALPlayer;",
+        "value": undefined,
         "word": "name",
       },
     ],
@@ -625,26 +535,75 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: demo_zh
 }
 `;
 
-exports[`真实语料快照（example/game/scene） > analyzeWebgalText: function_test.txt 1`] = `
+exports[`真实语料快照（example/game/scene） > scriptToDefinitionMap: function_test.txt 1`] = `
 {
   "choose": {
     "0": {
       "line": 0,
       "options": [
         {
-          "text": "Lip",
-          "value": undefined,
+          "text": "Lip Sync Animation Test",
+          "value": "demo_animation.txt",
+        },
+        {
+          "text": "Variable interpolation test",
+          "value": "demo_var.txt",
+        },
+        {
+          "text": "Change Config",
+          "value": "demo_changeConfig.txt",
+        },
+        {
+          "text": "Performs",
+          "value": "demo_performs.txt",
         },
       ],
     },
   },
-  "deps": [],
+  "deps": [
+    {
+      "command": "choose",
+      "fileName": "demo_animation.txt",
+      "line": 0,
+      "position": {
+        "character": 32,
+        "line": 0,
+      },
+    },
+    {
+      "command": "choose",
+      "fileName": "demo_var.txt",
+      "line": 0,
+      "position": {
+        "character": 81,
+        "line": 0,
+      },
+    },
+    {
+      "command": "choose",
+      "fileName": "demo_changeConfig.txt",
+      "line": 0,
+      "position": {
+        "character": 110,
+        "line": 0,
+      },
+    },
+    {
+      "command": "choose",
+      "fileName": "demo_performs.txt",
+      "line": 0,
+      "position": {
+        "character": 143,
+        "line": 0,
+      },
+    },
+  ],
   "label": {},
   "setVar": {},
 }
 `;
 
-exports[`真实语料快照（example/game/scene） > analyzeWebgalText: start.txt 1`] = `
+exports[`真实语料快照（example/game/scene） > scriptToDefinitionMap: start.txt 1`] = `
 {
   "choose": {
     "2": {
@@ -675,7 +634,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: start.t
       "fileName": "demo_zh_cn.txt",
       "line": 2,
       "position": {
-        "character": 0,
+        "character": 12,
         "line": 2,
       },
     },
@@ -684,7 +643,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: start.t
       "fileName": "demo_ja.txt",
       "line": 2,
       "position": {
-        "character": 0,
+        "character": 31,
         "line": 2,
       },
     },
@@ -693,7 +652,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: start.t
       "fileName": "demo_en.txt",
       "line": 2,
       "position": {
-        "character": 0,
+        "character": 51,
         "line": 2,
       },
     },
@@ -702,7 +661,7 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: start.t
       "fileName": "function_test.txt",
       "line": 2,
       "position": {
-        "character": 0,
+        "character": 68,
         "line": 2,
       },
     },
@@ -739,4 +698,132 @@ exports[`真实语料快照（example/game/scene） > analyzeWebgalText: start.t
     ],
   },
 }
+`;
+
+exports[`真实语料快照（example/game/scene） > scriptToDeps: demo_animation.txt 1`] = `
+[
+  {
+    "command": "choose",
+    "fileName": "demo_zh_cn.txt",
+    "line": 18,
+    "position": {
+      "character": 12,
+      "line": 18,
+    },
+  },
+  {
+    "command": "choose",
+    "fileName": "demo_ja.txt",
+    "line": 18,
+    "position": {
+      "character": 31,
+      "line": 18,
+    },
+  },
+  {
+    "command": "choose",
+    "fileName": "demo_en.txt",
+    "line": 18,
+    "position": {
+      "character": 51,
+      "line": 18,
+    },
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > scriptToDeps: demo_changeConfig.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > scriptToDeps: demo_en.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > scriptToDeps: demo_escape.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > scriptToDeps: demo_ja.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > scriptToDeps: demo_performs.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > scriptToDeps: demo_var.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > scriptToDeps: demo_zh_cn.txt 1`] = `[]`;
+
+exports[`真实语料快照（example/game/scene） > scriptToDeps: function_test.txt 1`] = `
+[
+  {
+    "command": "choose",
+    "fileName": "demo_animation.txt",
+    "line": 0,
+    "position": {
+      "character": 32,
+      "line": 0,
+    },
+  },
+  {
+    "command": "choose",
+    "fileName": "demo_var.txt",
+    "line": 0,
+    "position": {
+      "character": 81,
+      "line": 0,
+    },
+  },
+  {
+    "command": "choose",
+    "fileName": "demo_changeConfig.txt",
+    "line": 0,
+    "position": {
+      "character": 110,
+      "line": 0,
+    },
+  },
+  {
+    "command": "choose",
+    "fileName": "demo_performs.txt",
+    "line": 0,
+    "position": {
+      "character": 143,
+      "line": 0,
+    },
+  },
+]
+`;
+
+exports[`真实语料快照（example/game/scene） > scriptToDeps: start.txt 1`] = `
+[
+  {
+    "command": "choose",
+    "fileName": "demo_zh_cn.txt",
+    "line": 2,
+    "position": {
+      "character": 12,
+      "line": 2,
+    },
+  },
+  {
+    "command": "choose",
+    "fileName": "demo_ja.txt",
+    "line": 2,
+    "position": {
+      "character": 31,
+      "line": 2,
+    },
+  },
+  {
+    "command": "choose",
+    "fileName": "demo_en.txt",
+    "line": 2,
+    "position": {
+      "character": 51,
+      "line": 2,
+    },
+  },
+  {
+    "command": "choose",
+    "fileName": "function_test.txt",
+    "line": 2,
+    "position": {
+      "character": 68,
+      "line": 2,
+    },
+  },
+]
 `;

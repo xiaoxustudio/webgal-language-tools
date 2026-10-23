@@ -1,5 +1,5 @@
-import type { VirtualFileSystem } from "@webgal/language-service";
-import { createWebgalMonacoLanguageClientWithWorker } from "@webgal/language-service/monaco";
+import type { VirtualFileSystem } from "@webgal/language-client";
+import { createWebgalMonacoLanguageClientWithWorker } from "@webgal/language-client/monaco";
 import * as monaco from "monaco-editor";
 import defaultTree from "./defaultTree";
 

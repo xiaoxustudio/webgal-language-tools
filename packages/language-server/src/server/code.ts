@@ -5,6 +5,7 @@ import {
 } from "@volar/language-service";
 import type { Connection } from "@volar/language-server";
 import { stripWindowsDrivePrefix } from "@webgal/language-core";
+import { ClientMethod } from "@webgal/protocol";
 import type { URI } from "vscode-uri";
 
 export function createClientVfsFileSystem(
@@ -23,7 +24,7 @@ export function createClientVfsFileSystem(
 		stat: async (uri) => {
 			const pathValue = uriToPath(uri);
 			const info = (await connection.sendRequest(
-				"client/FStat",
+				ClientMethod.statPath,
 				pathValue
 			)) as { isFile: boolean; isDirectory: boolean } | null;
 			if (!info) {
@@ -45,14 +46,14 @@ export function createClientVfsFileSystem(
 		readFile: async (uri) => {
 			const pathValue = uriToPath(uri);
 			const content = (await connection.sendRequest(
-				"client/vfs/readFile",
+				ClientMethod.vfsReadFile,
 				pathValue
 			)) as string | null;
 			return content ?? undefined;
 		},
 		readDirectory: async (uri) => {
 			const entries = (await connection.sendRequest(
-				"client/readDirectory",
+				ClientMethod.readDirectory,
 				uri.toString()
 			)) as Array<{ name: string; isDirectory: boolean }> | null;
 			if (!entries) {

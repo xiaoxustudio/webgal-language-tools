@@ -6,7 +6,7 @@ import {
 	useState,
 	type RefObject
 } from "react";
-import type { VirtualEntry, VirtualFileSystem } from "@webgal/language-service";
+import type { VirtualEntry, VirtualFileSystem } from "@webgal/language-client";
 import initWS from "../init";
 
 type ApplyRemoteVfs = (args: {
@@ -20,11 +20,15 @@ type UseWebSocketLspOptions = {
 	applyRemoteVfs: ApplyRemoteVfs;
 	onConnectionFailed?: () => void;
 	connectTimeoutMs?: number;
+	connectAttempts?: number;
+	retryDelayMs?: number;
 };
 
 export function useWebSocketLsp(options: UseWebSocketLspOptions) {
 	const { editorRef, applyRemoteVfs, onConnectionFailed } = options;
 	const connectTimeoutMs = options.connectTimeoutMs ?? 2000;
+	const connectAttempts = options.connectAttempts ?? 12;
+	const retryDelayMs = options.retryDelayMs ?? 500;
 	const webSocketRef = useRef<WebSocket | null>(null);
 	const [webSocketStatus, setWebSocketStatus] = useState<
 		"connected" | "connecting" | "disconnected"
@@ -54,75 +58,76 @@ export function useWebSocketLsp(options: UseWebSocketLspOptions) {
 		const editor = editorRef.current;
 		if (!editor) return false;
 		setWebSocketStatus("connecting");
-		try {
-			const { tree, root } = await fetchBackendTree();
-			const { vfs, webSocket } = initWS(editor, {
-				tree,
-				root
-			});
-			webSocketRef.current = webSocket;
-			await applyRemoteVfs({ vfs, tree, root });
-			const connected = await new Promise<boolean>((resolve) => {
-				let settled = false;
-				const finish = (value: boolean) => {
-					if (settled) return;
-					settled = true;
-					resolve(value);
-				};
-				const handleOpen = () => {
-					window.clearTimeout(timer);
-					cleanup();
+		for (let attempt = 0; attempt < connectAttempts; attempt++) {
+			try {
+				const { tree, root } = await fetchBackendTree();
+				const { vfs, webSocket } = initWS(editor, { tree, root });
+				webSocketRef.current = webSocket;
+				const connected = await new Promise<boolean>((resolve) => {
+					let settled = false;
+					const finish = (value: boolean) => {
+						if (settled) return;
+						settled = true;
+						resolve(value);
+					};
+					const handleOpen = () => {
+						window.clearTimeout(timer);
+						cleanup();
+						finish(true);
+					};
+					const handleClose = () => {
+						window.clearTimeout(timer);
+						cleanup();
+						finish(false);
+					};
+					const handleError = () => {
+						window.clearTimeout(timer);
+						cleanup();
+						finish(false);
+					};
+					const cleanup = () => {
+						webSocket.removeEventListener("open", handleOpen);
+						webSocket.removeEventListener("close", handleClose);
+						webSocket.removeEventListener("error", handleError);
+					};
+					const timer = window.setTimeout(() => {
+						cleanup();
+						finish(false);
+					}, connectTimeoutMs);
+					webSocket.addEventListener("open", handleOpen);
+					webSocket.addEventListener("close", handleClose);
+					webSocket.addEventListener("error", handleError);
+					if (webSocket.readyState === WebSocket.OPEN) {
+						handleOpen();
+					}
+				});
+				if (connected) {
+					await applyRemoteVfs({ vfs, tree, root });
 					setWebSocketStatus("connected");
-					finish(true);
-				};
-				const handleClose = () => {
-					window.clearTimeout(timer);
-					cleanup();
-					webSocketRef.current = null;
-					setWebSocketStatus("disconnected");
-					finish(false);
-				};
-				const handleError = () => {
-					window.clearTimeout(timer);
-					cleanup();
-					webSocketRef.current = null;
-					setWebSocketStatus("disconnected");
-					finish(false);
-				};
-				const cleanup = () => {
-					webSocket.removeEventListener("open", handleOpen);
-					webSocket.removeEventListener("close", handleClose);
-					webSocket.removeEventListener("error", handleError);
-				};
-				const timer = window.setTimeout(() => {
-					cleanup();
-					finish(false);
-				}, connectTimeoutMs);
-				webSocket.addEventListener("open", handleOpen);
-				webSocket.addEventListener("close", handleClose);
-				webSocket.addEventListener("error", handleError);
-				if (webSocket.readyState === WebSocket.OPEN) {
-					handleOpen();
+					return true;
 				}
-			});
-			if (!connected) {
 				closeWebSocket();
-				onConnectionFailed?.();
-				return false;
+			} catch {
+				closeWebSocket();
 			}
-			return true;
-		} catch {
-			setWebSocketStatus("disconnected");
-			onConnectionFailed?.();
-			return false;
+			if (attempt < connectAttempts - 1) {
+				await new Promise((resolve) =>
+					window.setTimeout(resolve, retryDelayMs)
+				);
+			}
 		}
+		setWebSocketStatus("disconnected");
+		onConnectionFailed?.();
+		return false;
 	}, [
 		applyRemoteVfs,
 		closeWebSocket,
+		connectAttempts,
 		connectTimeoutMs,
 		editorRef,
 		fetchBackendTree,
-		onConnectionFailed
+		onConnectionFailed,
+		retryDelayMs
 	]);
 
 	const toggleWebSocket = useCallback(async () => {

@@ -9,12 +9,6 @@ type WsOptions = {
 	path: string | null;
 };
 
-/**
- * 启动WebSocket服务器
- *
- * @param options - WebSocket服务器配置选项，包含端口和路径等信息
- * @returns void
- */
 export async function startWebSocketServer(options: WsOptions) {
 	const [
 		{ WebSocketServer },
@@ -35,18 +29,25 @@ export async function startWebSocketServer(options: WsOptions) {
 }
 
 export function getWsOptions(argv: string[]): WsOptions {
-	let port = Number(process.env.WEBGAL_LSP_WS_PORT ?? 5882);
+	const parsePort = (raw: unknown): number | undefined => {
+		if (typeof raw !== "string" || raw.trim() === "") {
+			return undefined;
+		}
+		const value = Number(raw);
+		return Number.isNaN(value) ? undefined : value;
+	};
+	let port = parsePort(process.env.WEBGAL_LSP_WS_PORT ?? "") ?? 5882;
 	let path = process.env.WEBGAL_LSP_WS_PATH ?? "/webgal-lsp";
 	for (const arg of argv) {
 		if (arg.startsWith("--ws=")) {
-			const value = Number(arg.slice("--ws=".length));
-			if (!Number.isNaN(value)) {
+			const value = parsePort(arg.slice("--ws=".length));
+			if (value !== undefined) {
 				port = value;
 			}
 		}
 		if (arg.startsWith("--wsPort=")) {
-			const value = Number(arg.slice("--wsPort=".length));
-			if (!Number.isNaN(value)) {
+			const value = parsePort(arg.slice("--wsPort=".length));
+			if (value !== undefined) {
 				port = value;
 			}
 		}

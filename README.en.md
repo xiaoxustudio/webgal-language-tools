@@ -6,12 +6,14 @@ English | [中文](./README.md)
 
 ## Packages
 
-| packages                                                | Version                                                                   | Description                   |
-| :------------------------------------------------------ | :------------------------------------------------------------------------ | :---------------------------- |
-| [@webgal/language-core](./packages/language-core)       | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-core)    | Configurations and core tools |
-| [@webgal/language-server](./packages/language-server)   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-server)  | LSP language server           |
-| [@webgal/language-service](./packages/language-service) | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-service) | LSP language service          |
-| [playground](./packages/playground)                     |                                                                           | Demo                          |
+| packages                                                  | Version                                                                     | Description                                          |
+| :-------------------------------------------------------- | :-------------------------------------------------------------------------- | :--------------------------------------------------- |
+| [@webgal/language-core](./packages/language-core)         | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-core)      | Language kernel: Lexer / Parser / Binder / Project / Schema |
+| [@webgal/protocol](./packages/protocol)                   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Fprotocol)           | Custom LSP protocol contract (method names and types) |
+| [@webgal/language-service](./packages/language-service)   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-service)   | Pure language service (no LSP / I/O)                 |
+| [@webgal/language-client](./packages/language-client)     | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-client)    | Client integration: VFS / Monaco / syntax and themes |
+| [@webgal/language-server](./packages/language-server)     | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-server)    | LSP language server                                  |
+| [playground](./packages/playground)                       |                                                                             | Demo                                                 |
 
 | extension                                        | Description      |
 | :----------------------------------------------- | :--------------- |
@@ -44,7 +46,7 @@ Start the language server:
 If you are using this repo source:
 
 ```bash
-pnpm dev:lsp-ws
+pnpm dev:nlsp-ws
 ```
 
 If you are using the package directly:
@@ -75,7 +77,7 @@ import {
 	createMemoryFileSystem,
 	initWebgalMonaco,
 	createWebgalMonacoLanguageClient
-} from "@webgal/language-service/monaco";
+} from "@webgal/language-client/monaco";
 
 await initWebgalMonaco();
 
@@ -121,7 +123,7 @@ export function WebgalEditor() {
 ##### Basic Usage: VFS File Operations
 
 ```ts
-import { createMemoryFileSystem } from "@webgal/language-service/monaco";
+import { createMemoryFileSystem } from "@webgal/language-client/monaco";
 
 const vfs = createMemoryFileSystem({ root: "file:///game" });
 
@@ -142,7 +144,7 @@ import * as monaco from "monaco-editor";
 import {
   createMemoryFileSystem,
   createWebgalMonacoWorkspace
-} from "@webgal/language-service/monaco";
+} from "@webgal/language-client/monaco";
 
 const editor = monaco.editor.create(document.getElementById("editor")!);
 const vfs = createMemoryFileSystem({ root: "file:///game" });
@@ -164,7 +166,7 @@ The server supports passing feature toggle configuration via `StartServerOptions
 
 ```ts
 import path from "path";
-import { createNodeFileSystem } from "@webgal/language-service/node";
+import { createNodeFileSystem } from "@webgal/language-client/node";
 import { startServer } from "@webgal/language-server/node";
 import type { LspFeatureOptions } from "@webgal/language-server";
 
@@ -209,7 +211,7 @@ import {
   initWebgalMonaco,
   createWebgalMonacoLanguageClientWithWorker,
   createMemoryFileSystem
-} from "@webgal/language-service/monaco";
+} from "@webgal/language-client/monaco";
 
 export function WebgalEditor() {
   const clientRef = useRef<{ worker: Worker } | null>(null);

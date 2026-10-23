@@ -1,83 +1,107 @@
 import { describe, expect, it } from "vitest";
+import { WebGalProject } from "@webgal/language-core";
 import {
-	analyzeWebgalDocumentLinks,
-	analyzeWebgalFoldingRanges
+	createWebgalVirtualCode,
+	updateWebgalVirtualCode
 } from "../src/server/virtualCode";
-import { listScenes, readScene } from "./fixtures";
+import { URI } from "vscode-uri";
+import type { IScriptSnapshot } from "@volar/language-core";
 
-/**
- * 基线测试：这两个函数目前是纯正则实现，
- * Phase 1 改由 AST 驱动后必须产出相同结果。
- */
-describe("analyzeWebgalDocumentLinks", () => {
-	it("识别资源引用并带出所属指令", () => {
-		const links = analyzeWebgalDocumentLinks(["changeBg:bg.webp -next;"]);
-		expect(links).toEqual([
-			{
-				line: 0,
-				start: 9,
-				end: 16,
-				text: "bg.webp",
-				command: "changeBg"
-			}
+const snapshotOf = (text: string): IScriptSnapshot => ({
+	getLength: () => text.length,
+	getText: (start: number, end: number) => text.slice(start, end),
+	getChangeRange: () => undefined
+});
+
+const SCENE_URI = URI.file("/game/scene/test.txt");
+const SCENE_URI_STRING = SCENE_URI.toString();
+
+const create = (text: string, langId = "webgal") => {
+	const project = new WebGalProject();
+	return {
+		project,
+		code: createWebgalVirtualCode(
+			project,
+			SCENE_URI,
+			langId,
+			snapshotOf(text)
+		)
+	};
+};
+
+describe("createWebgalVirtualCode（Project 持有语言数据）", () => {
+	it("一次解析产出 index，并登记进 Project", () => {
+		const text = ["label:start;", "changeScene:a.txt;", "end;"].join("\n");
+		const { code, project } = create(text);
+		const document = project.get(SCENE_URI_STRING);
+		expect(document).toBeTruthy();
+		expect(document!.text).toBe(text);
+		expect(document!.script.statements).toHaveLength(3);
+		expect(document!.index.labels.has("start")).toBe(true);
+		expect(document!.index.deps.map((dep) => dep.fileName)).toEqual([
+			"a.txt"
 		]);
+		expect(code).not.toHaveProperty("webgalScript");
+		expect(code).not.toHaveProperty("webgalIndex");
+		expect(code).not.toHaveProperty("webgalDocumentLinkCandidates");
+		expect(code).not.toHaveProperty("webgalFoldingRanges");
 	});
 
-	it("跳过 $ 开头的模板变量", () => {
-		const links = analyzeWebgalDocumentLinks(["changeBg:{$bg}.webp;"]);
-		expect(links.every((link) => !link.text.startsWith("$"))).toBe(true);
-	});
-
-	it("对空行安全", () => {
-		expect(analyzeWebgalDocumentLinks(["", ""])).toEqual([]);
-	});
-});
-
-/**
- * 已知行为（Phase 1 修 AST 化时可一并修正，此处先锁住现状）：
- * 折叠区域**不包含** `end;` 那一行——末端偏移落在 `end` 行首时会被回退一行。
- */
-describe("analyzeWebgalFoldingRanges", () => {
-	it("把 label 到 end 之前的内容折叠为一个区域", () => {
-		const ranges = analyzeWebgalFoldingRanges(
-			["label:start;", "changeBg:bg.webp;", "end;"].join("\n")
+	it("languageId=webgal-config 时不进 Project", () => {
+		const { code, project } = create(
+			"label:start;\nchangeScene:a.txt;\n",
+			"webgal-config"
 		);
-		expect(ranges).toHaveLength(1);
-		expect(ranges[0].startLine).toBe(0);
-		expect(ranges[0].endLine).toBe(1);
-		expect(ranges[0].collapsedText).toBe("start");
+		expect(project.get(SCENE_URI_STRING)).toBeUndefined();
+		expect(code.languageId).toBe("webgal-config");
 	});
 
-	it("下一个 label 会截断上一个区域", () => {
-		const ranges = analyzeWebgalFoldingRanges(
-			["label:a;", "changeBg:bg.webp;", "label:b;", "end;"].join("\n")
+	it("从场景切成 config 时把旧 Project 记录摘掉", () => {
+		const project = new WebGalProject();
+		const code = createWebgalVirtualCode(
+			project,
+			SCENE_URI,
+			"webgal",
+			snapshotOf("changeScene:a.txt;")
 		);
-		expect(ranges.map((r) => [r.startLine, r.endLine])).toEqual([[0, 1]]);
-	});
+		expect(project.get(SCENE_URI_STRING)).toBeTruthy();
 
-	it("不足两行的区域不产生折叠", () => {
-		const ranges = analyzeWebgalFoldingRanges(
-			["label:b;", "end;"].join("\n")
+		const next = updateWebgalVirtualCode(
+			project,
+			{ ...code, languageId: "webgal-config" },
+			snapshotOf("x;")
 		);
-		expect(ranges).toEqual([]);
+		expect(next.languageId).toBe("webgal-config");
+		expect(project.get(SCENE_URI_STRING)).toBeUndefined();
 	});
 
-	it("没有 label 时没有折叠区", () => {
-		expect(analyzeWebgalFoldingRanges("changeBg:bg.webp;\n")).toEqual([]);
+	it("update 返回新对象（Volar 的不可变契约）", () => {
+		const { project, code } = create("setVar:a=1;\n");
+		const next = updateWebgalVirtualCode(
+			project,
+			code,
+			snapshotOf("setVar:b=2;\n")
+		);
+		expect(next).not.toBe(code);
+		expect([
+			...project.get(SCENE_URI_STRING)!.index.variables.keys()
+		]).toEqual(["b"]);
+		expect(next.webgalOriginalId).toBe(code.webgalOriginalId);
 	});
-});
 
-describe("真实语料快照（example/game/scene）", () => {
-	for (const name of listScenes()) {
-		const text = readScene(name);
-		const lines = text.split(/\r?\n/);
+	it("update 后 Project 里是同一条新记录", () => {
+		const { project, code } = create("setVar:a=1;\n");
+		const before = project.get(SCENE_URI_STRING)!;
+		updateWebgalVirtualCode(project, code, snapshotOf("setVar:b=2;\n"));
+		const after = project.get(SCENE_URI_STRING)!;
+		expect(after).not.toBe(before);
+		expect([...after.index.variables.keys()]).toEqual(["b"]);
+	});
 
-		it(`documentLinks: ${name}`, () => {
-			expect(analyzeWebgalDocumentLinks(lines)).toMatchSnapshot();
-		});
-
-		it(`foldingRanges: ${name}`, () => {
-			expect(analyzeWebgalFoldingRanges(text)).toMatchSnapshot();
-		});
-	}
+	it("languageId 被原样保留（config 不被当场景）", () => {
+		const { project, code } = create("x;\n", "webgal-config");
+		const next = updateWebgalVirtualCode(project, code, snapshotOf("y;\n"));
+		expect(next.languageId).toBe("webgal-config");
+		expect(project.get(SCENE_URI_STRING)).toBeUndefined();
+	});
 });
