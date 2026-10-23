@@ -29,7 +29,8 @@ export const defaultFeatureOptions: LspFeatureOptions = {
 	inlayHint: true,
 	references: true,
 	rename: true,
-	semanticTokens: true
+	semanticTokens: true,
+	codeAction: true
 };
 
 export function mergeSettingsWithDefaults(
@@ -141,6 +142,11 @@ export class LanguageServerSettings {
 		if (featureOptions.rename) {
 			result.capabilities.renameProvider = {
 				prepareProvider: true
+			};
+		}
+		if (featureOptions.codeAction) {
+			result.capabilities.codeActionProvider = {
+				codeActionKinds: ["quickfix"]
 			};
 		}
 

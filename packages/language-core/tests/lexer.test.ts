@@ -79,6 +79,68 @@ describe("tokenizeWebgal", () => {
 	});
 });
 
+describe("多行语句：续行折叠（对齐 webgal-parser 4.6.3+）", () => {
+	const text = [
+		"changeBg:bg.png",
+		"  -next",
+		"  -enter=fadeIn;",
+		"say:hi;"
+	].join("\n");
+
+	it("续行并入上一条语句，不另起语句", () => {
+		const list = statements(text);
+		expect(list.map((statement) => statement.command)).toEqual([
+			"changeBg",
+			"say"
+		]);
+		expect(list[0]!.line).toBe(0);
+		expect(list[0]!.endLine).toBe(2);
+		expect(list[0]!.body).toBe("bg.png\n  -next\n  -enter=fadeIn");
+		expect(list[0]!.syntaxErrors).toEqual([]);
+	});
+
+	it("参数在续行里照样解析成 flag", () => {
+		const [statement] = parseWebgalScript(text).statements;
+		const flags = statement!.args.filter((arg) => arg.kind === "flag");
+		expect(flags.map((flag) => flag.name)).toEqual(["next", "enter"]);
+		expect(flags[1]!.value).toMatchObject({
+			kind: "animation",
+			name: "fadeIn"
+		});
+	});
+
+	it("span 覆盖整段多行语句，行号仍指向真实行", () => {
+		const list = statements(text);
+		expect(text.slice(list[0]!.span.start, list[0]!.span.end)).toBe(
+			"changeBg:bg.png\n  -next\n  -enter=fadeIn;"
+		);
+		expect(list[1]!.line).toBe(3);
+	});
+
+	it("`|` 续行也并入同一条语句", () => {
+		const list = statements("intro:第一行|\n  |第二行;");
+		expect(list).toHaveLength(1);
+		expect(list[0]!.endLine).toBe(1);
+	});
+
+	it("含 -concat 的续行不折叠（引擎的显式例外）", () => {
+		const lines = statements("say:第一句\n  -concat;");
+		expect(lines.map((statement) => statement.line)).toEqual([0, 1]);
+	});
+
+	it("空行会打断续行", () => {
+		const lines = statements("say:第一句\n\n  -next;");
+		expect(lines.map((statement) => statement.line)).toEqual([0, 2]);
+	});
+
+	it("首行已收尾时，续行按引擎行为并入同一语句但不产生参数", () => {
+		const [statement, ...rest] = statements("changeBg:a.png;\n  -next;");
+		expect(rest).toHaveLength(0);
+		expect(statement!.args).toEqual([]);
+		expect(statement!.endLine).toBe(1);
+	});
+});
+
 describe("parseWebgalScript", () => {
 	it("产出 statements / comments / lineStarts", () => {
 		const script = parseWebgalScript("; hi\nlabel:a;\n");

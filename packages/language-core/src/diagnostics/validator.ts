@@ -1,24 +1,32 @@
-import type { DiagnosticItem, RuleContext } from "./types";
+import type { DiagnosticItem } from "./types";
 import { rules } from "./rules";
+import type { WebGalScript } from "../ast/types";
+import { parseWebgalScript } from "../parser";
 
-export function validateText(
-	text: string,
+/**
+ * 对已解析脚本跑一遍风格规则。
+ *
+ * 与 `validateText` 的区别：多行语句的「缺分号」不会误报——语句本身带着
+ * `terminatorSpan`，不需要再按行猜。
+ */
+export function validateScript(
+	script: WebGalScript,
 	maxProblems: number
 ): DiagnosticItem[] {
-	const lines = text.split(/\r\n|\n/);
-	const lineOffsets: number[] = [0];
-	for (let i = 0; i < text.length; i++) {
-		if (text[i] === "\n") {
-			lineOffsets.push(i + 1);
-		}
-	}
-	const ctx: RuleContext = { text, lines, lineOffsets, maxProblems };
 	const results: DiagnosticItem[] = [];
 	for (const rule of rules) {
 		if (results.length >= maxProblems) {
 			break;
 		}
-		results.push(...rule.validate(ctx));
+		results.push(...rule.validate({ script, maxProblems }));
 	}
-	return results;
+	return results.slice(0, maxProblems);
+}
+
+/** 文本入口：内部按脚本解析后再校验 */
+export function validateText(
+	text: string,
+	maxProblems: number
+): DiagnosticItem[] {
+	return validateScript(parseWebgalScript(text), maxProblems);
 }

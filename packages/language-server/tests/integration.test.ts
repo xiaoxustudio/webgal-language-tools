@@ -212,7 +212,8 @@ describe("进程入口：真实 server + 假客户端", () => {
 			documentLinkProvider: { resolveProvider: true },
 			inlayHintProvider: {},
 			semanticTokensProvider: { legend: expect.any(Object) },
-			diagnosticProvider: { interFileDependencies: false }
+			diagnosticProvider: { interFileDependencies: false },
+			codeActionProvider: { codeActionKinds: ["quickfix"] }
 		});
 	});
 
@@ -322,5 +323,22 @@ describe("进程入口：真实 server + 假客户端", () => {
 					item.message.includes("bg.webp")
 			)
 		).toBe(false);
+	});
+
+	it("codeAction：拼错的指令走完整 LSP 往返后给出 quickfix", async () => {
+		const typoUri = URI.file(join(SCENE_DIR, "typo.txt"));
+		openDocument(typoUri, "changBg:bg.webp;");
+		const result = await client.sendRequest<
+			Array<{ title: string; kind?: string; edit?: unknown }>
+		>("textDocument/codeAction", {
+			textDocument: { uri: typoUri.toString() },
+			range: {
+				start: { line: 0, character: 0 },
+				end: { line: 0, character: 7 }
+			},
+			context: { diagnostics: [] }
+		});
+		const titles = result.map((action) => action.title);
+		expect(titles.some((title) => title.includes("changeBg"))).toBe(true);
 	});
 });

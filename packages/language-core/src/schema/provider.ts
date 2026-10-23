@@ -40,7 +40,8 @@ export enum commandType {
 	applyStyle,
 	wait,
 	callSteam,
-	return
+	return,
+	changeFigureDiff
 }
 
 export type CommandNameSpecial = keyof typeof WebGALKeywords;
@@ -1062,6 +1063,7 @@ export const WebGALKeywords = {
 			argsMap.figureId,
 			argsMap.speaker,
 			argsMap.vocal,
+			argsMap.volume,
 			argsMap.clear,
 			argsMap.leftSay,
 			argsMap.rightSay,
@@ -1158,6 +1160,40 @@ changeFigure:<fileName> [-left] [-right] [id=figureId] [-next] [-enter=animation
 \`\`\``,
 		detail: `更新立绘`,
 		insertText: "changeFigure:$1;$2"
+	},
+	changeFigureDiff: {
+		type: commandType.changeFigureDiff,
+		desc: "切换立绘差分命令。",
+		args: [
+			argsMap.when,
+			argsMap.idFigure,
+			argsMap.left,
+			argsMap.right,
+			argsMap.left13,
+			argsMap.right13,
+			argsMap.left14,
+			argsMap.right14,
+			argsMap.mouthOpen,
+			argsMap.mouthHalfOpen,
+			argsMap.mouthClose,
+			argsMap.eyesOpen,
+			argsMap.eyesClose,
+			argsMap.animationFlag
+		],
+		label: "changeFigureDiff",
+		kind: CompletionItemKind.Function,
+		documentation: `只替换立绘图片，立绘的其余状态（变换效果、层级、混合模式、入退场设置）全部保留，也不播放退场动画。
+
+\`\`\`webgal
+changeFigure:hero/normal.png -id=hero;
+; 切换表情差分，变换与层级保持不变
+changeFigureDiff:hero/smile.png -id=hero;
+\`\`\`
+
+没有可替换的立绘，或语句内容为 \`none\` 时，此句按 \`changeFigure\` 处理。
+Live2D / Spine 立绘请继续使用 \`changeFigure\` 的 \`motion\`、\`expression\` 参数。`,
+		detail: `切换立绘差分`,
+		insertText: "changeFigureDiff:$1;$2"
 	},
 	bgm: {
 		type: commandType.bgm,
@@ -1656,6 +1692,27 @@ return;
 export const WebGALKeywordsKeys = Object.keys(
 	WebGALKeywords
 ) as CommandNameSpecial[];
+
+/**
+ * 引擎认识、但官方命令文档没有收录的历史命令。
+ *
+ * 它们不在补全表里（不给用户新增用法），但**不能**被当成「未知指令」报错，
+ * 也不能在参数补全时回退到 `say` 的参数表。
+ */
+export const undocumentedCommands = ["if", "chooseLabel", "setFilter"] as const;
+
+export type UndocumentedCommand = (typeof undocumentedCommands)[number];
+
+const knownCommandSet = new Set<string>([
+	...WebGALKeywordsKeys,
+	...undocumentedCommands
+]);
+
+/** 引擎实际认识的命令名（含无文档的历史命令） */
+export const isKnownCommand = (name: string): boolean =>
+	knownCommandSet.has(name);
+
+export const knownCommandNames: readonly string[] = [...knownCommandSet];
 
 export const WebgGALKeywordsCompletionMap = WebGALKeywordsKeys.map(
 	(v) =>

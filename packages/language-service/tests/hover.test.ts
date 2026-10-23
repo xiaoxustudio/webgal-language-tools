@@ -92,6 +92,23 @@ const hover = (offset: number, options: HoverOptions = {}) => {
 };
 
 describe("computeHover：参数文档", () => {
+	it("多行语句：续行上的参数也能悬浮出文档", async () => {
+		const text = ["changeBg:bg.webp", "  -next", "  -enter=fadeIn;"].join(
+			"\n"
+		);
+		const document = prepare(text);
+		const result = await hover(text.indexOf("-enter") + 1, {
+			text,
+			script: document.script,
+			index: document.index,
+			commandType: "changeBg"
+		});
+		expect(result?.kind).toBe("markdown");
+		expect(
+			(result as { markdown: string }).markdown
+		).toContain("### enter");
+	});
+
 	it("光标落在 flag 名字上时给出参数文档（AST 优先）", async () => {
 		const text = "changeBg:bg.webp -when=a>1;";
 		const document = prepare(text);

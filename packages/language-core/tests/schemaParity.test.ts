@@ -142,6 +142,49 @@ describe("return 命令：官方有、本仓库此前缺失", () => {
 	});
 });
 
+describe("changeFigureDiff：webgal-parser 4.6.5 新增", () => {
+	it("已登记进 commandType 与 WebGALKeywords，不再退化成 say", () => {
+		expect(ourCommandTypes.has("changeFigureDiff")).toBe(true);
+		expect(WebGALKeywordsKeys).toContain("changeFigureDiff");
+		expect(WebGALKeywords.changeFigureDiff.type).toBe(
+			commandType.changeFigureDiff
+		);
+		expect(WebGALKeywords.changeFigureDiff.type).not.toBe(commandType.say);
+	});
+
+	it("语句内容按立绘路径解析，并登记为 figure 资源", () => {
+		const [statement] = parseWebgalScript(
+			"changeFigureDiff:hero/smile.png -id=hero;"
+		).statements;
+		expect(statement.command).toBe("changeFigureDiff");
+		expect(
+			statement.args.find((arg) => arg.kind === "positional")?.value
+		).toMatchObject({
+			kind: "resource",
+			resourceType: "figure",
+			path: "hero/smile.png"
+		});
+		expect(COMMAND_RESOURCE_TYPE.changeFigureDiff).toBe("figure");
+		expect(POSITIONAL_RESOURCE_TYPE.changeFigureDiff).toBe("figure");
+	});
+
+	it("参数表覆盖官方文档列出的全部差分参数", () => {
+		const labels = WebGALKeywords.changeFigureDiff.args.map((arg) =>
+			String(arg.label)
+		);
+		for (const param of OFFICIAL_DOC_ARGS.changeFigureDiff ?? []) {
+			expect(labels, param).toContain(param);
+		}
+	});
+});
+
+describe("say 的语音音量参数", () => {
+	it("官方文档的 -volume 已登记，补全与悬浮都能命中", () => {
+		expect(WebGALKeywords.say.args).toContain(argsMap.volume);
+		expect(OFFICIAL_DOC_ARGS.say).toContain("volume");
+	});
+});
+
 describe("资源表：单一声明式来源", () => {
 	it("每类资源都有扩展名声明，且没有多余的类型", () => {
 		expect(Object.keys(RESOURCE_EXTENSIONS).sort()).toEqual(

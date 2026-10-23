@@ -40,6 +40,7 @@ import onDefinition from "./onDefinition";
 import onDocumentLinks from "./onDocumentLinks";
 import onHover from "./onHover";
 import onInlayHint from "./onInlayHint";
+import onCodeActions from "./onCodeAction";
 import onDiagnostics from "./onDiagnostics";
 import onReferences from "./onReferences";
 import onSemanticTokens from "./onSemanticTokens";
@@ -95,10 +96,11 @@ export function createWebgalService(
 	const onHoverHandler = onHover(host);
 	const onDefinitionHandler = onDefinition();
 	const onDocumentLinksHandler = onDocumentLinks(host);
-	const onDiagnosticsHandler = onDiagnostics(settings.clientCapabilities);
+	const onDiagnosticsHandler = onDiagnostics();
 	const onInlayHintHandler = onInlayHint();
 	const onReferencesHandler = onReferences();
 	const onSemanticTokensHandler = onSemanticTokens();
+	const onCodeActionHandler = onCodeActions();
 	const services: LanguageServicePlugin = {
 		name: "webgal-service",
 		capabilities: {
@@ -130,6 +132,13 @@ export function createWebgalService(
 				: {}),
 			...(featureOptions.definition ? { definitionProvider: true } : {}),
 			...(featureOptions.references ? { referencesProvider: true } : {}),
+			...(featureOptions.codeAction
+				? {
+						codeActionProvider: {
+							codeActionKinds: ["quickfix"]
+						}
+					}
+				: {}),
 			...(featureOptions.inlayHint ? { inlayHintProvider: {} } : {}),
 			...(featureOptions.semanticTokens
 				? {
@@ -267,6 +276,21 @@ export function createWebgalService(
 									getScript(document),
 									getIndex(document),
 									session.project,
+									getSourceUriString(document)
+								);
+							}
+						}
+					: {}),
+				...(featureOptions.codeAction
+					? {
+							provideCodeActions(
+								document: TextDocument,
+								range: Range
+							) {
+								return onCodeActionHandler(
+									document,
+									range,
+									getScript(document),
 									getSourceUriString(document)
 								);
 							}

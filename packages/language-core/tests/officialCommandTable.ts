@@ -1,4 +1,5 @@
-export const OFFICIAL_PARSER_VERSION = "4.6.3";
+/** 由 `pnpm gen:commands` 从已安装的 webgal-parser 生成，请勿手改。 */
+export const OFFICIAL_PARSER_VERSION = "4.6.5";
 
 export const OFFICIAL_COMMAND_TYPE_MEMBERS = [
 	"say",
@@ -36,13 +37,15 @@ export const OFFICIAL_COMMAND_TYPE_MEMBERS = [
 	"applyStyle",
 	"wait",
 	"callSteam",
-	"return"
+	"return",
+	"changeFigureDiff"
 ] as const;
 
 export const OFFICIAL_SCRIPT_CONFIG = [
 	["say", "say"],
 	["changeBg", "changeBg"],
 	["changeFigure", "changeFigure"],
+	["changeFigureDiff", "changeFigureDiff"],
 	["bgm", "bgm"],
 	["playVideo", "video"],
 	["pixiPerform", "pixi"],

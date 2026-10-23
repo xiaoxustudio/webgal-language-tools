@@ -99,6 +99,17 @@ describe("computeCompletionItems：flag 段", () => {
 		expect(names.filter((name) => name === "when")).toHaveLength(1);
 		expect(names).not.toContain("$stage");
 	});
+
+	it("changeFigureDiff 给出差分参数，且不带 changeFigure 的动画参数", async () => {
+		const text = "changeFigureDiff:hero/smile.png -";
+		const items = await complete(text, text.length, prepare(text));
+		const names = labels(items);
+		expect(names).toContain("id");
+		expect(names).toContain("mouthOpen");
+		expect(names).toContain("animationFlag");
+		expect(names).not.toContain("enter");
+		expect(names).not.toContain("zIndex");
+	});
 });
 
 describe("computeCompletionItems：状态树段", () => {
@@ -184,6 +195,21 @@ describe("computeCompletionItems：资源段", () => {
 			{ type: "animation", subDir: undefined }
 		]);
 		expect(labels(items)).toEqual(["fadeIn", "nested/"]);
+	});
+
+	it("changeFigureDiff 走立绘资源目录", async () => {
+		const text = "changeFigureDiff:";
+		const { host, calls } = createHost([
+			{ name: "hero", isDirectory: true }
+		]);
+		const items = await complete(text, text.length, {
+			...prepare(text),
+			host
+		});
+		expect(calls.resources).toEqual([
+			{ type: "figure", subDir: undefined }
+		]);
+		expect(labels(items)).toEqual(["hero"]);
 	});
 });
 

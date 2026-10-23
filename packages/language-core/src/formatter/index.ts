@@ -1,5 +1,8 @@
 import jsBeautify from "js-beautify";
-const formatRegex = /(\s{2,}-\S+)/;
+import { isContinuationLine } from "../lexer";
+
+/** 参数前多余空格的收敛（`a.png   -next` → `a.png -next`） */
+const extraSpaces = /(\s{2,}-\S+)/;
 
 export interface FormatConfig {
 	indentSize: number;
@@ -19,26 +22,38 @@ export const defaultConfig: FormatConfig = {
 	keepWhitespaceBeginComment: true
 };
 
+/**
+ * 多行语句（续行）由缩进表达，格式化器**不能**碰它们：
+ * 去掉缩进或补分号都会改掉语句边界。
+ */
+const formatContinuationLine = (line: string): string =>
+	line.replace(/[ \t]+$/, "");
+
 export function formatText(
 	text: string,
 	config: FormatConfig = defaultConfig
 ): string {
-	if (config.normalizeWhitespace) {
-		while (formatRegex.test(text)) {
-			text = text.replace(formatRegex, (val) =>
-				val.replace(/^[\s]+/, " ")
-			);
-		}
-	}
-
 	const lines = text.split("\n");
-	const formattedLines: string[] = [];
-
-	for (const line of lines) {
-		formattedLines.push(formatLine(line));
-	}
-
-	return formattedLines.join("\n");
+	return lines
+		.map((line, index) => {
+			const nextLine = lines[index + 1];
+			const isContinuation = isContinuationLine(line);
+			const startsMultiline =
+				nextLine !== undefined && isContinuationLine(nextLine);
+			if (isContinuation || startsMultiline) {
+				return formatContinuationLine(line);
+			}
+			let current = line;
+			if (config.normalizeWhitespace) {
+				while (extraSpaces.test(current)) {
+					current = current.replace(extraSpaces, (value) =>
+						value.replace(/^[\s]+/, " ")
+					);
+				}
+			}
+			return formatLine(current, config);
+		})
+		.join("\n");
 }
 
 export function formatLine(
@@ -79,6 +94,12 @@ export function formatLine(
 		const equalIndex = processedLine.indexOf("=");
 		const leftPart = processedLine.substring(0, equalIndex);
 		const rightPart = processedLine.substring(equalIndex + 1);
+
+		// js-beautify 会把 JSON 对象拆成多行，直接把一条语句写坏；
+		// 含对象字面量时保持原样。
+		if (rightPart.includes("{")) {
+			return processedLine;
+		}
 
 		const indentStr =
 			config.indentStyle === "tab" ? "\t" : " ".repeat(config.indentSize);

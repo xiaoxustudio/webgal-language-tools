@@ -178,7 +178,8 @@ const featureOptions: Partial<LspFeatureOptions> = {
   resourceCompletion: true,
   diagnostics: true,
   foldingRange: true,
-  definition: true
+  definition: true,
+  codeAction: true
 };
 
 // startServer 接受 options 参数传入功能配置

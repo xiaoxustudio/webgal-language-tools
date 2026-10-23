@@ -46,3 +46,4 @@ export * from "./project";
 export * from "./analyze";
 export * from "./analysis/reachability";
 export * from "./analysis/unusedVariables";
+export * from "./analysis/commandUsage";

@@ -49,6 +49,28 @@ describe("格式化真实语料快照（example/game/scene）", () => {
 	}
 });
 
+describe("多行语句与 JSON", () => {
+	it("续行保留缩进，也不会被补分号", () => {
+		const text = "changeBg:bg.png\n  -next\n  -enter=fadeIn;";
+		expect(formatText(text)).toBe(text);
+	});
+
+	it("setVar 里的 JSON 对象不会被 js-beautify 拆成多行", () => {
+		const formatted = formatText('setVar:a={"x":1,"y":2};');
+		expect(formatted).not.toContain("\n");
+		expect(formatted).toBe('setVar: a={"x":1,"y":2};');
+	});
+
+	it("formatText 把 config 透传给 formatLine", () => {
+		expect(
+			formatText("changeBg:bg.webp;", {
+				...defaultConfig,
+				keyValueSpace: false
+			})
+		).toBe("changeBg:bg.webp;");
+	});
+});
+
 describe("defaultConfig", () => {
 	it("默认值保持 2 空格缩进与尾随分号", () => {
 		expect(defaultConfig).toMatchObject({

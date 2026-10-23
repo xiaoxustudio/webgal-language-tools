@@ -1,14 +1,14 @@
 export interface DiagnosticItem {
 	offset: number;
 	length: number;
+	/** 给人看的说明（诊断的 `message`） */
 	message: string;
-	category: string;
+	/** 规则 id（诊断的 `code`），例如 `MISSING_ENDING_SEMICOLON` */
+	code: string;
 }
 
 export interface RuleContext {
-	text: string;
-	lines: string[];
-	lineOffsets: number[];
+	script: import("../ast/types").WebGalScript;
 	maxProblems: number;
 }
 

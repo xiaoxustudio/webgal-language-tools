@@ -6,7 +6,7 @@ import {
 	type DiagnosticDescriptor
 } from "@webgal/language-service";
 import type { TextDocument } from "vscode-languageserver-textdocument";
-import type { ClientCapabilities, WebGalSettings } from "@/types";
+import type { WebGalSettings } from "@/types";
 
 const SEVERITY: Record<DiagnosticDescriptor["severity"], DiagnosticSeverity> = {
 	error: DiagnosticSeverity.Error,
@@ -15,7 +15,7 @@ const SEVERITY: Record<DiagnosticDescriptor["severity"], DiagnosticSeverity> = {
 	hint: DiagnosticSeverity.Hint
 };
 
-export default function (capabilities: ClientCapabilities) {
+export default function () {
 	return async function provideDiagnostics(
 		document: TextDocument,
 		text: string,
@@ -37,20 +37,6 @@ export default function (capabilities: ClientCapabilities) {
 				};
 				if (item.code) {
 					diagnostic.code = item.code;
-				}
-				if (
-					item.related &&
-					capabilities.hasDiagnosticRelatedInformationCapability
-				) {
-					diagnostic.relatedInformation = [
-						{
-							location: {
-								uri: document.uri,
-								range: { ...range }
-							},
-							message: item.related
-						}
-					];
 				}
 				return diagnostic;
 			}

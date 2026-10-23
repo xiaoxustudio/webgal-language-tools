@@ -2,36 +2,34 @@ import { describe, expect, it } from "vitest";
 import { validateText } from "../src";
 import { listScenes, readScene } from "./fixtures";
 
-const ids = (text: string) =>
-	validateText(text, 1000).map((item) => item.category);
+const codes = (text: string) =>
+	validateText(text, 1000).map((item) => item.code);
 
 describe("validateText", () => {
-	it("报告指令参数前多余空格", () => {
-		expect(ids("changeBg:bg.webp   -next;")).toContain(
-			"指令格式不规范 EXTRA_SPACES"
+	it("报告缺少结束标识", () => {
+		expect(codes("changeBg:bg.webp")).toContain("MISSING_ENDING_SEMICOLON");
+	});
+
+	it("多行语句不会被误报成缺分号", () => {
+		expect(codes("changeBg:bg.webp\n  -next\n  -enter=fadeIn;")).toEqual(
+			[]
 		);
 	});
 
 	it("报告以数字开头的变量名", () => {
-		expect(ids("setVar:1abc=1;")).toContain(
-			"变量命名不规范 VAR_STARTS_WITH_NUMBER"
-		);
+		expect(codes("setVar:1abc=1;")).toContain("VAR_STARTS_WITH_NUMBER");
 	});
 
-	it("报告缺少结束标识", () => {
-		expect(ids("changeBg:bg.webp")).toContain(
-			"语句不规范 MISSING_ENDING_SEMICOLON"
-		);
+	it("官方写法 `cmd:value;` 不报错（不再要求冒号后加空格）", () => {
+		expect(codes("changeBg:bg.webp -next;\nsetVar:a=1;\n")).toEqual([]);
 	});
 
-	it("冒号后带空格的规范语句不报错", () => {
-		expect(ids("changeBg: bg.webp -next;\nsetVar: a=1;\n")).toEqual([]);
+	it("参数前多个空格不再算错误（官方解析按 ` -` 切分，多空格无害）", () => {
+		expect(codes("changeBg:bg.webp   -next;")).toEqual([]);
 	});
 
-	it("冒号后缺空格会报指令不规范", () => {
-		expect(ids("changeBg:bg.webp -next;")).toContain(
-			"指令不规范 MISSING_SPACE_AFTER_COLON"
-		);
+	it("报告插值花括号内的空格", () => {
+		expect(codes("say:{ a };")).toContain("SPACES_IN_INTERPOLATION");
 	});
 
 	it("受 maxProblems 限制", () => {

@@ -1,5 +1,6 @@
 import {
 	source as coreSource,
+	validateScript,
 	validateText,
 	type SemanticDiagnostic,
 	type SemanticDiagnosticSeverity,
@@ -16,7 +17,6 @@ export interface DiagnosticDescriptor {
 	message: string;
 	code?: string;
 	source: string;
-	related?: string;
 }
 
 const LINT_SOURCE = `${coreSource} Lint`;
@@ -57,13 +57,17 @@ export const computeDiagnostics = (
 	const descriptors: DiagnosticDescriptor[] = [];
 
 	if (config.isShowWarning) {
-		for (const item of validateText(text, config.maxNumberOfProblems)) {
+		const script = project.get(uri)?.script;
+		const lint = script
+			? validateScript(script, config.maxNumberOfProblems)
+			: validateText(text, config.maxNumberOfProblems);
+		for (const item of lint) {
 			descriptors.push({
 				span: { start: item.offset, end: item.offset + item.length },
 				severity: "warning",
-				message: item.category,
-				source: LINT_SOURCE,
-				related: item.message
+				message: item.message,
+				code: item.code,
+				source: LINT_SOURCE
 			});
 		}
 	}

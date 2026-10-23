@@ -155,6 +155,8 @@ export interface CommentStatement {
 export interface Statement {
 	kind: "statement";
 	line: number;
+	/** 语句覆盖的最后一行（多行语句时大于 `line`） */
+	endLine: number;
 	span: Span;
 	text: string;
 	command: string;

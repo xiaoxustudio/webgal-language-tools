@@ -7,6 +7,7 @@ import type {
 } from "../ast/types";
 import { scanInterpolations } from "../parser";
 import { analyzeReachability } from "../analysis/reachability";
+import { analyzeCommandUsage } from "../analysis/commandUsage";
 import type {
 	LabelSymbol,
 	SceneDep,
@@ -353,7 +354,8 @@ export const buildScriptIndex = (script: WebGalScript): ScriptIndex => {
 		deps,
 		diagnostics: [
 			...buildDiagnostics(labels, references),
-			...analyzeReachability(script)
+			...analyzeReachability(script),
+			...analyzeCommandUsage(script)
 		].sort((a, b) =>
 			a.span.start === b.span.start
 				? a.span.end - b.span.end

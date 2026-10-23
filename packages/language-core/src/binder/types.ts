@@ -52,7 +52,10 @@ export type SemanticDiagnosticCode =
 	| "unknown-scene-file"
 	| "unused-variable"
 	| "unreachable-label"
-	| "unreachable-code";
+	| "unreachable-code"
+	| "unknown-command"
+	| "unknown-argument"
+	| "ignored-continuation";
 
 export interface SemanticDiagnostic {
 	code: SemanticDiagnosticCode;

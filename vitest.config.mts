@@ -5,6 +5,22 @@ const fromRoot = (relative: string) =>
 	fileURLToPath(new URL(relative, import.meta.url));
 
 /**
+ * 直接指向源码，而不是 `build/`。
+ *
+ * 否则 language-service / language-server 的测试跑在**上一次构建产物**上：
+ * 只改 core 源码不 rebuild，上层测试会对着旧代码通过（假绿）。
+ */
+const workspaceAliases = {
+	"@webgal/language-core": fromRoot(
+		"./packages/language-core/src/index.ts"
+	),
+	"@webgal/language-service": fromRoot(
+		"./packages/language-service/src/index.ts"
+	),
+	"@webgal/protocol": fromRoot("./packages/protocol/src/index.ts")
+};
+
+/**
  * 测试骨架（Phase 0）。
  *
  * 目的不是覆盖，而是给现有行为建立**基线**：Phase 1 引入 Lexer/Parser 之后，
@@ -13,6 +29,9 @@ const fromRoot = (relative: string) =>
  * 目前 language-server 的源码使用 `@/*` 别名，因此 server 项目单独配置 alias。
  */
 export default defineConfig({
+	resolve: {
+		alias: workspaceAliases
+	},
 	test: {
 		/**
 		 * 覆盖率只统计**源码**（架构文档 §5「可测试」验收项写的就是
@@ -63,6 +82,7 @@ export default defineConfig({
 			{
 				resolve: {
 					alias: {
+						...workspaceAliases,
 						"@": fromRoot("./packages/language-server/src")
 					}
 				},

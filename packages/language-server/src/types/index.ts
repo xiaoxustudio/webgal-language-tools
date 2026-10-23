@@ -30,6 +30,7 @@ export type LspFeatureOptions = {
 	references: boolean;
 	rename: boolean;
 	semanticTokens: boolean;
+	codeAction: boolean;
 };
 
 export type StartServerOptions = {

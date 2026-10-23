@@ -5,6 +5,7 @@ import {
 	findWordAtOffset,
 	getState,
 	globalArgs,
+	isKnownCommand,
 	locateStatementAtOffset,
 	offsetToPosition,
 	stripStateMeta,
@@ -166,11 +167,16 @@ export const computeCompletionItems = async (
 
 	const wordMeta = findWordAtOffset(text, line.start);
 	if (token.startsWith("-") && wordMeta) {
-		const keyData =
-			WebGALKeywords[wordMeta.word as CommandNameSpecial] ??
-			WebGALKeywords["say"];
+		const keyData = WebGALKeywords[wordMeta.word as CommandNameSpecial];
+		// 无文档的历史命令（if / chooseLabel / setFilter）没有参数表，
+		// 不能退回 say 的参数——那会让用户以为这些参数可用。
+		const commandArgs = keyData
+			? keyData.args
+			: isKnownCommand(wordMeta.word)
+				? []
+				: WebGALKeywords["say"].args;
 		const data: CompletionDescriptor[] = [
-			...keyData.args,
+			...commandArgs,
 			...globalArgs
 		].map((arg) => ({
 			label: arg.label,

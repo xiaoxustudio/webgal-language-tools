@@ -51,6 +51,7 @@ export const RESOURCE_FILE_EXTENSIONS: readonly string[] =
 export const COMMAND_RESOURCE_TYPE: Record<string, ResourceType> = {
 	changeBg: "background",
 	changeFigure: "figure",
+	changeFigureDiff: "figure",
 	bgm: "bgm",
 	playVideo: "video",
 	video: "video",

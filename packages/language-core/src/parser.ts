@@ -54,7 +54,7 @@ const FLAG_VALUE_KIND: Record<string, FlagValueRule> = {
 };
 
 const isWhitespace = (ch: string | undefined) =>
-	ch === " " || ch === "\t" || ch === "\r";
+	ch === " " || ch === "\t" || ch === "\r" || ch === "\n";
 
 const RESOURCE_FLAG_TOKEN = new RegExp(
 	`^[A-Za-z][A-Za-z0-9_.-]*\\.(?:${RESOURCE_FILE_EXTENSIONS.join("|")})$`,

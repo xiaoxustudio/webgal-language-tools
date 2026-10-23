@@ -30,6 +30,7 @@
 		"build": "tsdown",
 		"gen": "tsx scripts/gen.cli.ts && prettier --write src/schema/state.generated.ts",
 		"gen:check": "pnpm run gen && git diff --exit-code -- src/schema/state.generated.ts",
+		"gen:commands": "tsx scripts/gen.commands.ts",
 		"format": " prettier --write \"src/**/*.ts\"",
 		"lint": "eslint \"src/**/*.ts\" --fix",
 		"typecheck": "tsc --noEmit"

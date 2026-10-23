@@ -41,29 +41,33 @@ const codes = (items: { code?: string; severity: string }[]) =>
 	items.map((item) => `${item.code ?? "style"}:${item.severity}`);
 
 describe("computeDiagnostics：style 层", () => {
-	it("保留「category 当消息、原文进 related」的历史形状", () => {
-		const text = "你好  -next;";
+	it("消息是给人看的说明，code 才是规则 id", () => {
+		const text = "changeBg:bg.png";
 		const items = diagnose(text);
 		expect(items).toHaveLength(1);
 		expect(items[0]).toMatchObject({
 			severity: "warning",
 			source: "WebGal Script Lint",
-			related: "  -next"
+			code: "MISSING_ENDING_SEMICOLON",
+			message: "语句缺少结尾分号 `;`"
 		});
-		expect(items[0]!.message).toContain("EXTRA_SPACES");
 		expect(text.slice(items[0]!.span.start, items[0]!.span.end)).toBe(
-			"  -next"
+			"changeBg:bg.png"
 		);
+	});
+
+	it("官方写法 `cmd:value;` 不产生 style 诊断", () => {
+		expect(diagnose("changeBg:bg.png -next;\nsetVar:a=1;")).toEqual([]);
 	});
 
 	it("isShowWarning=false 时完全不产出 style 诊断", () => {
-		expect(diagnose("你好  -next;", { settings: semanticOnly() })).toEqual(
-			[]
-		);
+		expect(
+			diagnose("changeBg:bg.png", { settings: semanticOnly() })
+		).toEqual([]);
 	});
 
 	it("style 层排在 semantic 层之前", () => {
-		const text = ["你好  -next;", "jumpLabel:nope;"].join("\n");
+		const text = ["changeBg:bg.png", "jumpLabel:nope;"].join("\n");
 		const items = diagnose(text);
 		expect(items[0]!.source).toBe("WebGal Script Lint");
 		expect(items.at(-1)!.code).toBe("undefined-label");

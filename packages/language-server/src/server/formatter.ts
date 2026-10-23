@@ -27,11 +27,10 @@ async function loadFormatConfig(documentUri: URI): Promise<FormatConfig> {
 			if (fs.existsSync(configPath)) {
 				const content = fs.readFileSync(configPath, "utf-8");
 				const userConfig = JSON.parse(content);
-				console.log("Loaded fmt.json config:", userConfig);
 				return { ...defaultConfig, ...userConfig };
 			}
-		} catch (e) {
-			console.log("Failed to load fmt.json config:", e);
+		} catch {
+			// 配置损坏时退回默认值即可：LSP 走 stdio，绝不能往 stdout 打日志
 		}
 		const parentDir = path.dirname(currentDir);
 		if (parentDir === currentDir) {
