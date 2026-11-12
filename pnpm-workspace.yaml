@@ -23,8 +23,8 @@ catalogs:
     tsdown: ^0.22.0
     typescript: ^5.9.3
     vite: ^8.0.13
-    vitest: ^4.1.11
-    '@vitest/coverage-v8': ^4.1.11
+    vitest: ^4.1.12
+    '@vitest/coverage-v8': ^4.1.12
     vscode: npm:@codingame/monaco-vscode-extension-api@26.1.1
 
 overrides:
