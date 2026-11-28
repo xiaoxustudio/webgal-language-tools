@@ -24,6 +24,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
 
+      # typecheck 通过各包 package.json 的 types 入口解析 workspace 依赖，
+      # 所以必须先构建**全部**库包（protocol/schema/core/service/server/client）。
+      # 少构建任何一个，引用它的包都会在 tsc 时报 TS2307。
       - name: Build dependent packages
         run: pnpm run build:all-packages
 

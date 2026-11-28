@@ -121,4 +121,17 @@ describe("生成物漂移守卫", () => {
 		);
 		expect(committed.startsWith("/** 由 `pnpm gen`")).toBe(true);
 	});
+
+	it("CRLF 检出的 index.d.ts 与 LF 生成同一份产物（跨平台稳定）", () => {
+		const typeDef = readFileSync(
+			fileURLToPath(new URL("../scripts/index.d.ts", import.meta.url)),
+			"utf8"
+		).replace(/\r\n?/g, "\n");
+		const lf = generateStateTree("index.d.ts", typeDef);
+		const crlf = generateStateTree(
+			"index.d.ts",
+			typeDef.replace(/\n/g, "\r\n")
+		);
+		expect(crlf).toBe(lf);
+	});
 });

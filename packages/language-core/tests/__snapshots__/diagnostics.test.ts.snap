@@ -35,31 +35,31 @@ exports[`诊断真实语料快照（example/game/scene） > validateText: demo_z
     "code": "MISSING_ENDING_SEMICOLON",
     "length": 20,
     "message": "语句缺少结尾分号 \`;\`",
-    "offset": 977,
+    "offset": 952,
   },
   {
     "code": "MISSING_ENDING_SEMICOLON",
     "length": 43,
     "message": "语句缺少结尾分号 \`;\`",
-    "offset": 999,
+    "offset": 973,
   },
   {
     "code": "MISSING_ENDING_SEMICOLON",
     "length": 137,
     "message": "语句缺少结尾分号 \`;\`",
-    "offset": 1044,
+    "offset": 1017,
   },
   {
     "code": "MISSING_ENDING_SEMICOLON",
     "length": 31,
     "message": "语句缺少结尾分号 \`;\`",
-    "offset": 1183,
+    "offset": 1155,
   },
   {
     "code": "MISSING_ENDING_SEMICOLON",
     "length": 21,
     "message": "语句缺少结尾分号 \`;\`",
-    "offset": 1350,
+    "offset": 1317,
   },
 ]
 `;

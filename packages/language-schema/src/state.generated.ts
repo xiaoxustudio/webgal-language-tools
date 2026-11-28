@@ -377,7 +377,7 @@ const stateTree: StateTree = {
 			key: "scale",
 			description: "",
 			type: {
-				key: "{\r\n\t\tx: number;\r\n\t\ty: number;\r\n\t}",
+				key: "{\n\t\tx: number;\n\t\ty: number;\n\t}",
 				description: ""
 			},
 			value: {
@@ -405,7 +405,7 @@ const stateTree: StateTree = {
 			key: "position",
 			description: "",
 			type: {
-				key: "{\r\n\t\tx: number;\r\n\t\ty: number;\r\n\t}",
+				key: "{\n\t\tx: number;\n\t\ty: number;\n\t}",
 				description: ""
 			},
 			value: {
@@ -659,7 +659,7 @@ const stateTree: StateTree = {
 					key: "scale",
 					description: "",
 					type: {
-						key: "{\r\n\t\tx: number;\r\n\t\ty: number;\r\n\t}",
+						key: "{\n\t\tx: number;\n\t\ty: number;\n\t}",
 						description: ""
 					},
 					value: {
@@ -687,7 +687,7 @@ const stateTree: StateTree = {
 					key: "position",
 					description: "",
 					type: {
-						key: "{\r\n\t\tx: number;\r\n\t\ty: number;\r\n\t}",
+						key: "{\n\t\tx: number;\n\t\ty: number;\n\t}",
 						description: ""
 					},
 					value: {
@@ -1852,7 +1852,7 @@ const stateTree: StateTree = {
 					key: "bgm",
 					description: "",
 					type: {
-						key: "{\r\n\t\t// 背景音乐\r\n\t\tsrc: string; // 背景音乐 文件地址（相对或绝对）\r\n\t\tenter: number; // 背景音乐 淡入或淡出的毫秒数\r\n\t\tvolume: number; // 背景音乐 音量调整（0 - 100）\r\n\t}",
+						key: "{\n\t\t// 背景音乐\n\t\tsrc: string; // 背景音乐 文件地址（相对或绝对）\n\t\tenter: number; // 背景音乐 淡入或淡出的毫秒数\n\t\tvolume: number; // 背景音乐 音量调整（0 - 100）\n\t}",
 						description: ""
 					},
 					value: {
@@ -2244,7 +2244,7 @@ const stateTree: StateTree = {
 					key: "bgm",
 					description: "",
 					type: {
-						key: "{\r\n\t\t// 背景音乐\r\n\t\tsrc: string; // 背景音乐 文件地址（相对或绝对）\r\n\t\tenter: number; // 背景音乐 淡入或淡出的毫秒数\r\n\t\tvolume: number; // 背景音乐 音量调整（0 - 100）\r\n\t}",
+						key: "{\n\t\t// 背景音乐\n\t\tsrc: string; // 背景音乐 文件地址（相对或绝对）\n\t\tenter: number; // 背景音乐 淡入或淡出的毫秒数\n\t\tvolume: number; // 背景音乐 音量调整（0 - 100）\n\t}",
 						description: ""
 					},
 					value: {
@@ -2715,7 +2715,7 @@ const stateTree: StateTree = {
 			key: "bgm",
 			description: "",
 			type: {
-				key: "{\r\n\t\t// 背景音乐\r\n\t\tsrc: string; // 背景音乐 文件地址（相对或绝对）\r\n\t\tenter: number; // 背景音乐 淡入或淡出的毫秒数\r\n\t\tvolume: number; // 背景音乐 音量调整（0 - 100）\r\n\t}",
+				key: "{\n\t\t// 背景音乐\n\t\tsrc: string; // 背景音乐 文件地址（相对或绝对）\n\t\tenter: number; // 背景音乐 淡入或淡出的毫秒数\n\t\tvolume: number; // 背景音乐 音量调整（0 - 100）\n\t}",
 				description: ""
 			},
 			value: {

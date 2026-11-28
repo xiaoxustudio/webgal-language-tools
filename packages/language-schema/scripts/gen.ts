@@ -16,13 +16,23 @@ enum TypePrefixValue {
 export const TYPE_DEF_FILE_NAME = "index.d.ts";
 export const OUTPUT_FILE_NAME = "src/state.generated.ts";
 
+/**
+ * 统一换行符为 `\n`。
+ *
+ * 生成器会把 `typeNode.getText()` 原样写进生成物，而 Windows 检出的
+ * `index.d.ts` 是 CRLF、CI（Linux）是 LF。不归一化的话，同一份输入在
+ * 两个平台会生成不同的文件，`gen:check` 在 Linux 上必然失败。
+ */
+const normalizeLineEndings = (text: string): string =>
+	text.replace(/\r\n?/g, "\n");
+
 export function generateStateTree(
 	fileName: string,
 	fileContent: string
 ): string {
 	const sourceFile = ts.createSourceFile(
 		fileName,
-		fileContent,
+		normalizeLineEndings(fileContent),
 		ts.ScriptTarget.Latest,
 		true
 	);
