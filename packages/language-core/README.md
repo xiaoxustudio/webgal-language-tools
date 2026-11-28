@@ -11,11 +11,24 @@ core 仍然把它们整体再导出，所以原来的 `import { WebGALKeywords }
 
 ## 出口
 
-| 入口 | 内容 | 依赖 |
-| :-- | :-- | :-- |
-| `@webgal/language-core` | 完整内核：parser、binder、project、formatter、diagnostics、analysis（含再导出的 schema） | `@webgal/language-schema`、`angular-expressions`、`js-beautify`、`vscode-uri` |
-| `@webgal/language-core/syntax` | 只到 AST 的语法层：lexer、parser、ast、资源表 | **零依赖**（可在任意环境单独使用） |
-| `@webgal/language-core/node` | Node 宿主的 `FileAccessor` 实现（`createNodeFileAccessor`） | `node:fs/promises` |
+| 入口                           | 内容                                                                                     | 依赖                                                                          |
+| :----------------------------- | :--------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------- |
+| `@webgal/language-core`        | 完整内核：parser、binder、project、formatter、diagnostics、analysis（含再导出的 schema） | `@webgal/language-schema`、`angular-expressions`、`js-beautify`、`vscode-uri` |
+| `@webgal/language-core/syntax` | 只到 AST 的语法层：lexer、parser、ast、资源表                                            | **零依赖**（可在任意环境单独使用）                                            |
+| `@webgal/language-core/node`   | Node 宿主的 `FileAccessor` 实现（`createNodeFileAccessor`）                              | `node:fs/promises`                                                            |
+
+## 会声明变量的指令
+
+`VARIABLE_DECLARING_COMMANDS` 是语法层（零依赖）里的一张表，每条同时描述两件事：
+
+| 指令           | 变量名在哪                   | 值从哪来                       |
+| :------------- | :--------------------------- | :----------------------------- |
+| `setVar`       | 位置参数 `name=init`         | 脚本里的初始值                 |
+| `getUserInput` | 位置参数                     | 运行时用户输入                 |
+| `callScene`    | flag `-writeReturnTo=<name>` | 被调场景的返回值（静态不可知） |
+
+解析器据此产出 `varDef`，binder 记录来源指令与类型，诊断、InlayHint 与
+formatter 都从它派生 —— 新增一条声明指令只改这一张表。
 
 ## 文件访问
 

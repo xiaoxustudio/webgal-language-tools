@@ -9,6 +9,7 @@ const symbol = (overrides: Partial<VarSymbol> = {}): VarSymbol => ({
 	name: "x",
 	span: { start: 7, end: 8 },
 	line: 0,
+	command: "setVar",
 	isGlobal: false,
 	isGetUserInput: false,
 	inferredType: "number",

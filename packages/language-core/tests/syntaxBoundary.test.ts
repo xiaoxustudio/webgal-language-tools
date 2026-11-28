@@ -27,6 +27,7 @@ const SYNTAX_FILES = [
 	"src/lexer.ts",
 	"src/parser.ts",
 	"src/schema/resources.ts",
+	"src/variableCommands.ts",
 	"src/syntax.ts"
 ];
 

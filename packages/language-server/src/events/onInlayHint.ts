@@ -7,7 +7,14 @@ import {
 } from "@webgal/language-core";
 import { computeInlayHints } from "@webgal/language-service";
 
-export default function () {
+/**
+ * InlayHint 适配层。
+ *
+ * `getLocale` 每次请求取一次客户端语言（来自 `initialize` 的 `locale`），
+ * 这样标签可以跟随编辑器语言（`: 数字` / `: number`），
+ * 而不是在服务端启动时冻结。
+ */
+export default function (getLocale: () => string | undefined) {
 	return async function provideInlayHints(
 		index: ScriptIndex | undefined,
 		script: WebGalScript | undefined,
@@ -19,7 +26,8 @@ export default function () {
 		return computeInlayHints({
 			script,
 			index,
-			showHint: config.isShowHint
+			showHint: config.isShowHint,
+			locale: getLocale()
 		}).map(
 			(hint) =>
 				({

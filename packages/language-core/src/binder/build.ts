@@ -8,6 +8,7 @@ import type {
 import { scanInterpolations } from "../parser";
 import { analyzeReachability } from "../analysis/reachability";
 import { analyzeCommandUsage } from "../analysis/commandUsage";
+import type { VariableValueSource } from "../variableCommands";
 import type {
 	LabelSymbol,
 	SceneDep,
@@ -26,12 +27,24 @@ import type {
  * references/rename 查引用表、依赖图查 deps、诊断查 diagnostics。
  */
 
-/** 按初始值原文推断类型 */
+/**
+ * 按「值来源 + 初始值原文」推断类型。
+ *
+ * - `userInput`：运行时输入，恒为字符串
+ * - `return`：被调场景的返回值，静态不可知 → `unknown`
+ * - `script`：只看字面量；表达式（`a + 1`）也按字符串处理（历史行为）
+ */
 export const inferVariableType = (
 	initText: string | undefined,
-	isGetUserInput: boolean
+	source: VariableValueSource = "script"
 ): VariableValueType => {
-	if (isGetUserInput || initText === undefined) {
+	if (source === "userInput") {
+		return "string";
+	}
+	if (source === "return") {
+		return "unknown";
+	}
+	if (initText === undefined) {
 		return "string";
 	}
 	const trimmed = initText.trim();
@@ -314,34 +327,35 @@ export const buildScriptIndex = (script: WebGalScript): ScriptIndex => {
 				deps
 			};
 
-			if (arg.kind === "positional") {
-				const value = arg.value;
-				if (value.kind === "varDef") {
-					pushInto(variables, value.name, {
-						name: value.name,
-						span: value.nameSpan,
-						line,
-						isGlobal: value.isGlobal,
-						isGetUserInput: value.isGetUserInput,
-						inferredType: inferVariableType(
-							value.init?.text,
-							value.isGetUserInput
-						),
-						initText: value.init?.text,
-						doc,
-						statementText: statement.text
-					});
-				} else if (value.kind === "labelDef") {
-					pushInto(labels, value.name, {
-						name: value.name,
-						span: value.span,
-						line,
-						statementText: statement.text
-					});
-				}
+			const value = arg.value;
+			if (value.kind === "varDef") {
+				// 变量声明可能来自位置参数（setVar / getUserInput），
+				// 也可能来自 flag（callScene -writeReturnTo）—— 两种都收。
+				pushInto(variables, value.name, {
+					name: value.name,
+					span: value.nameSpan,
+					line,
+					command,
+					isGlobal: value.isGlobal,
+					isGetUserInput: value.isGetUserInput,
+					inferredType: inferVariableType(
+						value.init?.text,
+						value.valueSource
+					),
+					initText: value.init?.text,
+					doc,
+					statementText: statement.text
+				});
+			} else if (value.kind === "labelDef") {
+				pushInto(labels, value.name, {
+					name: value.name,
+					span: value.span,
+					line,
+					statementText: statement.text
+				});
 			}
 
-			collectValueReferences(ctx, arg, arg.value, script.text);
+			collectValueReferences(ctx, arg, value, script.text);
 		}
 	}
 

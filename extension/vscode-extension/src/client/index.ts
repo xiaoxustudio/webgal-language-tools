@@ -114,10 +114,6 @@ export async function createClient(
 
 	function pushConfigurationToServer() {
 		const config = extractWebGalConfig();
-		console.log(
-			"[WebGalLanguageServer] Pushing config to server:",
-			JSON.stringify(config)
-		);
 		client
 			.sendNotification(ServerNotification.updateConfiguration, config)
 			.catch((e) =>

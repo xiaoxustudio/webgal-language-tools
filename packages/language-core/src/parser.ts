@@ -27,11 +27,15 @@ import {
 	POSITIONAL_RESOURCE_TYPE,
 	RESOURCE_FILE_EXTENSIONS
 } from "./schema/resources";
+import {
+	declaringFlagOf,
+	isPositionalVariableDeclaration,
+	variableValueSourceOf
+} from "./variableCommands";
 
 const SCENE_COMMANDS = new Set(["changeScene", "callScene"]);
 const LABEL_DEF_COMMANDS = new Set(["label"]);
 const LABEL_REF_COMMANDS = new Set(["jumpLabel", "chooseLabel"]);
-const VAR_DEF_COMMANDS = new Set(["setVar", "getUserInput"]);
 const OPTION_COMMANDS = new Set(["choose"]);
 const ANIMATION_COMMANDS = new Set([
 	"setAnimation",
@@ -199,6 +203,12 @@ const findFlagStarts = (body: string): number[] => {
 	return starts;
 };
 
+/** varDef 的公共元信息：值来源由声明指令表决定，`isGetUserInput` 是它的派生便利字段 */
+const varDefMeta = (command: string) => {
+	const valueSource = variableValueSourceOf(command) ?? "script";
+	return { valueSource, isGetUserInput: valueSource === "userInput" };
+};
+
 const parseVarDef = (
 	text: string,
 	command: string,
@@ -232,9 +242,33 @@ const parseVarDef = (
 		nameSpan,
 		text: text.slice(trimmed.start, trimmed.end),
 		span: trimmed,
+		...varDefMeta(command),
 		isGlobal: false,
-		isGetUserInput: command === "getUserInput",
 		init
+	};
+};
+
+/**
+ * flag 形式的变量声明：`callScene:file.txt -writeReturnTo=name;`
+ *
+ * 与 `parseVarDef` 的区别只在「名字从哪来」：这里没有 `name=init` 的结构，
+ * flag 的值**就是**变量名，值来源是被调用场景的返回值（无法静态推断）。
+ */
+const parseFlagVarDef = (
+	text: string,
+	command: string,
+	valueSpan: Span
+): VarDefValue => {
+	const trimmed = trimSpan(text, valueSpan);
+	const name = text.slice(trimmed.start, trimmed.end);
+	return {
+		kind: "varDef",
+		name,
+		nameSpan: trimmed,
+		text: name,
+		span: trimmed,
+		...varDefMeta(command),
+		isGlobal: false
 	};
 };
 
@@ -360,7 +394,7 @@ const classifyPositional = (
 			span: trimmed
 		} satisfies LabelRefValue;
 	}
-	if (VAR_DEF_COMMANDS.has(command)) {
+	if (isPositionalVariableDeclaration(command)) {
 		return parseVarDef(text, command, span);
 	}
 	if (OPTION_COMMANDS.has(command)) {
@@ -442,7 +476,17 @@ const parseArguments = (statement: Statement, text: string): Argument[] => {
 		const rawValue = text.slice(valueSpan.start, valueSpan.end);
 		const rule = FLAG_VALUE_KIND[name];
 		let value: ValueNode;
-		if (isResourceToken) {
+		if (
+			name !== "" &&
+			hasValue &&
+			valueSpan.end > valueSpan.start &&
+			declaringFlagOf(statement.command) === name
+		) {
+			// flag 形式的变量声明：`callScene:file.txt -writeReturnTo=name;`
+			// 缺值（`-writeReturnTo;` / `-writeReturnTo=;`）不声明变量，
+			// 否则会产生一个空名变量并冒出一条没有锚点的提示。
+			value = parseFlagVarDef(text, statement.command, valueSpan);
+		} else if (isResourceToken) {
 			value = {
 				kind: "resource",
 				path: rawValue,
@@ -493,8 +537,8 @@ export interface ParseOptions {
 /**
  * 解析整篇脚本为 AST。
  *
- * Phase 1 的核心产物：一次解析，hover / definition / documentLink / folding /
- * diagnostic / completion 全部从这里取数据，不再各自写正则。
+ * hover / definition / documentLink / folding / diagnostic / completion
+ * 都从这里取数据，不再各自写正则。
  */
 export const parseWebgalScript = (
 	text: string,

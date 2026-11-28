@@ -6,20 +6,19 @@ English | [中文](./README.md)
 
 ## Packages
 
-| packages                                                  | Version                                                                     | Description                                          |
-| :-------------------------------------------------------- | :-------------------------------------------------------------------------- | :--------------------------------------------------- |
-| [@webgal/language-core](./packages/language-core)         | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-core)      | Language kernel: Lexer / Parser / Binder / Project / Formatter |
-| [@webgal/language-schema](./packages/language-schema)     | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-schema)    | Command & engine state tables (dependency-free) |
-| [@webgal/protocol](./packages/protocol)                   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Fprotocol)           | Custom LSP protocol contract (method names and types) |
-| [@webgal/language-service](./packages/language-service)   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-service)   | Pure language service (no LSP / I/O)                 |
-| [@webgal/language-client](./packages/language-client)     | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-client)    | Client integration: VFS / Monaco / syntax and themes |
-| [@webgal/language-server](./packages/language-server)     | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-server)    | LSP language server                                  |
-| [playground](./packages/playground)                       |                                                                             | Demo                                                 |
+| packages                                                | Version                                                                   | Description                                                    |
+| :------------------------------------------------------ | :------------------------------------------------------------------------ | :------------------------------------------------------------- |
+| [@webgal/language-core](./packages/language-core)       | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-core)    | Language kernel: Lexer / Parser / Binder / Project / Formatter |
+| [@webgal/language-schema](./packages/language-schema)   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-schema)  | Command & engine state tables (dependency-free)                |
+| [@webgal/protocol](./packages/protocol)                 | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Fprotocol)         | Custom LSP protocol contract (method names and types)          |
+| [@webgal/language-service](./packages/language-service) | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-service) | Pure language service (no LSP / I/O)                           |
+| [@webgal/language-client](./packages/language-client)   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-client)  | Client integration: VFS / Monaco / syntax and themes           |
+| [@webgal/language-server](./packages/language-server)   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-server)  | LSP language server                                            |
+| [playground](./packages/playground)                     |                                                                           | Demo                                                           |
 
 | extension                                        | Description      |
 | :----------------------------------------------- | :--------------- |
 | [vscode-extension](./extension/vscode-extension) | VSCode extension |
-
 
 ## Quick Start
 
@@ -136,8 +135,8 @@ await vfs.mkdir("file:///game/scene");
 await vfs.writeFile("file:///game/config.txt", "Game_name:Demo\n");
 await vfs.writeFile("file:///game/scene/start.txt", "setVar:heroine=WebGAL;\n");
 await vfs.rename(
-  "file:///game/scene/start.txt",
-  "file:///game/scene/intro.txt"
+	"file:///game/scene/start.txt",
+	"file:///game/scene/intro.txt"
 );
 await vfs.deletePath("file:///game/scene/intro.txt");
 ```
@@ -147,16 +146,16 @@ await vfs.deletePath("file:///game/scene/intro.txt");
 ```ts
 import * as monaco from "monaco-editor";
 import {
-  createMemoryFileSystem,
-  createWebgalMonacoWorkspace
+	createMemoryFileSystem,
+	createWebgalMonacoWorkspace
 } from "@webgal/language-client/monaco";
 
 const editor = monaco.editor.create(document.getElementById("editor")!);
 const vfs = createMemoryFileSystem({ root: "file:///game" });
 const workspace = createWebgalMonacoWorkspace({
-  editor,
-  vfs,
-  rootPath: "file:///game"
+	editor,
+	vfs,
+	rootPath: "file:///game"
 });
 
 await vfs.writeFile("file:///game/scene/start.txt", "setVar:heroine=WebGAL;\n");
@@ -167,32 +166,62 @@ const displayPath = workspace.getDisplayPath("file:///game/scene/start.txt");
 
 ##### Advanced Usage: Backend with Real File System and Feature Toggle
 
-The server supports passing feature toggle configuration via `StartServerOptions`:
+The server supports passing feature toggle configuration via `StartServerOptions`
+(all features are enabled when omitted).
+
+```ts
+import {
+	createConnection,
+	createServer,
+	createSimpleProject
+} from "@volar/language-server/node";
+import { startServer } from "@webgal/language-server/node";
+import type { StartServerOptions } from "@webgal/language-server";
+
+const options: StartServerOptions = {
+	features: {
+		completion: true,
+		hover: true,
+		documentLink: true,
+		diagnostics: true,
+		formatting: false
+	}
+};
+
+// useClientVfs=true: file access is delegated to the client (see the VFS below)
+startServer(
+	createConnection(),
+	true,
+	createServer,
+	createSimpleProject,
+	options
+);
+```
+
+The client side owns the real file system: with `useClientVfs` the server asks the
+client for files through `client/vfs/*` style requests.
 
 ```ts
 import path from "path";
 import { createNodeFileSystem } from "@webgal/language-client/node";
-import { startServer } from "@webgal/language-server/node";
-import type { LspFeatureOptions } from "@webgal/language-server";
+import {
+	createWebgalClientHandlers,
+	registerWebgalClientHandlers
+} from "@webgal/language-client";
 
 const vfs = createNodeFileSystem({
-  root: path.resolve(process.cwd(), "game")
+	root: path.resolve(process.cwd(), "game")
 });
 
-const featureOptions: Partial<LspFeatureOptions> = {
-  completion: true,
-  hover: true,
-  documentLink: true,
-  resourceCompletion: true,
-  diagnostics: true,
-  foldingRange: true,
-  definition: true
-};
-
-startServer(connection, useClientVfs, { features: featureOptions });
+registerWebgalClientHandlers(
+	connection, // your LSP client connection
+	createWebgalClientHandlers({ vfs })
+);
 ```
 
-All features are enabled by default. Use the `options.features` parameter to control them during server startup.
+> Importing `@webgal/language-server/node` never starts a server; the `webgal-lsp`
+> command goes through `@webgal/language-server/cli`. The library API is also
+> available directly: `startWebSocketServer(getWsOptions(["--wsPort=5882"]))`.
 
 ##### Browser Mode
 

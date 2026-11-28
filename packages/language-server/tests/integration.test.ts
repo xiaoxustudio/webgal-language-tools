@@ -14,6 +14,7 @@ import {
 	type CompletionItem,
 	type FoldingRange,
 	type Hover,
+	type InlayHint,
 	type Location,
 	type LocationLink
 } from "vscode-languageserver/node";
@@ -28,6 +29,12 @@ const SCENE_DIR = join(GAME_ROOT, "scene");
 
 const MAIN_URI = URI.file(join(SCENE_DIR, "main.txt"));
 const TYPING_URI = URI.file(join(SCENE_DIR, "typing.txt"));
+const VARS_URI = URI.file(join(SCENE_DIR, "vars.txt"));
+const VARS_TEXT = [
+	"setVar:hp=10;",
+	"getUserInput:player_name -title=名字;",
+	"callScene:demo_var.txt -writeReturnTo=from_callee;"
+].join("\n");
 
 const MAIN_TEXT = [
 	"label:start;",
@@ -154,6 +161,8 @@ beforeAll(async () => {
 	initializeResult = await client.sendRequest("initialize", {
 		processId: process.pid,
 		clientInfo: { name: "integration-test", version: "0.0.0" },
+		// 客户端语言：InlayHint 的标签据此本地化
+		locale: "zh-cn",
 		rootUri,
 		workspaceFolders: [{ uri: rootUri, name: "game" }],
 		capabilities: {
@@ -174,6 +183,7 @@ beforeAll(async () => {
 				references: {},
 				rename: { prepareSupport: true },
 				foldingRange: { lineFoldingOnly: true },
+				inlayHint: { dynamicRegistration: false },
 				semanticTokens: {
 					requests: { full: true },
 					tokenTypes: [],
@@ -190,6 +200,7 @@ beforeAll(async () => {
 	client.sendNotification("initialized", {});
 	openDocument(MAIN_URI, MAIN_TEXT);
 	openDocument(TYPING_URI, "ch");
+	openDocument(VARS_URI, VARS_TEXT);
 }, 30000);
 
 afterAll(async () => {
@@ -300,6 +311,29 @@ describe("进程入口：真实 server + 假客户端", () => {
 		);
 		expect(result.data.length).toBeGreaterThan(0);
 		expect(result.data.length % 5).toBe(0);
+	});
+
+	it("inlayHint：按 initialize 的 locale 出中文类型标签", async () => {
+		const result = await client.sendRequest<InlayHint[]>(
+			"textDocument/inlayHint",
+			{
+				textDocument: { uri: VARS_URI.toString() },
+				range: {
+					start: { line: 0, character: 0 },
+					end: { line: 2, character: 0 }
+				}
+			}
+		);
+		expect(result.map((hint) => hint.label)).toEqual([
+			": 数字",
+			": 字符串",
+			// callScene -writeReturnTo：被调场景的返回值，静态不可知
+			": 未知"
+		]);
+		expect(result[0]).toMatchObject({
+			position: { line: 0, character: 9 },
+			kind: 1
+		});
 	});
 
 	it("diagnostics：场景目录经 client 请求灌入 project 后能报缺失场景", async () => {

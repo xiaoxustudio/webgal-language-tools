@@ -6,16 +6,15 @@
 
 ## Packages
 
-| packages                                                  | 版本                                                                        | 描述                                          |
-| :-------------------------------------------------------- | :-------------------------------------------------------------------------- | :-------------------------------------------- |
-| [@webgal/language-core](./packages/language-core)         | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-core)      | 语言内核：Lexer / Parser / Binder / Project / Formatter |
-| [@webgal/language-schema](./packages/language-schema)     | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-schema)    | 命令表与引擎状态表（零依赖，可单独使用）       |
-| [@webgal/protocol](./packages/protocol)                   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Fprotocol)           | 自定义 LSP 协议契约（方法名与类型）            |
-| [@webgal/language-service](./packages/language-service)   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-service)   | 纯语言服务（无 LSP / I/O）                     |
-| [@webgal/language-client](./packages/language-client)     | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-client)    | 客户端集成：VFS / Monaco / 语法与主题          |
-| [@webgal/language-server](./packages/language-server)     | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-server)    | LSP 语言服务器                                 |
-| [playground](./packages/playground)                       |                                                                             | 演示                                          |
-
+| packages                                                | 版本                                                                      | 描述                                                    |
+| :------------------------------------------------------ | :------------------------------------------------------------------------ | :------------------------------------------------------ |
+| [@webgal/language-core](./packages/language-core)       | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-core)    | 语言内核：Lexer / Parser / Binder / Project / Formatter |
+| [@webgal/language-schema](./packages/language-schema)   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-schema)  | 命令表与引擎状态表（零依赖，可单独使用）                |
+| [@webgal/protocol](./packages/protocol)                 | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Fprotocol)         | 自定义 LSP 协议契约（方法名与类型）                     |
+| [@webgal/language-service](./packages/language-service) | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-service) | 纯语言服务（无 LSP / I/O）                              |
+| [@webgal/language-client](./packages/language-client)   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-client)  | 客户端集成：VFS / Monaco / 语法与主题                   |
+| [@webgal/language-server](./packages/language-server)   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-server)  | LSP 语言服务器                                          |
+| [playground](./packages/playground)                     |                                                                           | 演示                                                    |
 
 | extension                                        | 描述        |
 | :----------------------------------------------- | :---------- |
@@ -31,6 +30,7 @@
 
 > [!WARNING]
 > 注意：我们需要指定`monaco-editor`的版本 ：`npm i monaco-editor@npm:@codingame/monaco-vscode-editor-api@26.1.1`
+>
 > - 如果构建出现 monaco 版本不一致的类型报错，请确保 monaco-vscode 相关依赖版本统一为 26.1.1，并在仓库根目录使用 pnpm.overrides 进行锁定。
 
 我们提供在 `Monaco` 中使用 WebGAL 语言服务的两种启动方式。
@@ -44,11 +44,13 @@
 启动语言服务器：
 
 如果你是基于本项目源码（仅启动语言服务器）
+
 ```bash
 pnpm dev:nlsp-ws
 ```
 
 如果你是独立项目，直接使用语言服务器包：
+
 ```bash
 npm i @webgal/language-server
 ```
@@ -60,6 +62,7 @@ npx webgal-lsp --ws --wsPort=5882 --wsPath=/webgal-lsp
 前端示例（使用 @monaco-editor/react）：
 
 新建一个 `vite` 前端项目后，安装依赖：
+
 ```bash
 npm i @webgal/language-client
 ```
@@ -132,8 +135,8 @@ await vfs.mkdir("file:///game/scene");
 await vfs.writeFile("file:///game/config.txt", "Game_name:Demo\n");
 await vfs.writeFile("file:///game/scene/start.txt", "setVar:heroine=WebGAL;\n");
 await vfs.rename(
-  "file:///game/scene/start.txt",
-  "file:///game/scene/intro.txt"
+	"file:///game/scene/start.txt",
+	"file:///game/scene/intro.txt"
 );
 await vfs.deletePath("file:///game/scene/intro.txt");
 ```
@@ -143,16 +146,16 @@ await vfs.deletePath("file:///game/scene/intro.txt");
 ```ts
 import * as monaco from "monaco-editor";
 import {
-  createMemoryFileSystem,
-  createWebgalMonacoWorkspace
+	createMemoryFileSystem,
+	createWebgalMonacoWorkspace
 } from "@webgal/language-client/monaco";
 
 const editor = monaco.editor.create(document.getElementById("editor")!);
 const vfs = createMemoryFileSystem({ root: "file:///game" });
 const workspace = createWebgalMonacoWorkspace({
-  editor,
-  vfs,
-  rootPath: "file:///game"
+	editor,
+	vfs,
+	rootPath: "file:///game"
 });
 
 await vfs.writeFile("file:///game/scene/start.txt", "setVar:heroine=WebGAL;\n");
@@ -163,35 +166,61 @@ const displayPath = workspace.getDisplayPath("file:///game/scene/start.txt");
 
 ###### 进阶用法：后端接入真实文件系统并控制功能开关
 
-服务端支持通过 `StartServerOptions` 传递功能开关配置：
+服务端支持通过 `StartServerOptions` 传递功能开关配置（不传则全部启用）。
+
+```ts
+import {
+	createConnection,
+	createServer,
+	createSimpleProject
+} from "@volar/language-server/node";
+import { startServer } from "@webgal/language-server/node";
+import type { StartServerOptions } from "@webgal/language-server";
+
+const options: StartServerOptions = {
+	features: {
+		completion: true,
+		hover: true,
+		documentLink: true,
+		diagnostics: true,
+		formatting: false
+	}
+};
+
+// 第二个参数 useClientVfs=true ：文件读写交给客户端（见下面的 VFS）
+startServer(
+	createConnection(),
+	true,
+	createServer,
+	createSimpleProject,
+	options
+);
+```
+
+客户端一侧提供真实文件系统：`useClientVfs` 打开后，服务端会通过
+`client/vfs/*` 等请求向客户端要文件，所以 VFS 由客户端持有。
 
 ```ts
 import path from "path";
 import { createNodeFileSystem } from "@webgal/language-client/node";
-import { startServer } from "@webgal/language-server/node";
-import type { LspFeatureOptions } from "@webgal/language-server";
+import {
+	createWebgalClientHandlers,
+	registerWebgalClientHandlers
+} from "@webgal/language-client";
 
 const vfs = createNodeFileSystem({
-  root: path.resolve(process.cwd(), "game")
+	root: path.resolve(process.cwd(), "game")
 });
 
-// 通过代码配置功能开关（需在服务端启动前设置）
-const featureOptions: Partial<LspFeatureOptions> = {
-  completion: true,
-  hover: true,
-  documentLink: true,
-  resourceCompletion: true,
-  diagnostics: true,
-  foldingRange: true,
-  definition: true,
-  codeAction: true
-};
-
-// startServer 接受 options 参数传入功能配置
-startServer(connection, useClientVfs, { features: featureOptions });
+registerWebgalClientHandlers(
+	connection, // 你的 LSP 客户端连接
+	createWebgalClientHandlers({ vfs })
+);
 ```
 
-所有功能默认启用。服务端启动时通过 `options.features` 参数控制。
+> 导入 `@webgal/language-server/node` **不会启动服务器**；`webgal-lsp` 命令行走的是
+> `@webgal/language-server/cli`。也可以直接用库接口：
+> `startWebSocketServer(getWsOptions(["--wsPort=5882"]))`。
 
 ##### 浏览器模式
 

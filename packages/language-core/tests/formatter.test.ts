@@ -71,6 +71,34 @@ describe("多行语句与 JSON", () => {
 	});
 });
 
+describe("表达式美化只作用于「位置参数带初值」的指令", () => {
+	it("setVar 的 = 右侧交给 js-beautify", () => {
+		expect(formatLine("setVar:a=1+2;")).toBe("setVar: a=1 + 2;");
+	});
+
+	it("名字相近但不是声明指令时不动表达式", () => {
+		// 旧实现用 `startsWith("setVar")`，会把 setVarX 也美化
+		expect(formatLine("setVarX:a=1+2;")).toBe("setVarX: a=1+2;");
+	});
+
+	it("getUserInput 行内的 = 属于 flag，不会被当成表达式美化", () => {
+		// 回归：一旦误判，js-beautify 会把 -buttonText=y 拆成 `- buttonText = y`
+		expect(formatLine("getUserInput:name -title=x -buttonText=y;")).toBe(
+			"getUserInput: name -title=x -buttonText=y;"
+		);
+	});
+
+	it("flag 形式的声明（callScene -writeReturnTo）同样不动", () => {
+		expect(
+			formatLine("callScene:check_key.txt -writeReturnTo=has_key;")
+		).toBe("callScene: check_key.txt -writeReturnTo=has_key;");
+	});
+
+	it("含对象字面量时保持原样（js-beautify 会拆行）", () => {
+		expect(formatLine("setVar:a={x:1};")).toBe("setVar: a={x:1};");
+	});
+});
+
 describe("defaultConfig", () => {
 	it("默认值保持 2 空格缩进与尾随分号", () => {
 		expect(defaultConfig).toMatchObject({

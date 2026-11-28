@@ -6,9 +6,8 @@ export const SCHEME = "webgal-virtual-doc";
 /**
  * 解析 `$变量` 表达式的执行器入口。
  *
- * 注意：core 不再持有可变的全局文件访问器（`fsAccessor`）。
- * 需要读盘的调用方（例如 VSCode 调试器）自行创建 `FileAccessor` 实例
- * 并显式传入；Node 实现见 `@webgal/language-core/node`。
+ * 需要读盘的调用方自行创建 `FileAccessor` 实例并显式传入
+ * （Node 实现见 `@webgal/language-core/node`）；core 不持有全局访问器。
  */
 export const runCode = (text: string, ops?: expressions.CompileFuncOptions) => {
 	return expressions.compile(text, ops);
@@ -31,3 +30,4 @@ export * from "./analyze";
 export * from "./analysis/reachability";
 export * from "./analysis/unusedVariables";
 export * from "./analysis/commandUsage";
+export * from "./variableCommands";

@@ -1,6 +1,7 @@
 import type { DiagnosticItem, DiagnosticRule, RuleContext } from "./types";
 import type { Statement } from "../ast/types";
 import { INTERPOLATION_NAME } from "../parser";
+import { isPositionalVariableDeclaration } from "../variableCommands";
 
 /**
  * 风格 lint：只保留**能确定是缺陷**的检查，全部基于 AST。
@@ -50,8 +51,10 @@ const varStartsWithNumberRule: DiagnosticRule = {
 				break;
 			}
 			const command = statement.command.trim();
+			// 只检查「位置参数就是 name=init」的声明形式；
+			// flag 形式（callScene -writeReturnTo）没有 name=init 可拆。
 			if (
-				(command !== "setVar" && command !== "getUserInput") ||
+				!isPositionalVariableDeclaration(command) ||
 				!statement.hasColon
 			) {
 				continue;

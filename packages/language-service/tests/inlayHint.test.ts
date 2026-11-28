@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { WebGalProject } from "@webgal/language-core";
+import {
+	emptyScriptIndex,
+	parseWebgalScript,
+	WebGalProject
+} from "@webgal/language-core";
 import { computeInlayHints } from "../src/features/inlayHint";
 
 const URI = "file:///game/scene/t.txt";
@@ -96,5 +100,103 @@ describe("computeInlayHints", () => {
 			showHint: "变量名后"
 		});
 		expect(hints).toHaveLength(2);
+	});
+});
+
+describe("computeInlayHints：标签跟随 locale", () => {
+	const TEXT = ["setVar:hp=10;", "getUserInput:who;", "setVar:ok=true;"].join(
+		"\n"
+	);
+
+	const labels = (locale?: string) => {
+		const document = prepare(TEXT);
+		return computeInlayHints({
+			script: document.script,
+			index: document.index,
+			showHint: "变量名后",
+			locale
+		}).map((hint) => hint.label);
+	};
+
+	it("zh-cn → 中文标签", () => {
+		expect(labels("zh-cn")).toEqual([": 数字", ": 字符串", ": 布尔值"]);
+	});
+
+	it("zh 的各种写法都归到中文", () => {
+		for (const locale of ["zh", "zh-CN", "zh_CN", "zh-Hans"]) {
+			expect(labels(locale)[0]).toBe(": 数字");
+		}
+	});
+
+	it("en / 未提供（历史行为）→ 英文标签", () => {
+		for (const locale of ["en", "en-US", undefined] as const) {
+			expect(labels(locale)).toEqual([
+				": number",
+				": string",
+				": boolean"
+			]);
+		}
+	});
+
+	it("暂不支持的语言回退英语", () => {
+		expect(labels("ja")[0]).toBe(": number");
+	});
+});
+
+describe("computeInlayHints：匹配判据是「声明变量的指令」", () => {
+	it("setVar 与 getUserInput 都会出提示（不能只剩 setVar）", () => {
+		const document = prepare(
+			["setVar:hp=1;", "getUserInput:who -title=名字;"].join("\n")
+		);
+		const hints = computeInlayHints({
+			script: document.script,
+			index: document.index,
+			showHint: "变量名后"
+		});
+		expect(hints.map((hint) => hint.label)).toEqual([
+			": number",
+			": string"
+		]);
+	});
+
+	it("flag 形式的声明（callScene -writeReturnTo）也会出提示，类型 unknown", () => {
+		const document = prepare(
+			"callScene:check_key.txt -writeReturnTo=has_key;"
+		);
+		const zh = computeInlayHints({
+			script: document.script,
+			index: document.index,
+			showHint: "变量名后",
+			locale: "zh-cn"
+		});
+		expect(zh.map((hint) => hint.label)).toEqual([": 未知"]);
+
+		const en = computeInlayHints({
+			script: document.script,
+			index: document.index,
+			showHint: "变量名后"
+		});
+		expect(en.map((hint) => hint.label)).toEqual([": unknown"]);
+	});
+
+	it("来源指令不在声明表里的符号不产生提示", () => {
+		const script = parseWebgalScript("say:hi;", { uri: URI });
+		const index = emptyScriptIndex(URI);
+		index.variables.set("hp", [
+			{
+				name: "hp",
+				span: { start: 4, end: 6 },
+				line: 0,
+				// 伪造一个「非声明指令」产生的符号：旧实现会照样出提示
+				command: "say",
+				isGlobal: false,
+				isGetUserInput: false,
+				inferredType: "number",
+				statementText: "say:hi;"
+			}
+		]);
+		expect(
+			computeInlayHints({ script, index, showHint: "变量名后" })
+		).toEqual([]);
 	});
 });

@@ -1,8 +1,28 @@
 import jsBeautify from "js-beautify";
 import { isContinuationLine } from "../lexer";
+import { hasScriptInitializer } from "../variableCommands";
 
 /** 参数前多余空格的收敛（`a.png   -next` → `a.png -next`） */
 const extraSpaces = /(\s{2,}-\S+)/;
+
+/**
+ * 取行首指令名（到 `:` 或 `;` 为止）。
+ *
+ * 格式化器是按行处理的，不解析 AST；但「哪些指令的 `=` 右侧是表达式」
+ * 这件事必须和解析器同源 —— 走 `VARIABLE_DECLARING_COMMANDS`，
+ * 而不是自己再写一个 `startsWith("setVar")`（那还会误伤 `setVarX:`）。
+ */
+const commandOfLine = (line: string): string => {
+	const colon = line.indexOf(":");
+	const semicolon = line.indexOf(";");
+	const end =
+		colon === -1
+			? semicolon
+			: semicolon === -1
+				? colon
+				: Math.min(colon, semicolon);
+	return (end === -1 ? line : line.slice(0, end)).trim();
+};
 
 export interface FormatConfig {
 	indentSize: number;
@@ -90,7 +110,10 @@ export function formatLine(
 		}
 	}
 
-	if (processedLine.startsWith("setVar") && processedLine.includes("=")) {
+	if (
+		hasScriptInitializer(commandOfLine(processedLine)) &&
+		processedLine.includes("=")
+	) {
 		const equalIndex = processedLine.indexOf("=");
 		const leftPart = processedLine.substring(0, equalIndex);
 		const rightPart = processedLine.substring(equalIndex + 1);

@@ -51,6 +51,11 @@ import type { LanguageServerSettings } from "../server/setting";
 
 export interface WebgalSession {
 	project: WebGalProject;
+	/**
+	 * 客户端语言（LSP `InitializeParams.locale`，如 `zh-cn` / `en`）。
+	 * 在 `initialize` 时写入，供 InlayHint 之类**用户可见文案**做本地化。
+	 */
+	locale?: string;
 	invalidateSceneCatalog(): void;
 	ensureSceneCatalog(): Promise<void>;
 }
@@ -60,6 +65,7 @@ export function createWebgalSession(connection: Connection): WebgalSession {
 	let pending: Promise<void> | undefined;
 	return {
 		project,
+		locale: undefined,
 		invalidateSceneCatalog() {
 			pending = undefined;
 			project.clearSceneCatalog();
@@ -97,7 +103,7 @@ export function createWebgalService(
 	const onDefinitionHandler = onDefinition();
 	const onDocumentLinksHandler = onDocumentLinks(host);
 	const onDiagnosticsHandler = onDiagnostics();
-	const onInlayHintHandler = onInlayHint();
+	const onInlayHintHandler = onInlayHint(() => session.locale);
 	const onReferencesHandler = onReferences();
 	const onSemanticTokensHandler = onSemanticTokens();
 	const onCodeActionHandler = onCodeActions();

@@ -40,6 +40,9 @@ export function startServer(
 
 	connection.onInitialize((params: InitializeParams) => {
 		applyClientCapabilities(settings, params);
+		// 客户端语言只随 initialize 下发一次；之后由 session 持有，
+		// 供 InlayHint 这类用户可见文案按请求读取。
+		session.locale = params.locale;
 
 		const result = server.initialize(
 			params,

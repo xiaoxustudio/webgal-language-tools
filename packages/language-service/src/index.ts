@@ -1,4 +1,5 @@
 export * from "./host";
+export * from "./i18n";
 export * from "./features/codeAction";
 export * from "./features/completion";
 export * from "./features/definition";

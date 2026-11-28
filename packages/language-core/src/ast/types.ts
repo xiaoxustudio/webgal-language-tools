@@ -1,3 +1,5 @@
+import type { VariableValueSource } from "../variableCommands";
+
 export interface Span {
 	start: number;
 	end: number;
@@ -77,6 +79,8 @@ export interface VarDefValue extends ValueNodeBase {
 	kind: "varDef";
 	name: string;
 	nameSpan: Span;
+	/** 值从哪来：脚本初始值 / 用户输入 / 被调场景的返回值（见 variableCommands） */
+	valueSource: VariableValueSource;
 	isGlobal: boolean;
 	isGetUserInput: boolean;
 	init?: ValueNode;

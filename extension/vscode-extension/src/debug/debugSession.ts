@@ -75,7 +75,6 @@ export class DebugSession extends LoggingDebugSession {
 		response.body.supportsHitConditionalBreakpoints = false;
 
 		this.sendResponse(response);
-		console.log("(webgal)initializing");
 		this.sendEvent(new InitializedEvent());
 	}
 	protected attachRequest(
