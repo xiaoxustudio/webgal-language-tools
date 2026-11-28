@@ -7,6 +7,23 @@ import type { ExtensionContext } from "vscode";
 import { Uri, workspace } from "vscode";
 import { selector, selectorConfig } from "@/utils/utils";
 import { ServerNotification } from "@webgal/protocol";
+import {
+	DEFAULT_WEBGAL_SETTINGS,
+	IS_SHOW_HINT_MODES,
+	type IsShowHintMode,
+	type WebGalSettings
+} from "@webgal/language-service";
+
+/**
+ * 把配置里的字符串收敛回字面量联合。
+ *
+ * VSCode 的 `get<string>` 无法保证值一定在枚举里（用户可以手改 settings.json），
+ * 所以这里做一次运行时校验，非法值退回唯一来源的默认值。
+ */
+const toIsShowHintMode = (value: string): IsShowHintMode =>
+	(IS_SHOW_HINT_MODES as readonly string[]).includes(value)
+		? (value as IsShowHintMode)
+		: DEFAULT_WEBGAL_SETTINGS.isShowHint;
 
 export async function createClient(
 	context: ExtensionContext
@@ -64,22 +81,33 @@ export async function createClient(
 
 	registerWebgalClientHandlers(client, handlers);
 
-	function extractWebGalConfig(): {
-		maxNumberOfProblems: number;
-		isShowWarning: boolean;
-		isShowHint: string;
-		isShowImagePreview: boolean;
-		isShowSemanticHighlighting: boolean;
-	} {
+	/**
+	 * 读 VSCode 配置。默认值全部取自 `@webgal/language-service` 的唯一来源，
+	 * 这里不再写数字/字面量 —— 否则就成了第三份默认值。
+	 */
+	function extractWebGalConfig(): WebGalSettings {
 		const cfg = workspace.getConfiguration("WebGalLanguageServer");
+		const hint = cfg.get<string>(
+			"isShowHint",
+			DEFAULT_WEBGAL_SETTINGS.isShowHint
+		);
 		return {
-			maxNumberOfProblems: cfg.get<number>("maxNumberOfProblems", 1000),
-			isShowWarning: cfg.get<boolean>("isShowWarning", true),
-			isShowHint: cfg.get<string>("isShowHint", "变量名后"),
-			isShowImagePreview: cfg.get<boolean>("isShowImagePreview", true),
+			maxNumberOfProblems: cfg.get<number>(
+				"maxNumberOfProblems",
+				DEFAULT_WEBGAL_SETTINGS.maxNumberOfProblems
+			),
+			isShowWarning: cfg.get<boolean>(
+				"isShowWarning",
+				DEFAULT_WEBGAL_SETTINGS.isShowWarning
+			),
+			isShowHint: toIsShowHintMode(hint),
+			isShowImagePreview: cfg.get<boolean>(
+				"isShowImagePreview",
+				DEFAULT_WEBGAL_SETTINGS.isShowImagePreview
+			),
 			isShowSemanticHighlighting: cfg.get<boolean>(
 				"isShowSemanticHighlighting",
-				false
+				DEFAULT_WEBGAL_SETTINGS.isShowSemanticHighlighting
 			)
 		};
 	}

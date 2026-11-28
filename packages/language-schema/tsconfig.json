@@ -1,0 +1,16 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"outDir": "build",
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"composite": true,
+		"types": ["node"],
+		"verbatimModuleSyntax": true,
+		"paths": {
+			"@/*": ["./src/*"]
+		}
+	},
+	"include": ["src", "tests", "scripts"],
+	"exclude": ["node_modules", "build"]
+}

@@ -1,5 +1,5 @@
 /** 由 `pnpm gen` 自 scripts/index.d.ts 生成，请勿手改；改动请改 index.d.ts 后重新生成。 */
-import type { StateTree } from "../types";
+import type { StateTree } from "./types";
 
 const stateTree: StateTree = {
 	ISceneEntry: {

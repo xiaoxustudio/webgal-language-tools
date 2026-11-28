@@ -3,16 +3,20 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { WebGALKeywords } from "@webgal/language-core";
 
-const clientFile = (name: string) =>
-	new URL(`../syntaxes/${name}`, import.meta.url);
-const extensionFile = (name: string) =>
-	new URL(
-		`../../../extension/vscode-extension/syntaxes/${name}`,
-		import.meta.url
-	);
-const read = (url: URL) => readFileSync(fileURLToPath(url), "utf8");
+/**
+ * TextMate 语法的一致性守卫。
+ *
+ * `syntaxes/` 是本包（`@webgal/language-client`）的**唯一来源**：
+ * 扩展目录里的同名文件由 `extension/vscode-extension/scripts/sync-syntaxes.mjs`
+ * 在构建期生成，不再入库、也不再需要跨包比对。
+ *
+ * 这里只钉住「语法不能落后于命令表」——语法里漏一个命令，高亮就会静默失效。
+ */
 
-const grammar = read(clientFile("webgal.tmLanguage.json"));
+const grammar = readFileSync(
+	fileURLToPath(new URL("../syntaxes/webgal.tmLanguage.json", import.meta.url)),
+	"utf8"
+);
 
 describe("TextMate grammar 与命令表一致", () => {
 	it("每个 WebGAL 命令都出现在语法命令列表里", () => {
@@ -22,18 +26,4 @@ describe("TextMate grammar 与命令表一致", () => {
 			);
 		}
 	});
-});
-
-describe("语言客户端与 VSCode 扩展的语法资源一致", () => {
-	for (const name of [
-		"webgal.tmLanguage.json",
-		"webgal-config.tmLanguage.json",
-		"language-configuration.json"
-	]) {
-		it(name, () => {
-			expect(JSON.parse(read(clientFile(name)))).toEqual(
-				JSON.parse(read(extensionFile(name)))
-			);
-		});
-	}
 });

@@ -12,5 +12,10 @@
 		}
 	},
 	"include": ["src", "tests", "scripts"],
-	"exclude": ["node_modules", "build"]
+	"exclude": ["node_modules", "build"],
+	"references": [
+		{
+			"path": "../language-schema/tsconfig.json"
+		}
+	]
 }

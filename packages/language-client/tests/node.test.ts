@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { existsSync } from "node:fs";
-import { createNodeFileAccessor, createNodeFileSystem } from "../src/node";
+import { createNodeFileSystem } from "../src/node";
 
 let root: string;
 let outside: string;
@@ -14,7 +14,7 @@ beforeAll(async () => {
 	outside = join(base, "outside.txt");
 
 	await mkdir(join(root, "scene"), { recursive: true });
-	await mkdir(join(root, "accessor"), { recursive: true });
+	await mkdir(join(root, "assets"), { recursive: true });
 	await mkdir(join(root, "game", "background"), { recursive: true });
 	await mkdir(join(root, "game", "figure"), { recursive: true });
 	await mkdir(join(root, "node_modules", "pkg"), { recursive: true });
@@ -33,27 +33,6 @@ afterAll(async () => {
 	}
 });
 
-describe("createNodeFileAccessor", () => {
-	it("读写真实文件，并暴露平台标记", async () => {
-		const accessor = createNodeFileAccessor();
-		expect(accessor.isWindows).toBe(process.platform === "win32");
-
-		const target = join(root, "accessor", "file.txt");
-		await accessor.writeFile(target, new TextEncoder().encode("hello"));
-		expect(existsSync(target)).toBe(true);
-
-		const bytes = await accessor.readFile(target);
-		expect(new TextDecoder().decode(bytes)).toBe("hello");
-	});
-
-	it("读取不存在的文件时抛错（由调用方决定回退）", async () => {
-		const accessor = createNodeFileAccessor();
-		await expect(
-			accessor.readFile(join(root, "missing.txt"))
-		).rejects.toThrow();
-	});
-});
-
 describe("createNodeFileSystem：目录与文件", () => {
 	it("root / currentDirectory / join", () => {
 		const vfs = createNodeFileSystem({ root });
@@ -68,7 +47,7 @@ describe("createNodeFileSystem：目录与文件", () => {
 		const vfs = createNodeFileSystem({ root });
 		const top = await vfs.readDirectory(root);
 		expect(top?.map((entry) => entry.name).sort()).toEqual([
-			"accessor",
+			"assets",
 			"game",
 			"node_modules",
 			"scene"

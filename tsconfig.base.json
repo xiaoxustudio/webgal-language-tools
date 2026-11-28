@@ -21,6 +21,8 @@
 		"@webgal/language-client/*": ["./packages/language-client/src/*"],
 		"@webgal/language-service": ["./packages/language-service/src"],
 		"@webgal/language-service/*": ["./packages/language-service/src/*"],
+		"@webgal/language-schema": ["./packages/language-schema/src"],
+		"@webgal/language-schema/*": ["./packages/language-schema/src/*"],
 	}
 	},
 	"exclude": ["node_modules", "dist", "build", "coverage", "test", "scripts"]

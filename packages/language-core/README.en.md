@@ -1,8 +1,33 @@
 # @webgal/language-core
 
-English | [中文](./README.md) 
+English | [中文](./README.md)
 
-The core tools and configurations of WebGAL scripting language provide script analysis, variable and tag indexing, expression execution, and replaceable file system access.
+The core of the WebGAL script language: lexer/parser, binder, project state,
+formatter and diagnostics. **No LSP, Monaco or VS Code dependency.**
+
+The command and engine-state tables now live in
+[`@webgal/language-schema`](../language-schema). Core re-exports them wholesale,
+so existing `import { WebGALKeywords } from "@webgal/language-core"` keeps working.
+
+## Entry points
+
+| Entry | Contents | Dependencies |
+| :-- | :-- | :-- |
+| `@webgal/language-core` | Full kernel: parser, binder, project, formatter, diagnostics, analysis (plus the re-exported schema) | `@webgal/language-schema`, `angular-expressions`, `js-beautify`, `vscode-uri` |
+| `@webgal/language-core/syntax` | Syntax layer only (text → AST): lexer, parser, ast, resource tables | **zero dependencies** |
+| `@webgal/language-core/node` | `FileAccessor` implementation for Node hosts (`createNodeFileAccessor`) | `node:fs/promises` |
+
+## File access
+
+Core **no longer owns a mutable global file accessor**. `FileAccessor` is just an
+interface; whoever needs to read from disk creates an instance and injects it
+explicitly (the Node implementation comes from `.../node`).
+
+## Generated files
+
+`scripts/gen.commands.ts` regenerates the official parser command snapshot into
+`tests/officialCommandTable.ts` (`pnpm gen:commands`). The engine state tree is
+generated inside `@webgal/language-schema` (`pnpm gen`).
 
 ## Install
 

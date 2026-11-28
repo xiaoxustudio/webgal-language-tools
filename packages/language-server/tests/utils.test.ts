@@ -1,10 +1,7 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
-	createUnboundFileAccessor,
-	fsAccessor,
 	getLineFromOffset,
 	buildLineStarts,
-	setFsAccessor,
 	WebGalProject,
 	type ProjectDocument
 } from "@webgal/language-core";
@@ -14,7 +11,6 @@ import { FoldingRangeKind } from "vscode-languageserver";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import { URI } from "vscode-uri";
 import {
-	bindCoreFileAccessorToClientVfs,
 	commandTypeAtOffset,
 	commandTypeOfLine,
 	documentLinkCandidatesOfDocument,
@@ -263,55 +259,6 @@ describe("getWebgalVirtualCodeText", () => {
 
 	it("getSnapshotText 读取完整快照", () => {
 		expect(getSnapshotText(snapshotOf("abc"))).toBe("abc");
-	});
-});
-
-describe("bindCoreFileAccessorToClientVfs", () => {
-	afterEach(() => {
-		setFsAccessor(createUnboundFileAccessor());
-	});
-
-	it("把 core 的读写转发成 client 请求", async () => {
-		const sendRequest = vi.fn(async (method: string) => {
-			if (method === "client/vfs/readFile") {
-				return "内容";
-			}
-			return null;
-		});
-		bindCoreFileAccessorToClientVfs({
-			sendRequest
-		} as unknown as Parameters<typeof bindCoreFileAccessorToClientVfs>[0]);
-
-		const bytes = await fsAccessor.readFile("scene/a.txt");
-		expect(new TextDecoder().decode(bytes)).toBe("内容");
-		expect(sendRequest).toHaveBeenCalledWith(
-			"client/vfs/readFile",
-			"scene/a.txt"
-		);
-
-		await fsAccessor.writeFile(
-			"scene/a.txt",
-			new TextEncoder().encode("新内容")
-		);
-		expect(sendRequest).toHaveBeenCalledWith("client/vfs/writeFile", {
-			path: "scene/a.txt",
-			content: "新内容"
-		});
-	});
-
-	it("客户端返回 null 时抛 File not found", async () => {
-		const sendRequest = vi.fn(async () => null);
-		bindCoreFileAccessorToClientVfs({
-			sendRequest
-		} as unknown as Parameters<typeof bindCoreFileAccessorToClientVfs>[0]);
-
-		await expect(fsAccessor.readFile("missing.txt")).rejects.toThrow(
-			"File not found"
-		);
-	});
-
-	it("未注入访问器时读写都会报错", async () => {
-		await expect(fsAccessor.readFile("a.txt")).rejects.toThrow("尚未注入");
 	});
 });
 

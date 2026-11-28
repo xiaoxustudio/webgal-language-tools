@@ -1,6 +1,6 @@
 import * as Net from "net";
-import { fsAccessor, setFsAccessor } from "@webgal/language-core";
 import { DebugSession } from "./debugSession";
+import { getDebugFileAccessor } from "./fileAccessor";
 
 let port = 0;
 
@@ -12,29 +12,23 @@ args.forEach(function (val) {
 	}
 });
 
-const start = async () => {
-	const { createNodeFileAccessor } =
-		await import("@webgal/language-client/node");
-	setFsAccessor(createNodeFileAccessor());
+const accessor = getDebugFileAccessor();
 
-	if (port > 0) {
-		console.error(`waiting for debug protocol on port ${port}`);
-		Net.createServer((socket) => {
-			console.error(">> accepted connection from client");
-			socket.on("end", () => {
-				console.error(">> client connection closed\n");
-			});
-			const session = new DebugSession(fsAccessor);
-			session.setRunAsServer(true);
-			session.start(socket, socket);
-		}).listen(port);
-	} else {
-		const session = new DebugSession(fsAccessor);
-		process.on("SIGTERM", () => {
-			session.shutdown();
+if (port > 0) {
+	console.error(`waiting for debug protocol on port ${port}`);
+	Net.createServer((socket) => {
+		console.error(">> accepted connection from client");
+		socket.on("end", () => {
+			console.error(">> client connection closed\n");
 		});
-		session.start(process.stdin, process.stdout);
-	}
-};
-
-void start();
+		const session = new DebugSession(accessor);
+		session.setRunAsServer(true);
+		session.start(socket, socket);
+	}).listen(port);
+} else {
+	const session = new DebugSession(accessor);
+	process.on("SIGTERM", () => {
+		session.shutdown();
+	});
+	session.start(process.stdin, process.stdout);
+}

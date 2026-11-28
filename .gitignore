@@ -8,3 +8,7 @@ coverage
 
 
 example/.vscode
+
+# 由 extension/vscode-extension/scripts/sync-syntaxes.mjs 从
+# packages/language-client/syntaxes/ 生成（构建期覆盖），不要手改或提交
+extension/vscode-extension/syntaxes/

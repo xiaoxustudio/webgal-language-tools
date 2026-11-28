@@ -1,4 +1,3 @@
-import { setFsAccessor } from "@webgal/language-core";
 import {
 	buildLineStarts,
 	getLineFromOffset,
@@ -10,9 +9,7 @@ import {
 	type WebGalProject,
 	type WebGalScript
 } from "@webgal/language-core";
-import { ClientMethod } from "@webgal/protocol";
 import type {
-	Connection,
 	FoldingRange,
 	Position
 } from "@volar/language-server";
@@ -22,39 +19,6 @@ import type { TextDocument } from "vscode-languageserver-textdocument";
 import { FoldingRangeKind } from "vscode-languageserver";
 import { URI } from "vscode-uri";
 import type { WebgalDocumentLinkCandidate } from "@/types";
-
-export function bindCoreFileAccessorToClientVfs(connection: Connection) {
-	const isWindows =
-		typeof process !== "undefined" &&
-		!!process.platform &&
-		process.platform === "win32";
-	const encoder = new TextEncoder();
-	const decoder = new TextDecoder();
-
-	setFsAccessor({
-		isWindows,
-		readFile: async (path: string): Promise<Uint8Array> => {
-			const content = (await connection.sendRequest(
-				ClientMethod.vfsReadFile,
-				path
-			)) as string | null;
-			if (content === null) {
-				throw new Error("File not found");
-			}
-			return encoder.encode(content);
-		},
-		writeFile: async (
-			path: string,
-			contents: Uint8Array
-		): Promise<void> => {
-			const content = decoder.decode(contents);
-			await connection.sendRequest(ClientMethod.vfsWriteFile, {
-				path,
-				content
-			});
-		}
-	});
-}
 
 export const fullCodeInformation: CodeInformation = {
 	completion: true,

@@ -12,6 +12,20 @@ The two packages are fully decoupled: `@webgal/language-service` no longer
 re-exports this one. Import Monaco, VFS, client request handlers, syntaxes and
 themes from this package directly.
 
+## Entry points
+
+| Entry | Contents |
+| :-- | :-- |
+| `@webgal/language-client` | VFS abstraction + client request handlers (`createWebgalClientHandlers`) |
+| `@webgal/language-client/monaco` | Monaco bootstrap, language clients (WebSocket / Worker), workspace helper |
+| `@webgal/language-client/node` | `node:fs`-backed VFS (`createNodeFileSystem`) |
+| `@webgal/language-client/syntaxes` | TextMate grammars and language-configuration (**single source**) |
+| `@webgal/language-client/themes` | Dark / light themes |
+
+> `createNodeFileAccessor` (the Node implementation of core's `FileAccessor`) is
+> **not** here — it follows the contract and lives in
+> `@webgal/language-core/node`.
+
 ## Install
 
 ```bash

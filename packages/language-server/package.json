@@ -21,30 +21,68 @@
 	],
 	"exports": {
 		".": {
-			"types": "./build/index.d.mts",
-			"browser": "./build/browser.mjs",
-			"import": "./build/node.mjs",
-			"require": "./build/node.cjs"
+			"browser": {
+				"types": "./build/browser.d.mts",
+				"default": "./build/browser.mjs"
+			},
+			"import": {
+				"types": "./build/node.d.mts",
+				"default": "./build/node.mjs"
+			},
+			"require": {
+				"types": "./build/node.d.cts",
+				"default": "./build/node.cjs"
+			}
 		},
-		"./utils": {
-			"types": "./build/utils.d.mts",
-			"import": "./build/utils.mjs",
-			"require": "./build/utils.cjs"
-		},
-		"./browser": {
-			"types": "./build/browser.d.mts",
-			"import": "./build/browser.mjs",
-			"require": "./build/browser.cjs"
-		},
-		"./browser-worker": {
-			"types": "./build/browser.worker.d.mts",
-			"import": "./build/browser.worker.mjs",
-			"require": "./build/browser.worker.cjs"
+		"./cli": {
+			"import": {
+				"types": "./build/cli.d.mts",
+				"default": "./build/cli.mjs"
+			},
+			"require": {
+				"types": "./build/cli.d.cts",
+				"default": "./build/cli.cjs"
+			}
 		},
 		"./node": {
-			"types": "./build/node.d.mts",
-			"import": "./build/node.mjs",
-			"require": "./build/node.cjs"
+			"import": {
+				"types": "./build/node.d.mts",
+				"default": "./build/node.mjs"
+			},
+			"require": {
+				"types": "./build/node.d.cts",
+				"default": "./build/node.cjs"
+			}
+		},
+		"./utils": {
+			"import": {
+				"types": "./build/utils.d.mts",
+				"default": "./build/utils.mjs"
+			},
+			"require": {
+				"types": "./build/utils.d.cts",
+				"default": "./build/utils.cjs"
+			}
+		},
+		"./browser": {
+			"import": {
+				"types": "./build/browser.d.mts",
+				"default": "./build/browser.mjs"
+			},
+			"require": {
+				"types": "./build/browser.d.cts",
+				"default": "./build/browser.cjs"
+			}
+		},
+		"./browser-worker": {
+			"import": {
+				"types": "./build/browser-worker.d.mts",
+				"default": "./build/browser-worker.mjs"
+			},
+			"require": {
+				"types": "./build/browser-worker.d.cts",
+				"default": "./build/browser-worker.cjs"
+			}
 		}
 	},
 	"bin": {

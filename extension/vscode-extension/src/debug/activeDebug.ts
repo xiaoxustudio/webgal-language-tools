@@ -1,6 +1,6 @@
 import * as vscode from "vscode";
 import { DebugSession } from "./debugSession";
-import { fsAccessor } from "@webgal/language-core";
+import { getDebugFileAccessor } from "./fileAccessor";
 
 export class DebugAdapterDescriptorFactory
 	implements vscode.DebugAdapterDescriptorFactory
@@ -10,7 +10,7 @@ export class DebugAdapterDescriptorFactory
 	): vscode.ProviderResult<vscode.DebugAdapterDescriptor> {
 		void session;
 		return new vscode.DebugAdapterInlineImplementation(
-			new DebugSession(fsAccessor)
+			new DebugSession(getDebugFileAccessor())
 		);
 	}
 }

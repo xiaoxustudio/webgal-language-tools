@@ -12,21 +12,20 @@ import {
  * 快照漂移守卫。
  *
  * `officialCommandTable.ts` 是手抄的官方命令表快照，最容易悄悄过期。
- * 这里直接读**已安装**的 `webgal-parser`（extension 的依赖）做一次比对：
+ * 这里直接读**已安装**的 `webgal-parser` 做一次比对：
  * 一旦依赖升级到带新命令的版本，这个用例会失败并提示刷新快照，
  * 而不是像 4.6.5 的 `changeFigureDiff` 那样静默漏掉。
+ *
+ * `webgal-parser` 是 **language-core 自己的 devDependency**（原先挂在
+ * VSCode 扩展上，于是 core 的测试要去翻扩展的 node_modules —— 反向依赖）。
  *
  * 注意方向：快照应当 **不旧于** 已安装版本；已安装版本更旧时允许通过
  * （仓库可能先跟进快照，再升级依赖）。
  */
 
 const CANDIDATES = [
-	// 将来若 language-core 自己声明 devDependency，优先用它
+	// 正常情况：language-core 自己的 devDependency
 	new URL("../node_modules/webgal-parser/", import.meta.url),
-	new URL(
-		"../../../extension/vscode-extension/node_modules/webgal-parser/",
-		import.meta.url
-	),
 	// pnpm 没在子包里建链接时，退到仓库根的公共 node_modules
 	new URL("../../../node_modules/webgal-parser/", import.meta.url)
 ];

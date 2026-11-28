@@ -2,7 +2,32 @@
 
 [English](./README.en.md) | 中文
 
-WebGAL 脚本语言核心工具与配置，提供脚本分析、变量与标签索引、表达式执行，以及可替换的文件系统访问器等。
+WebGAL 脚本语言核心：词法/语法分析、Binder、Project 状态、格式化与诊断规则。
+**不依赖 LSP、Monaco、VS Code**。
+
+命令表与引擎状态表已独立成 [`@webgal/language-schema`](../language-schema)；
+core 仍然把它们整体再导出，所以原来的 `import { WebGALKeywords } from "@webgal/language-core"`
+不受影响。
+
+## 出口
+
+| 入口 | 内容 | 依赖 |
+| :-- | :-- | :-- |
+| `@webgal/language-core` | 完整内核：parser、binder、project、formatter、diagnostics、analysis（含再导出的 schema） | `@webgal/language-schema`、`angular-expressions`、`js-beautify`、`vscode-uri` |
+| `@webgal/language-core/syntax` | 只到 AST 的语法层：lexer、parser、ast、资源表 | **零依赖**（可在任意环境单独使用） |
+| `@webgal/language-core/node` | Node 宿主的 `FileAccessor` 实现（`createNodeFileAccessor`） | `node:fs/promises` |
+
+## 文件访问
+
+core **不再持有全局可变的文件访问器**。`FileAccessor` 只是一个接口；
+需要读盘的调用方自己创建实例并显式注入（Node 实现来自 `.../node`）。
+这样就不会出现「谁在什么时候覆盖了全局状态」这种跨包隐式耦合。
+
+## 生成物
+
+`scripts/gen.commands.ts` 会把**已安装** `webgal-parser` 的命令表快照写入
+`tests/officialCommandTable.ts`（`pnpm gen:commands`）。引擎状态树本身的生成
+在 `@webgal/language-schema`（`pnpm gen`）。
 
 ## 安装
 

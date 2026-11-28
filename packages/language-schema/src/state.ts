@@ -1,4 +1,4 @@
-import type { StateMap } from "../types";
+import type { StateMap } from "./types";
 import stateTree from "./state.generated";
 
 export { stateTree };

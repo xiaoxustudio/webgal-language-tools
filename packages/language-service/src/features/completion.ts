@@ -1,6 +1,7 @@
 import {
 	buildLineStarts,
 	COMMAND_RESOURCE_TYPE,
+	CompletionItemKind as KIND,
 	findPatternAtOffset,
 	findWordAtOffset,
 	getState,
@@ -22,14 +23,6 @@ import type {
 	WebGalScript
 } from "@webgal/language-core";
 import type { WebGalHost } from "../host";
-
-const KIND = {
-	Function: 3,
-	Variable: 6,
-	File: 17,
-	Folder: 19,
-	Constant: 21
-} as const;
 
 export interface CompletionDescriptor {
 	label: string;

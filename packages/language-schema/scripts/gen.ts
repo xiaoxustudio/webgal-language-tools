@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-nocheck
 import * as ts from "typescript";
 import type { StateMap } from "../src/types";
@@ -13,7 +14,7 @@ enum TypePrefixValue {
 }
 
 export const TYPE_DEF_FILE_NAME = "index.d.ts";
-export const OUTPUT_FILE_NAME = "src/schema/state.generated.ts";
+export const OUTPUT_FILE_NAME = "src/state.generated.ts";
 
 export function generateStateTree(
 	fileName: string,

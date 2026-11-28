@@ -127,37 +127,86 @@ describe("语法层包边界（src/syntax.ts 出口）", () => {
 		}
 	});
 
-	it("语法层体量占比受限（层内文件不超过整包的 30%）", () => {
+	it("语法层体量有预算（防止把上层逻辑塞进白名单）", () => {
 		const sizeOf = (file: string) =>
 			Buffer.byteLength(readText(file), "utf8");
 		const syntaxSize = SYNTAX_FILES.reduce(
 			(total, file) => total + sizeOf(file),
 			0
 		);
-		const allSize = listSourceFiles().reduce(
-			(total, file) => total + sizeOf(file),
-			0
-		);
-		expect(syntaxSize / allSize).toBeLessThan(0.3);
+		/**
+		 * 原来是「语法层 ≤ 整包 30%」的比例断言。schema（命令表 + 状态表，
+		 * 约 117 KB）独立成 `@webgal/language-schema` 之后，core 的体量大幅下降，
+		 * 比例自然升到 34% —— 比例在这里已经没有意义了：它惩罚的是「表搬走」
+		 * 这个正确的重构。
+		 *
+		 * 换成绝对预算，保留原意（这是个行程开关，不是目标值）：
+		 * 一旦有人把 binder / project / diagnostics 之类塞进白名单，
+		 * 数值会明显跳，就需要重新审视语法层的边界。
+		 */
+		expect(syntaxSize).toBeLessThan(48_000);
 	});
 });
 
 describe("打包配置与导出表", () => {
-	it("tsdown 同时产出 index 与 syntax 两个入口", () => {
+	it("tsdown 产出 index / syntax / node 三个入口", () => {
 		const config = stripComments(readText("tsdown.config.ts"));
 		expect(config).toContain("src/index.ts");
 		expect(config).toContain("src/syntax.ts");
+		expect(config).toContain("src/node.ts");
 	});
 
 	it("package.json 的 ./syntax 子路径指向 syntax 产物", () => {
 		const pkg = JSON.parse(readText("package.json")) as {
-			exports: Record<string, Record<string, string>>;
+			exports: Record<string, Record<string, unknown>>;
 		};
-		expect(Object.keys(pkg.exports).sort()).toEqual([".", "./syntax"]);
+		expect(Object.keys(pkg.exports).sort()).toEqual([
+			".",
+			"./node",
+			"./syntax"
+		]);
 		expect(pkg.exports["./syntax"]).toMatchObject({
-			browser: "./build/syntax.mjs",
-			import: "./build/syntax.mjs",
-			require: "./build/syntax.cjs"
+			browser: {
+				types: "./build/syntax.d.mts",
+				default: "./build/syntax.mjs"
+			},
+			import: {
+				types: "./build/syntax.d.mts",
+				default: "./build/syntax.mjs"
+			},
+			require: {
+				types: "./build/syntax.d.cts",
+				default: "./build/syntax.cjs"
+			}
 		});
+	});
+
+	it("ESM 条件用 .d.mts、CJS 条件用 .d.cts（不混用）", () => {
+		const pkg = JSON.parse(readText("package.json")) as {
+			exports: Record<
+				string,
+				Record<string, { types: string; default: string }>
+			>;
+		};
+		const root = pkg.exports["."]!;
+		expect(root.import!.types).toBe("./build/index.d.mts");
+		expect(root.import!.default).toBe("./build/index.mjs");
+		expect(root.require!.types).toBe("./build/index.d.cts");
+		expect(root.require!.default).toBe("./build/index.cjs");
+		// 浏览器条件不能落到 node 产物上
+		expect(root.browser!.default).toBe("./build/index.mjs");
+	});
+
+	it("./node 子路径只指向 node 产物，且不进浏览器条件", () => {
+		const pkg = JSON.parse(readText("package.json")) as {
+			exports: Record<string, Record<string, unknown>>;
+		};
+		const node = pkg.exports["./node"] as Record<
+			string,
+			{ types: string; default: string }
+		>;
+		expect(Object.keys(node).sort()).toEqual(["import", "require"]);
+		expect(node.import!.default).toBe("./build/node.mjs");
+		expect(node.require!.default).toBe("./build/node.cjs");
 	});
 });

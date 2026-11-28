@@ -7,7 +7,7 @@ import {
 	isKnownCommand,
 	knownCommandNames,
 	WebGALKeywords
-} from "../schema/provider";
+} from "@webgal/language-schema";
 
 /**
  * 指令用法诊断：拼错命令名、拼错参数名、以及「分号之后的续行不会执行」。

@@ -20,22 +20,46 @@
 	],
 	"exports": {
 		".": {
-			"types": "./build/index.d.cts",
-			"browser": "./build/index.mjs",
-			"import": "./build/index.mjs",
-			"require": "./build/index.cjs"
+			"browser": {
+				"types": "./build/index.d.mts",
+				"default": "./build/index.mjs"
+			},
+			"import": {
+				"types": "./build/index.d.mts",
+				"default": "./build/index.mjs"
+			},
+			"require": {
+				"types": "./build/index.d.cts",
+				"default": "./build/index.cjs"
+			}
 		},
 		"./syntax": {
-			"types": "./build/syntax.d.cts",
-			"browser": "./build/syntax.mjs",
-			"import": "./build/syntax.mjs",
-			"require": "./build/syntax.cjs"
+			"browser": {
+				"types": "./build/syntax.d.mts",
+				"default": "./build/syntax.mjs"
+			},
+			"import": {
+				"types": "./build/syntax.d.mts",
+				"default": "./build/syntax.mjs"
+			},
+			"require": {
+				"types": "./build/syntax.d.cts",
+				"default": "./build/syntax.cjs"
+			}
+		},
+		"./node": {
+			"import": {
+				"types": "./build/node.d.mts",
+				"default": "./build/node.mjs"
+			},
+			"require": {
+				"types": "./build/node.d.cts",
+				"default": "./build/node.cjs"
+			}
 		}
 	},
 	"scripts": {
 		"build": "tsdown",
-		"gen": "tsx scripts/gen.cli.ts && prettier --write src/schema/state.generated.ts",
-		"gen:check": "pnpm run gen && git diff --exit-code -- src/schema/state.generated.ts",
 		"gen:commands": "tsx scripts/gen.commands.ts",
 		"format": " prettier --write \"src/**/*.ts\"",
 		"lint": "eslint \"src/**/*.ts\" --fix",
@@ -46,9 +70,11 @@
 		"@types/node": "^18.0.0",
 		"tsdown": "catalog:",
 		"tsx": "^4.21.0",
-		"typescript": "catalog:"
+		"typescript": "catalog:",
+		"webgal-parser": "^4.6.5"
 	},
 	"dependencies": {
+		"@webgal/language-schema": "workspace:*",
 		"angular-expressions": "^1.5.1",
 		"js-beautify": "^1.15.4",
 		"vscode-uri": "^3.0.8"

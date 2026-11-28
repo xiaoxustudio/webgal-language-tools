@@ -11,7 +11,6 @@ import {
 	applyClientCapabilities,
 	applyServerCapabilities
 } from "../events/onInitialize";
-import { bindCoreFileAccessorToClientVfs } from "@/utils";
 import { createClientVfsFileSystem } from "./code";
 import { createWebgalLanguagePlugin } from "./plugin";
 import { LanguageServerSettings } from "./setting";
@@ -32,7 +31,6 @@ export function startServer(
 	const session = createWebgalSession(connection);
 	const server = createServer(connection);
 	const documents = server.documents;
-	bindCoreFileAccessorToClientVfs(connection);
 	if (useClientVfs) {
 		server.fileSystem.install(
 			"file",

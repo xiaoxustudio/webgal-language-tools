@@ -1,31 +1,15 @@
 import * as expressions from "angular-expressions";
-import type { FileAccessor } from "./types";
 
 export const source = "WebGal Script";
 export const SCHEME = "webgal-virtual-doc";
 
-export const createUnboundFileAccessor = (): FileAccessor => ({
-	isWindows: false,
-	async readFile(path: string): Promise<Uint8Array> {
-		throw new Error(
-			`WebGal：尚未注入文件访问器，无法读取 ${path}` +
-				`（Node 宿主请先 setFsAccessor(createNodeFileAccessor())）`
-		);
-	},
-	async writeFile(path: string): Promise<void> {
-		throw new Error(
-			`WebGal：尚未注入文件访问器，无法写入 ${path}` +
-				`（Node 宿主请先 setFsAccessor(createNodeFileAccessor())）`
-		);
-	}
-});
-
-export let fsAccessor: FileAccessor = createUnboundFileAccessor();
-
-export const setFsAccessor = (accessor: FileAccessor) => {
-	fsAccessor = accessor;
-};
-
+/**
+ * 解析 `$变量` 表达式的执行器入口。
+ *
+ * 注意：core 不再持有可变的全局文件访问器（`fsAccessor`）。
+ * 需要读盘的调用方（例如 VSCode 调试器）自行创建 `FileAccessor` 实例
+ * 并显式传入；Node 实现见 `@webgal/language-core/node`。
+ */
 export const runCode = (text: string, ops?: expressions.CompileFuncOptions) => {
 	return expressions.compile(text, ops);
 };

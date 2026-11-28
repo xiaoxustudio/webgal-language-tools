@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { generateStateTree } from "../scripts/gen";
-import { getState, stateTree, stripStateMeta } from "../src/schema/state";
-import stateTreeGenerated from "../src/schema/state.generated";
+import { getState, stateTree, stripStateMeta } from "../src/state";
+import stateTreeGenerated from "../src/state.generated";
 
 describe("getState 路径语义", () => {
 	const tiny = {
@@ -115,7 +115,7 @@ describe("生成物漂移守卫", () => {
 	it("生成物带「请勿手改」抬头，避免有人直接编辑生成文件", () => {
 		const committed = readFileSync(
 			fileURLToPath(
-				new URL("../src/schema/state.generated.ts", import.meta.url)
+				new URL("../src/state.generated.ts", import.meta.url)
 			),
 			"utf8"
 		);

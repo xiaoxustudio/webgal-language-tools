@@ -8,7 +8,8 @@ English | [中文](./README.md)
 
 | packages                                                  | Version                                                                     | Description                                          |
 | :-------------------------------------------------------- | :-------------------------------------------------------------------------- | :--------------------------------------------------- |
-| [@webgal/language-core](./packages/language-core)         | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-core)      | Language kernel: Lexer / Parser / Binder / Project / Schema |
+| [@webgal/language-core](./packages/language-core)         | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-core)      | Language kernel: Lexer / Parser / Binder / Project / Formatter |
+| [@webgal/language-schema](./packages/language-schema)     | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-schema)    | Command & engine state tables (dependency-free) |
 | [@webgal/protocol](./packages/protocol)                   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Fprotocol)           | Custom LSP protocol contract (method names and types) |
 | [@webgal/language-service](./packages/language-service)   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-service)   | Pure language service (no LSP / I/O)                 |
 | [@webgal/language-client](./packages/language-client)     | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-client)    | Client integration: VFS / Monaco / syntax and themes |
@@ -64,8 +65,12 @@ Frontend example (with @monaco-editor/react):
 Create a `vite` project and install dependencies:
 
 ```bash
-npm i @webgal/language-service
+npm i @webgal/language-client
 ```
+
+> Browser/Monaco integration (Monaco bootstrap, VFS, grammars and themes) lives in
+> `@webgal/language-client`. `@webgal/language-service` is the pure language layer
+> used inside the language server; a frontend does not need it directly.
 
 Then put the following in `App.tsx` (install other dependencies yourself):
 

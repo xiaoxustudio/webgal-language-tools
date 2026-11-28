@@ -8,7 +8,8 @@
 
 | packages                                                  | 版本                                                                        | 描述                                          |
 | :-------------------------------------------------------- | :-------------------------------------------------------------------------- | :-------------------------------------------- |
-| [@webgal/language-core](./packages/language-core)         | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-core)      | 语言内核：Lexer / Parser / Binder / Project / Schema |
+| [@webgal/language-core](./packages/language-core)         | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-core)      | 语言内核：Lexer / Parser / Binder / Project / Formatter |
+| [@webgal/language-schema](./packages/language-schema)     | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-schema)    | 命令表与引擎状态表（零依赖，可单独使用）       |
 | [@webgal/protocol](./packages/protocol)                   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Fprotocol)           | 自定义 LSP 协议契约（方法名与类型）            |
 | [@webgal/language-service](./packages/language-service)   | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-service)   | 纯语言服务（无 LSP / I/O）                     |
 | [@webgal/language-client](./packages/language-client)     | ![NPM Version](https://img.shields.io/npm/v/%40webgal%2Flanguage-client)    | 客户端集成：VFS / Monaco / 语法与主题          |
@@ -60,8 +61,12 @@ npx webgal-lsp --ws --wsPort=5882 --wsPath=/webgal-lsp
 
 新建一个 `vite` 前端项目后，安装依赖：
 ```bash
-npm i @webgal/language-service
+npm i @webgal/language-client
 ```
+
+> 浏览器/Monaco 侧的集成能力（Monaco 初始化、VFS、语法与主题资源）都在
+> `@webgal/language-client`；`@webgal/language-service` 是纯语言逻辑，
+> 由语言服务器在内部使用，前端不需要直接装它。
 
 然后在主界面`App.tsx`写入以下内容（其他依赖自行安装）：
 

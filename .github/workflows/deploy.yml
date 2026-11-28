@@ -23,9 +23,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0 # 如果未启用 lastUpdated，则不需要
-      - uses: pnpm/action-setup@v3
-        with:
-          version: 9
+      - uses: pnpm/action-setup@v4
+        # 不固定 version：由 package.json 的 packageManager 决定（与 test/release 工作流一致）
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
