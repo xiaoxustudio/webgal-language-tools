@@ -1,6 +1,6 @@
 {
 	"name": "@webgal/language-client",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"type": "module",
 	"main": "build/index.cjs",
 	"module": "build/index.mjs",
