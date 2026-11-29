@@ -60,4 +60,5 @@ yarn.lock
 
 package-lock.json
 
-  
+# lerna 生成的 changelog：保持生成器原样（* 列表 + compare 链接），避免格式化churn
+**/CHANGELOG.md

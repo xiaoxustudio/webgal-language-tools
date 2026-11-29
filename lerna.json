@@ -2,5 +2,12 @@
 	"$schema": "https://raw.githubusercontent.com/lerna-lite/lerna-lite/main/packages/cli/schemas/lerna-schema.json",
 	"packages": ["packages/*", "extension/*"],
 	"version": "independent",
-	"npmClient": "pnpm"
+	"npmClient": "pnpm",
+	"command": {
+		"version": {
+			"conventionalCommits": true,
+			"changelogPreset": "angular",
+			"message": "chore(release): publish"
+		}
+	}
 }

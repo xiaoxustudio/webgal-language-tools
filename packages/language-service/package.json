@@ -16,7 +16,8 @@
 		"registry": "https://registry.npmjs.org/"
 	},
 	"files": [
-		"build/**/*"
+		"build/**/*",
+		"CHANGELOG.md"
 	],
 	"exports": {
 		".": {

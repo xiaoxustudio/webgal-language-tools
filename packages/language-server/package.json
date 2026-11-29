@@ -17,7 +17,8 @@
 	},
 	"files": [
 		"build/**/*",
-		"bin"
+		"bin",
+		"CHANGELOG.md"
 	],
 	"exports": {
 		".": {
