@@ -243,7 +243,7 @@
 		"build": "node scripts/clean-build.mjs && node scripts/sync-syntaxes.mjs && rolldown --config rolldown.config.mts",
 		"watch": "pnpm run build --watch",
 		"pack": "pnpm run build && pnpx @vscode/vsce package --no-dependencies",
-		"release": "pnpm run build && vsce publish --pre-release",
+		"release": "pnpm run build && pnpx @vscode/vsce publish --pre-release",
 		"publish": "pnpm run build && pnpx @vscode/vsce publish --no-dependencies",
 		"format": " prettier --write \"src/**/*.ts\"",
 		"lint": "eslint src --ext ts --fix",

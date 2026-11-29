@@ -291,6 +291,57 @@ export function WebgalEditor() {
 
 更多信息请参考 [Playground](https://github.com/xiaoxustudio/webgal-language-tools/tree/master/packages/playground)
 
+## 发版
+
+### npm 包（`@webgal/*`）
+
+前置条件：`npm login` 后 `npm whoami` 能返回用户名；工作区干净（`git status` 无改动）。
+
+```bash
+pnpm install
+pnpm build
+pnpm test
+
+# 1) 升版本。--no-private 必须带：否则 VS Code 扩展（2.x）与 playground
+#    会被一起改成同一个版本号
+npx lerna version <版本号> --no-private --no-push
+
+# 2) 确认改动后推送（lerna 已生成本地 tag）
+git log -1 --stat
+git push --follow-tags
+
+# 3) 发布（开启 2FA 时追加 --otp=<六位码>）
+npx lerna publish from-git --yes
+```
+
+- 六个包都配置了 `prepublishOnly: pnpm run build`，即使忘记构建也不会发出空包
+  （包的 `files` 只有 `build/**`）。
+- `from-git` 只发布「当前 HEAD 上有 tag」的包；`from-package` 只发布 registry 上
+  缺失的版本，会**跳过**本地版本已存在的包 —— 新包首发时别用它。
+- 根目录**不要**放名为 `publish` / `release` / `pack` 的脚本：前两个会和 npm 的
+  生命周期撞名（`lerna publish` 结束时会顺带执行），扩展相关脚本因此统一带
+  `:vsc` 后缀。
+- 发布顺序由依赖拓扑决定：`language-schema` / `protocol` → `language-core`
+  → `language-service` / `language-server` / `language-client`。
+
+> 首次发布会遇到 CDN 预热：新包名的 `npm view` 可能短暂 404，但版本级接口
+> `/<pkg>/<version>` 与 tarball 已可下载，几分钟后恢复正常。
+
+### VS Code 扩展
+
+扩展不走 npm，由 `release-vscode.yml` 负责打包并发布到 Marketplace：
+
+```bash
+# 先把 extension/vscode-extension/package.json 的 version 改成目标版本
+git tag vscode-v<版本>
+git push origin vscode-v<版本>
+```
+
+- **必须用 `git push` 推 tag**：在 Releases 页面创建 tag 只会触发 `create`/`release`
+  事件，不会触发这个 workflow。
+- 发布中途失败时，可在 Actions 页面 **Run workflow**（`workflow_dispatch`）并填入该
+  tag 补发，不必删 tag 重推。
+
 ## 许可证
 
 [MPL 2.0](./LICENSE) 许可证

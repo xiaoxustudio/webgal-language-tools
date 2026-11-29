@@ -292,6 +292,60 @@ export function WebgalEditor() {
 
 For more information, please refer to [Playground](https://github.com/xiaoxustudio/webgal-language-tools/tree/master/packages/playground).
 
+## Releasing
+
+### npm packages (`@webgal/*`)
+
+Prerequisites: `npm whoami` returns your username after `npm login`; the working
+tree is clean (`git status` shows nothing).
+
+```bash
+pnpm install
+pnpm build
+pnpm test
+
+# 1) Bump versions. --no-private is required: without it the VS Code extension (2.x)
+#    and the playground are bumped to the same version number too
+npx lerna version <version> --no-private --no-push
+
+# 2) Review, then push (lerna already created local tags)
+git log -1 --stat
+git push --follow-tags
+
+# 3) Publish (add --otp=<code> when 2FA is enabled)
+npx lerna publish from-git --yes
+```
+
+- All six packages declare `prepublishOnly: pnpm run build`, so publishing without a
+  prior build cannot ship an empty tarball (`files` is only `build/**`).
+- `from-git` publishes only packages tagged at HEAD; `from-package` publishes any
+  version missing from the registry and **skips** ones that already exist locally —
+  do not use it for a first release.
+- Do **not** name root scripts `publish` / `release` / `pack`: the first two collide
+  with npm lifecycle hooks (they run when `lerna publish` finishes). Extension
+  scripts therefore carry the `:vsc` suffix.
+- Publish order follows the dependency graph: `language-schema` / `protocol` →
+  `language-core` → `language-service` / `language-server` / `language-client`.
+
+> The first release of a new package hits CDN warm-up: `npm view` may 404 briefly,
+> while `/<pkg>/<version>` and the tarball already resolve. It settles in minutes.
+
+### VS Code extension
+
+The extension is not published to npm; `release-vscode.yml` packages and publishes it
+to the Marketplace:
+
+```bash
+# first set extension/vscode-extension/package.json version to the target version
+git tag vscode-v<version>
+git push origin vscode-v<version>
+```
+
+- The tag **must be pushed with git**: creating it from the Releases page only fires
+  `create`/`release`, never this workflow.
+- If publishing fails midway, use **Run workflow** (`workflow_dispatch`) on the
+  Actions page and pass that tag — no need to delete and re-push it.
+
 ## License
 
 [MPL 2.0](./LICENSE) License

@@ -4,6 +4,14 @@ on:
   push:
     tags:
       - "vscode-v*.*.*"
+  # 手动补发：在 Actions 页面 Run workflow，填入已存在的 tag（如 vscode-v2.0.5）。
+  # 用于「tag 已推 / release 已建，但发布步骤失败」时重跑，不必删 tag 再推。
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "要发布的 tag（vscode-vX.Y.Z）"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -16,6 +24,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # push 触发时是 tag ref；手动触发时用输入的 tag
+          ref: ${{ inputs.tag || github.ref }}
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -36,17 +47,20 @@ jobs:
         run: pnpm run pack:vsc
 
       - name: Release
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/')
         with:
           files: "extension/vscode-extension/*.vsix"
           generate_release_notes: true
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          # 手动补发时同名 asset 已存在，显式覆盖，否则该步骤会失败
+          overwrite_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Install vsce
-        run: pnpm install -g @vscode/vsce
 
-      - name: Publish to Visual Studio Code Marketplace
+      # 不再 `pnpm install -g @vscode/vsce`：pnpm 10+ 会因全局 bin 目录不在 PATH
+      # 直接报 ERR_PNPM_GLOBAL_BIN_DIR_NOT_IN_PATH。vsce 由脚本内的 pnpx 按需下载。
+      - name: Publish to Visual Studio Marketplace
         run: pnpm run publish:vsc
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
