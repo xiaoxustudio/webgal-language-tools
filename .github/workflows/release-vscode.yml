@@ -33,7 +33,7 @@ jobs:
         run: pnpm run build
 
       - name: Package Extension
-        run: pnpm run pack
+        run: pnpm run pack:vsc
 
       - name: Release
         uses: softprops/action-gh-release@v2
@@ -47,6 +47,6 @@ jobs:
         run: pnpm install -g @vscode/vsce
 
       - name: Publish to Visual Studio Code Marketplace
-        run: pnpm run publish
+        run: pnpm run publish:vsc
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
