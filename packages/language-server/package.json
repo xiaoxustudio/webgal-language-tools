@@ -90,6 +90,7 @@
 	},
 	"scripts": {
 		"build": "tsdown",
+		"prepublishOnly": "pnpm run build",
 		"dev": "pnpm build && npx webgal-lsp --stdio",
 		"dev:ws": "pnpm build && npx webgal-lsp --ws",
 		"format": " prettier --write \"src/**/*.ts\"",

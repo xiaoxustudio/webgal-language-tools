@@ -80,6 +80,7 @@
 	},
 	"scripts": {
 		"build": "tsdown",
+		"prepublishOnly": "pnpm run build",
 		"format": " prettier --write \"src/**/*.ts\"",
 		"lint": "eslint \"src/**/*.ts\" --fix",
 		"typecheck": "tsc --noEmit",

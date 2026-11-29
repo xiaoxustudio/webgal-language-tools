@@ -60,6 +60,7 @@
 	},
 	"scripts": {
 		"build": "tsdown",
+		"prepublishOnly": "pnpm run build",
 		"gen:commands": "tsx scripts/gen.commands.ts",
 		"format": " prettier --write \"src/**/*.ts\"",
 		"lint": "eslint \"src/**/*.ts\" --fix",
