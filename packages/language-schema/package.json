@@ -39,6 +39,8 @@
 		"build": "tsdown",
 		"prepublishOnly": "pnpm run build",
 		"gen": "tsx scripts/gen.cli.ts",
+		"gen:state": "tsx scripts/gen.state-dts.ts",
+		"gen:state:check": "tsx scripts/gen.state-dts.ts --check",
 		"gen:check": "pnpm run gen && git diff --exit-code -- src/state.generated.ts",
 		"format": " prettier --write \"src/**/*.ts\"",
 		"lint": "eslint \"src/**/*.ts\" --fix",

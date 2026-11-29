@@ -62,3 +62,5 @@ package-lock.json
 
 # lerna 生成的 changelog：保持生成器原样（* 列表 + compare 链接），避免格式化churn
 **/CHANGELOG.md
+# 由 pnpm gen:state 从 WebGAL 引擎源码生成（保留引擎里的原始排版与注释）
+packages/language-schema/scripts/index.d.ts

@@ -31,6 +31,8 @@
 		"publish:vsc": "lerna run publish --scope webgal-for-vscode",
 		"gen": "lerna run gen --scope @webgal/language-schema",
 		"gen:check": "lerna run gen:check --scope @webgal/language-schema",
+		"gen:state": "lerna run gen:state --scope @webgal/language-schema",
+		"gen:state:check": "lerna run gen:state:check --scope @webgal/language-schema",
 		"lint": "lerna run lint",
 		"lint:vsc": "lerna run lint --scope webgal-for-vscode",
 		"lint:core": "lerna run lint --scope @webgal/language-core",

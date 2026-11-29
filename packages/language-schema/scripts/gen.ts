@@ -204,8 +204,14 @@ export function generateStateTree(
 		}
 
 		const commentRanges = ts.getJSDocCommentRanges(node, sourceFile.text);
-		if (commentRanges && commentRanges.length > 0) {
-			const range = commentRanges[0];
+		// 文件头（生成物的「请勿手改」注释，pos === 0）不是任何类型的说明：
+		// 不加过滤的话，第一个声明会把文件头当成自己的 JSDoc。
+		const attachedRanges = (commentRanges ?? []).filter(
+			(range) => range.pos > 0
+		);
+		if (attachedRanges.length > 0) {
+			// 取**离节点最近**的那条注释；取第一条会把更早的无关注释当成说明。
+			const range = attachedRanges[attachedRanges.length - 1]!;
 			const fullComment = sourceFile.text
 				.substring(range.pos, range.end)
 				.trim();

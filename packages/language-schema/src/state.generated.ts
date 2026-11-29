@@ -2,335 +2,9 @@
 import type { StateTree } from "./types";
 
 const stateTree: StateTree = {
-	ISceneEntry: {
-		sceneName: {
-			key: "sceneName",
-			description: "场景名称",
-			type: {
-				key: "string",
-				description: "场景名称"
-			},
-			value: "string"
-		},
-		sceneUrl: {
-			key: "sceneUrl",
-			description: "场景url",
-			type: {
-				key: "string",
-				description: "场景url"
-			},
-			value: "string"
-		},
-		continueLine: {
-			key: "continueLine",
-			description: "继续原场景的行号",
-			type: {
-				key: "number",
-				description: "继续原场景的行号"
-			},
-			value: "number"
-		}
-	},
-	arg: {
-		key: {
-			key: "key",
-			description: "参数键",
-			type: {
-				key: "string",
-				description: "参数键"
-			},
-			value: "string"
-		},
-		value: {
-			key: "value",
-			description: "参数值",
-			type: {
-				key: "string | boolean | number",
-				description: "参数值"
-			},
-			value: "@U:string | boolean | number"
-		},
-		__WG$key: "arg",
-		__WG$description: "\n单个参数接口\n@interface arg\n/"
-	},
-	IAsset: {
-		name: {
-			key: "name",
-			description: "资源名称",
-			type: {
-				key: "string",
-				description: "资源名称"
-			},
-			value: "string"
-		},
-		type: {
-			key: "type",
-			description: "资源类型",
-			type: {
-				key: "fileType",
-				description: "资源类型"
-			},
-			value: "@ES:fileType"
-		},
-		url: {
-			key: "url",
-			description: "资源url",
-			type: {
-				key: "string",
-				description: "资源url"
-			},
-			value: "string"
-		},
-		lineNumber: {
-			key: "lineNumber",
-			description: "触发资源语句的行号",
-			type: {
-				key: "number",
-				description: "触发资源语句的行号"
-			},
-			value: "number"
-		},
-		__WG$key: "IAsset",
-		__WG$description: "\n资源接口\n@interface IAsset\n/"
-	},
-	ISentence: {
-		command: {
-			key: "command",
-			description: "语句类型",
-			type: {
-				key: "commandType",
-				description: "语句类型"
-			},
-			value: "@ES:commandType"
-		},
-		commandRaw: {
-			key: "commandRaw",
-			description: "命令的原始内容，方便调试",
-			type: {
-				key: "string",
-				description: "命令的原始内容，方便调试"
-			},
-			value: "string"
-		},
-		content: {
-			key: "content",
-			description: "语句内容",
-			type: {
-				key: "string",
-				description: "语句内容"
-			},
-			value: "string"
-		},
-		args: {
-			key: "args",
-			description: "参数列表",
-			type: {
-				key: "Array<arg>",
-				description: "参数列表"
-			},
-			value: "@A:Array<arg>"
-		},
-		sentenceAssets: {
-			key: "sentenceAssets",
-			description: "语句携带的资源列表",
-			type: {
-				key: "Array<IAsset>",
-				description: "语句携带的资源列表"
-			},
-			value: "@A:Array<IAsset>"
-		},
-		subScene: {
-			key: "subScene",
-			description: "语句包含子场景列表",
-			type: {
-				key: "Array<string>",
-				description: "语句包含子场景列表"
-			},
-			value: "@A:Array<string>"
-		},
-		inlineComment: {
-			key: "inlineComment",
-			description: "行内注释",
-			type: {
-				key: "string",
-				description: "行内注释"
-			},
-			value: "string"
-		},
-		__WG$key: "ISentence",
-		__WG$description: "\n单条语句接口\n@interface ISentence\n/"
-	},
-	IScene: {
-		sceneName: {
-			key: "sceneName",
-			description: "场景名称",
-			type: {
-				key: "string",
-				description: "场景名称"
-			},
-			value: "string"
-		},
-		sceneUrl: {
-			key: "sceneUrl",
-			description: "场景url",
-			type: {
-				key: "string",
-				description: "场景url"
-			},
-			value: "string"
-		},
-		sentenceList: {
-			key: "sentenceList",
-			description: "语句列表",
-			type: {
-				key: "Array<ISentence>",
-				description: "语句列表"
-			},
-			value: "@A:Array<ISentence>"
-		},
-		assetsList: {
-			key: "assetsList",
-			description: "资源列表",
-			type: {
-				key: "Array<IAsset>",
-				description: "资源列表"
-			},
-			value: "@A:Array<IAsset>"
-		},
-		subSceneList: {
-			key: "subSceneList",
-			description: "子场景的url列表",
-			type: {
-				key: "Array<string>",
-				description: "子场景的url列表"
-			},
-			value: "@A:Array<string>"
-		},
-		__WG$key: "IScene",
-		__WG$description: "\n场景接口\n@interface IScene\n/"
-	},
-	ISceneData: {
-		currentSentenceId: {
-			key: "currentSentenceId",
-			description: "当前语句ID",
-			type: {
-				key: "number",
-				description: "当前语句ID"
-			},
-			value: "number"
-		},
-		sceneStack: {
-			key: "sceneStack",
-			description: "场景栈",
-			type: {
-				key: "Array<ISceneEntry>",
-				description: "场景栈"
-			},
-			value: "@A:Array<ISceneEntry>"
-		},
-		currentScene: {
-			key: "currentScene",
-			description: "当前场景数据",
-			type: {
-				key: "IScene",
-				description: "当前场景数据"
-			},
-			value: {
-				sceneName: {
-					key: "sceneName",
-					description: "场景名称",
-					type: {
-						key: "string",
-						description: "场景名称"
-					},
-					value: "string"
-				},
-				sceneUrl: {
-					key: "sceneUrl",
-					description: "场景url",
-					type: {
-						key: "string",
-						description: "场景url"
-					},
-					value: "string"
-				},
-				sentenceList: {
-					key: "sentenceList",
-					description: "语句列表",
-					type: {
-						key: "Array<ISentence>",
-						description: "语句列表"
-					},
-					value: "@A:Array<ISentence>"
-				},
-				assetsList: {
-					key: "assetsList",
-					description: "资源列表",
-					type: {
-						key: "Array<IAsset>",
-						description: "资源列表"
-					},
-					value: "@A:Array<IAsset>"
-				},
-				subSceneList: {
-					key: "subSceneList",
-					description: "子场景的url列表",
-					type: {
-						key: "Array<string>",
-						description: "子场景的url列表"
-					},
-					value: "@A:Array<string>"
-				}
-			}
-		},
-		__WG$key: "ISceneData",
-		__WG$description: "\n当前的场景数据\n@interface ISceneData\n/"
-	},
-	parsedCommand: {
-		type: {
-			key: "type",
-			description: "",
-			type: {
-				key: "commandType",
-				description: ""
-			},
-			value: "@ES:commandType"
-		},
-		additionalArgs: {
-			key: "additionalArgs",
-			description: "",
-			type: {
-				key: "Array<arg>",
-				description: ""
-			},
-			value: "@A:Array<arg>"
-		},
-		__WG$key: "parsedCommand",
-		__WG$description: "\n处理后的命令接口\n@interface parsedCommand\n/"
-	},
 	IGameVar: {
 		__WG$key: "IGameVar",
 		__WG$description: "\n游戏内变量\n@interface IGameVar\n/"
-	},
-	ISetGameVar: {
-		key: {
-			key: "key",
-			description: "",
-			type: {
-				key: "string",
-				description: ""
-			},
-			value: "string"
-		},
-		value: {
-			key: "value",
-			description: "",
-			type: {
-				key: "string | boolean | number",
-				description: ""
-			},
-			value: "@U:string | boolean | number"
-		}
 	},
 	IChooseItem: {
 		key: {
@@ -363,271 +37,6 @@ const stateTree: StateTree = {
 		__WG$key: "IChooseItem",
 		__WG$description: "\n单个选项\n@interface IChooseItem\n/"
 	},
-	ITransform: {
-		alpha: {
-			key: "alpha",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		scale: {
-			key: "scale",
-			description: "",
-			type: {
-				key: "{\n\t\tx: number;\n\t\ty: number;\n\t}",
-				description: ""
-			},
-			value: {
-				x: {
-					key: "x",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				y: {
-					key: "y",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				}
-			}
-		},
-		position: {
-			key: "position",
-			description: "",
-			type: {
-				key: "{\n\t\tx: number;\n\t\ty: number;\n\t}",
-				description: ""
-			},
-			value: {
-				x: {
-					key: "x",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				y: {
-					key: "y",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				}
-			}
-		},
-		rotation: {
-			key: "rotation",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		blur: {
-			key: "blur",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		brightness: {
-			key: "brightness",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		contrast: {
-			key: "contrast",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		saturation: {
-			key: "saturation",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		gamma: {
-			key: "gamma",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		colorRed: {
-			key: "colorRed",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		colorGreen: {
-			key: "colorGreen",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		colorBlue: {
-			key: "colorBlue",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		bevel: {
-			key: "bevel",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		bevelThickness: {
-			key: "bevelThickness",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		bevelRotation: {
-			key: "bevelRotation",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		bevelSoftness: {
-			key: "bevelSoftness",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		bevelRed: {
-			key: "bevelRed",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		bevelGreen: {
-			key: "bevelGreen",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		bevelBlue: {
-			key: "bevelBlue",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		bloom: {
-			key: "bloom",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		bloomBrightness: {
-			key: "bloomBrightness",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		bloomBlur: {
-			key: "bloomBlur",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		bloomThreshold: {
-			key: "bloomThreshold",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		shockwaveFilter: {
-			key: "shockwaveFilter",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		},
-		radiusAlphaFilter: {
-			key: "radiusAlphaFilter",
-			description: "",
-			type: {
-				key: "number",
-				description: ""
-			},
-			value: "number"
-		}
-	},
 	IEffect: {
 		target: {
 			key: "target",
@@ -645,271 +54,7 @@ const stateTree: StateTree = {
 				key: "ITransform",
 				description: "变换"
 			},
-			value: {
-				alpha: {
-					key: "alpha",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				scale: {
-					key: "scale",
-					description: "",
-					type: {
-						key: "{\n\t\tx: number;\n\t\ty: number;\n\t}",
-						description: ""
-					},
-					value: {
-						x: {
-							key: "x",
-							description: "",
-							type: {
-								key: "number",
-								description: ""
-							},
-							value: "number"
-						},
-						y: {
-							key: "y",
-							description: "",
-							type: {
-								key: "number",
-								description: ""
-							},
-							value: "number"
-						}
-					}
-				},
-				position: {
-					key: "position",
-					description: "",
-					type: {
-						key: "{\n\t\tx: number;\n\t\ty: number;\n\t}",
-						description: ""
-					},
-					value: {
-						x: {
-							key: "x",
-							description: "",
-							type: {
-								key: "number",
-								description: ""
-							},
-							value: "number"
-						},
-						y: {
-							key: "y",
-							description: "",
-							type: {
-								key: "number",
-								description: ""
-							},
-							value: "number"
-						}
-					}
-				},
-				rotation: {
-					key: "rotation",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				blur: {
-					key: "blur",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				brightness: {
-					key: "brightness",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				contrast: {
-					key: "contrast",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				saturation: {
-					key: "saturation",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				gamma: {
-					key: "gamma",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				colorRed: {
-					key: "colorRed",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				colorGreen: {
-					key: "colorGreen",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				colorBlue: {
-					key: "colorBlue",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				bevel: {
-					key: "bevel",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				bevelThickness: {
-					key: "bevelThickness",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				bevelRotation: {
-					key: "bevelRotation",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				bevelSoftness: {
-					key: "bevelSoftness",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				bevelRed: {
-					key: "bevelRed",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				bevelGreen: {
-					key: "bevelGreen",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				bevelBlue: {
-					key: "bevelBlue",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				bloom: {
-					key: "bloom",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				bloomBrightness: {
-					key: "bloomBrightness",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				bloomBlur: {
-					key: "bloomBlur",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				bloomThreshold: {
-					key: "bloomThreshold",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				shockwaveFilter: {
-					key: "shockwaveFilter",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				},
-				radiusAlphaFilter: {
-					key: "radiusAlphaFilter",
-					description: "",
-					type: {
-						key: "number",
-						description: ""
-					},
-					value: "number"
-				}
-			}
+			value: "@N:ITransform"
 		},
 		__WG$key: "IEffect",
 		__WG$description: "\n基本效果接口\n@interface IEffect\n/"
@@ -959,35 +104,24 @@ const stateTree: StateTree = {
 				description: ""
 			},
 			value: "number"
-		}
-	},
-	IUpdateAnimationSettingPayload: {
-		target: {
-			key: "target",
-			description: "",
-			type: {
-				key: "string",
-				description: ""
-			},
-			value: "string"
 		},
-		key: {
-			key: "key",
+		enterAnimationIgnoreDefault: {
+			key: "enterAnimationIgnoreDefault",
 			description: "",
 			type: {
-				key: "StageAnimationSettingUpdatableKey",
+				key: "boolean",
 				description: ""
 			},
-			value: "@N:StageAnimationSettingUpdatableKey"
+			value: "boolean"
 		},
-		value: {
-			key: "value",
+		exitAnimationIgnoreDefault: {
+			key: "exitAnimationIgnoreDefault",
 			description: "",
 			type: {
-				key: "IStageAnimationSetting[StageAnimationSettingUpdatableKey]",
+				key: "boolean",
 				description: ""
 			},
-			value: "@T:IStageAnimationSetting[StageAnimationSettingUpdatableKey]"
+			value: "boolean"
 		}
 	},
 	IFreeFigure: {
@@ -995,10 +129,10 @@ const stateTree: StateTree = {
 			key: "basePosition",
 			description: "",
 			type: {
-				key: '"left" | "center" | "right"',
+				key: "IFigurePosition",
 				description: ""
 			},
-			value: '@U:"left" | "center" | "right"'
+			value: "@N:IFigurePosition"
 		},
 		name: {
 			key: "name",
@@ -1017,6 +151,53 @@ const stateTree: StateTree = {
 				description: ""
 			},
 			value: "string"
+		}
+	},
+	ICharacterFigure: {
+		key: {
+			key: "key",
+			description: "",
+			type: {
+				key: "string",
+				description: ""
+			},
+			value: "string"
+		},
+		name: {
+			key: "name",
+			description: "",
+			type: {
+				key: "string",
+				description: ""
+			},
+			value: "string"
+		},
+		basePosition: {
+			key: "basePosition",
+			description: "",
+			type: {
+				key: "IFigurePosition",
+				description: ""
+			},
+			value: "@N:IFigurePosition"
+		},
+		preset: {
+			key: "preset",
+			description: "",
+			type: {
+				key: "string",
+				description: ""
+			},
+			value: "string"
+		},
+		components: {
+			key: "components",
+			description: "",
+			type: {
+				key: "string[]",
+				description: ""
+			},
+			value: "@T:string[]"
 		}
 	},
 	IFigureAssociatedAnimation: {
@@ -1242,6 +423,15 @@ const stateTree: StateTree = {
 						description: "行内注释"
 					},
 					value: "string"
+				},
+				isLineBreakHolder: {
+					key: "isLineBreakHolder",
+					description: "",
+					type: {
+						key: "boolean",
+						description: ""
+					},
+					value: "boolean"
 				}
 			}
 		},
@@ -1260,6 +450,15 @@ const stateTree: StateTree = {
 		},
 		motion: {
 			key: "motion",
+			description: "",
+			type: {
+				key: "string",
+				description: ""
+			},
+			value: "string"
+		},
+		skin: {
+			key: "skin",
 			description: "",
 			type: {
 				key: "string",
@@ -1295,82 +494,6 @@ const stateTree: StateTree = {
 				description: ""
 			},
 			value: "string"
-		}
-	},
-	FocusParam: {
-		x: {
-			key: "x",
-			description: "焦点X位置",
-			type: {
-				key: "number",
-				description: "焦点X位置"
-			},
-			value: "number"
-		},
-		y: {
-			key: "y",
-			description: "焦点Y位置",
-			type: {
-				key: "number",
-				description: "焦点Y位置"
-			},
-			value: "number"
-		},
-		instant: {
-			key: "instant",
-			description: "是否瞬间切换焦点",
-			type: {
-				key: "boolean",
-				description: "是否瞬间切换焦点"
-			},
-			value: "boolean"
-		}
-	},
-	BlinkParam: {
-		blinkInterval: {
-			key: "blinkInterval",
-			description: "眨眼间隔",
-			type: {
-				key: "number",
-				description: "眨眼间隔"
-			},
-			value: "number"
-		},
-		blinkIntervalRandom: {
-			key: "blinkIntervalRandom",
-			description: "眨眼间隔随机范围",
-			type: {
-				key: "number",
-				description: "眨眼间隔随机范围"
-			},
-			value: "number"
-		},
-		closingDuration: {
-			key: "closingDuration",
-			description: "闭眼",
-			type: {
-				key: "number",
-				description: "闭眼"
-			},
-			value: "number"
-		},
-		closedDuration: {
-			key: "closedDuration",
-			description: "保持闭眼",
-			type: {
-				key: "number",
-				description: "保持闭眼"
-			},
-			value: "number"
-		},
-		openingDuration: {
-			key: "openingDuration",
-			description: "睁眼",
-			type: {
-				key: "number",
-				description: "睁眼"
-			},
-			value: "number"
 		}
 	},
 	ILive2DBlink: {
@@ -1507,32 +630,225 @@ const stateTree: StateTree = {
 			value: "string"
 		}
 	},
-	ISetStagePayload: {
+	arg: {
 		key: {
 			key: "key",
-			description: "",
+			description: "参数键",
 			type: {
-				key: "keyof IStageState",
-				description: ""
+				key: "string",
+				description: "参数键"
 			},
-			value: "keyof IStageState"
+			value: "string"
 		},
 		value: {
 			key: "value",
+			description: "参数值",
+			type: {
+				key: "string | boolean | number",
+				description: "参数值"
+			},
+			value: "@U:string | boolean | number"
+		},
+		__WG$key: "arg",
+		__WG$description: "\n单个参数接口\n@interface arg\n/"
+	},
+	IAsset: {
+		name: {
+			key: "name",
+			description: "资源名称",
+			type: {
+				key: "string",
+				description: "资源名称"
+			},
+			value: "string"
+		},
+		type: {
+			key: "type",
+			description: "资源类型",
+			type: {
+				key: "fileType",
+				description: "资源类型"
+			},
+			value: "@ES:fileType"
+		},
+		url: {
+			key: "url",
+			description: "资源url",
+			type: {
+				key: "string",
+				description: "资源url"
+			},
+			value: "string"
+		},
+		lineNumber: {
+			key: "lineNumber",
+			description: "触发资源语句的行号",
+			type: {
+				key: "number",
+				description: "触发资源语句的行号"
+			},
+			value: "number"
+		},
+		__WG$key: "IAsset",
+		__WG$description: "\n资源接口\n@interface IAsset\n/"
+	},
+	ISentence: {
+		command: {
+			key: "command",
+			description: "语句类型",
+			type: {
+				key: "commandType",
+				description: "语句类型"
+			},
+			value: "@ES:commandType"
+		},
+		commandRaw: {
+			key: "commandRaw",
+			description: "命令的原始内容，方便调试",
+			type: {
+				key: "string",
+				description: "命令的原始内容，方便调试"
+			},
+			value: "string"
+		},
+		content: {
+			key: "content",
+			description: "语句内容",
+			type: {
+				key: "string",
+				description: "语句内容"
+			},
+			value: "string"
+		},
+		args: {
+			key: "args",
+			description: "参数列表",
+			type: {
+				key: "Array<arg>",
+				description: "参数列表"
+			},
+			value: "@A:Array<arg>"
+		},
+		sentenceAssets: {
+			key: "sentenceAssets",
+			description: "语句携带的资源列表",
+			type: {
+				key: "Array<IAsset>",
+				description: "语句携带的资源列表"
+			},
+			value: "@A:Array<IAsset>"
+		},
+		subScene: {
+			key: "subScene",
+			description: "语句包含子场景列表",
+			type: {
+				key: "Array<string>",
+				description: "语句包含子场景列表"
+			},
+			value: "@A:Array<string>"
+		},
+		inlineComment: {
+			key: "inlineComment",
+			description: "行内注释",
+			type: {
+				key: "string",
+				description: "行内注释"
+			},
+			value: "string"
+		},
+		isLineBreakHolder: {
+			key: "isLineBreakHolder",
 			description: "",
 			type: {
-				key: "any",
+				key: "boolean",
 				description: ""
 			},
-			value: "any"
+			value: "boolean"
 		},
-		__WG$key: "ISetStagePayload",
-		__WG$description:
-			"\n@interface ISetStagePayload 设置舞台状态的Action的Payload的数据接口\n/"
+		__WG$key: "ISentence",
+		__WG$description: "\n单条语句接口\n@interface ISentence\n/"
 	},
-	playSpeed: {
-		__WG$key: "playSpeed",
-		__WG$description: "\n播放速度的枚举类型\n/"
+	BlinkParam: {
+		blinkInterval: {
+			key: "blinkInterval",
+			description: "眨眼间隔",
+			type: {
+				key: "number",
+				description: "眨眼间隔"
+			},
+			value: "number"
+		},
+		blinkIntervalRandom: {
+			key: "blinkIntervalRandom",
+			description: "眨眼间隔随机范围",
+			type: {
+				key: "number",
+				description: "眨眼间隔随机范围"
+			},
+			value: "number"
+		},
+		closingDuration: {
+			key: "closingDuration",
+			description: "闭眼",
+			type: {
+				key: "number",
+				description: "闭眼"
+			},
+			value: "number"
+		},
+		closedDuration: {
+			key: "closedDuration",
+			description: "保持闭眼",
+			type: {
+				key: "number",
+				description: "保持闭眼"
+			},
+			value: "number"
+		},
+		openingDuration: {
+			key: "openingDuration",
+			description: "睁眼",
+			type: {
+				key: "number",
+				description: "睁眼"
+			},
+			value: "number"
+		},
+		__WG$key: "BlinkParam",
+		__WG$description: "眨眼参数，毫秒"
+	},
+	FocusParam: {
+		x: {
+			key: "x",
+			description: "焦点X位置",
+			type: {
+				key: "number",
+				description: "焦点X位置"
+			},
+			value: "number"
+		},
+		y: {
+			key: "y",
+			description: "焦点Y位置",
+			type: {
+				key: "number",
+				description: "焦点Y位置"
+			},
+			value: "number"
+		},
+		instant: {
+			key: "instant",
+			description: "是否瞬间切换焦点",
+			type: {
+				key: "boolean",
+				description: "是否瞬间切换焦点"
+			},
+			value: "boolean"
+		}
+	},
+	fileType: {
+		__WG$key: "fileType",
+		__WG$description: "\n内置资源类型的枚举\n/"
 	},
 	IOptionData: {
 		volumeMain: {
@@ -1661,870 +977,17 @@ const stateTree: StateTree = {
 			},
 			value: "@ES:fullScreenOption"
 		},
+		skipAll: {
+			key: "skipAll",
+			description: "快进已读/快进全文",
+			type: {
+				key: "boolean",
+				description: "快进已读/快进全文"
+			},
+			value: "boolean"
+		},
 		__WG$key: "IOptionData",
 		__WG$description: "\n@interface IOptionData 用户设置数据接口\n/"
-	},
-	ISaveScene: {
-		currentSentenceId: {
-			key: "currentSentenceId",
-			description: "当前语句ID",
-			type: {
-				key: "number",
-				description: "当前语句ID"
-			},
-			value: "number"
-		},
-		sceneStack: {
-			key: "sceneStack",
-			description: "场景栈",
-			type: {
-				key: "Array<ISceneEntry>",
-				description: "场景栈"
-			},
-			value: "@A:Array<ISceneEntry>"
-		},
-		sceneName: {
-			key: "sceneName",
-			description: "场景名称",
-			type: {
-				key: "string",
-				description: "场景名称"
-			},
-			value: "string"
-		},
-		sceneUrl: {
-			key: "sceneUrl",
-			description: "场景url",
-			type: {
-				key: "string",
-				description: "场景url"
-			},
-			value: "string"
-		},
-		__WG$key: "ISaveScene",
-		__WG$description: "\n场景存档接口\n@interface ISaveScene\n/"
-	},
-	IBacklogItem: {
-		currentStageState: {
-			key: "currentStageState",
-			description: "",
-			type: {
-				key: "IStageState",
-				description: ""
-			},
-			value: {
-				oldBgName: {
-					key: "oldBgName",
-					description: "旧背景的文件路径",
-					type: {
-						key: "string",
-						description: "旧背景的文件路径"
-					},
-					value: "string"
-				},
-				bgName: {
-					key: "bgName",
-					description: "背景文件地址（相对或绝对）",
-					type: {
-						key: "string",
-						description: "背景文件地址（相对或绝对）"
-					},
-					value: "string"
-				},
-				figName: {
-					key: "figName",
-					description: "立绘_中 文件地址（相对或绝对）",
-					type: {
-						key: "string",
-						description: "立绘_中 文件地址（相对或绝对）"
-					},
-					value: "string"
-				},
-				figNameLeft: {
-					key: "figNameLeft",
-					description: "立绘_左 文件地址（相对或绝对）",
-					type: {
-						key: "string",
-						description: "立绘_左 文件地址（相对或绝对）"
-					},
-					value: "string"
-				},
-				figNameRight: {
-					key: "figNameRight",
-					description: "立绘_右 文件地址（相对或绝对）",
-					type: {
-						key: "string",
-						description: "立绘_右 文件地址（相对或绝对）"
-					},
-					value: "string"
-				},
-				freeFigure: {
-					key: "freeFigure",
-					description: "",
-					type: {
-						key: "Array<IFreeFigure>",
-						description: ""
-					},
-					value: "@A:Array<IFreeFigure>"
-				},
-				figureAssociatedAnimation: {
-					key: "figureAssociatedAnimation",
-					description: "",
-					type: {
-						key: "Array<IFigureAssociatedAnimation>",
-						description: ""
-					},
-					value: "@A:Array<IFigureAssociatedAnimation>"
-				},
-				showText: {
-					key: "showText",
-					description: "文字",
-					type: {
-						key: "string",
-						description: "文字"
-					},
-					value: "string"
-				},
-				showTextSize: {
-					key: "showTextSize",
-					description: "文字",
-					type: {
-						key: "number",
-						description: "文字"
-					},
-					value: "number"
-				},
-				showName: {
-					key: "showName",
-					description: "人物名",
-					type: {
-						key: "string",
-						description: "人物名"
-					},
-					value: "string"
-				},
-				command: {
-					key: "command",
-					description: "语句指令",
-					type: {
-						key: "string",
-						description: "语句指令"
-					},
-					value: "string"
-				},
-				choose: {
-					key: "choose",
-					description: "选项列表",
-					type: {
-						key: "Array<IChooseItem>",
-						description: "选项列表"
-					},
-					value: "@A:Array<IChooseItem>"
-				},
-				vocal: {
-					key: "vocal",
-					description: "语音 文件地址（相对或绝对）",
-					type: {
-						key: "string",
-						description: "语音 文件地址（相对或绝对）"
-					},
-					value: "string"
-				},
-				playVocal: {
-					key: "playVocal",
-					description: "真实播放语音",
-					type: {
-						key: "string",
-						description: "真实播放语音"
-					},
-					value: "string"
-				},
-				vocalVolume: {
-					key: "vocalVolume",
-					description: "语音 音量调整（0 - 100）",
-					type: {
-						key: "number",
-						description: "语音 音量调整（0 - 100）"
-					},
-					value: "number"
-				},
-				bgm: {
-					key: "bgm",
-					description: "",
-					type: {
-						key: "{\n\t\t// 背景音乐\n\t\tsrc: string; // 背景音乐 文件地址（相对或绝对）\n\t\tenter: number; // 背景音乐 淡入或淡出的毫秒数\n\t\tvolume: number; // 背景音乐 音量调整（0 - 100）\n\t}",
-						description: ""
-					},
-					value: {
-						src: {
-							key: "src",
-							description: "背景音乐 文件地址（相对或绝对）",
-							type: {
-								key: "string",
-								description: "背景音乐 文件地址（相对或绝对）"
-							},
-							value: "string"
-						},
-						enter: {
-							key: "enter",
-							description: "背景音乐 淡入或淡出的毫秒数",
-							type: {
-								key: "number",
-								description: "背景音乐 淡入或淡出的毫秒数"
-							},
-							value: "number"
-						},
-						volume: {
-							key: "volume",
-							description: "背景音乐 音量调整（0 - 100）",
-							type: {
-								key: "number",
-								description: "背景音乐 音量调整（0 - 100）"
-							},
-							value: "number"
-						}
-					}
-				},
-				uiSe: {
-					key: "uiSe",
-					description: "用户界面音效 文件地址（相对或绝对）",
-					type: {
-						key: "string",
-						description: "用户界面音效 文件地址（相对或绝对）"
-					},
-					value: "string"
-				},
-				miniAvatar: {
-					key: "miniAvatar",
-					description: "小头像 文件地址（相对或绝对）",
-					type: {
-						key: "string",
-						description: "小头像 文件地址（相对或绝对）"
-					},
-					value: "string"
-				},
-				GameVar: {
-					key: "GameVar",
-					description: "游戏内变量",
-					type: {
-						key: "IGameVar",
-						description: "游戏内变量"
-					},
-					value: {}
-				},
-				effects: {
-					key: "effects",
-					description: "应用的变换",
-					type: {
-						key: "Array<IEffect>",
-						description: "应用的变换"
-					},
-					value: "@A:Array<IEffect>"
-				},
-				animationSettings: {
-					key: "animationSettings",
-					description: "",
-					type: {
-						key: "Array<IStageAnimationSetting>",
-						description: ""
-					},
-					value: "@A:Array<IStageAnimationSetting>"
-				},
-				bgTransform: {
-					key: "bgTransform",
-					description: "",
-					type: {
-						key: "string",
-						description: ""
-					},
-					value: "string"
-				},
-				bgFilter: {
-					key: "bgFilter",
-					description: "",
-					type: {
-						key: "string",
-						description: ""
-					},
-					value: "string"
-				},
-				PerformList: {
-					key: "PerformList",
-					description: "要启动的演出列表",
-					type: {
-						key: "Array<IRunPerform>",
-						description: "要启动的演出列表"
-					},
-					value: "@A:Array<IRunPerform>"
-				},
-				currentDialogKey: {
-					key: "currentDialogKey",
-					description: "当前对话的key",
-					type: {
-						key: "string",
-						description: "当前对话的key"
-					},
-					value: "string"
-				},
-				live2dMotion: {
-					key: "live2dMotion",
-					description: "",
-					type: {
-						key: "ILive2DMotion[]",
-						description: ""
-					},
-					value: "@T:ILive2DMotion[]"
-				},
-				live2dExpression: {
-					key: "live2dExpression",
-					description: "",
-					type: {
-						key: "ILive2DExpression[]",
-						description: ""
-					},
-					value: "@T:ILive2DExpression[]"
-				},
-				live2dBlink: {
-					key: "live2dBlink",
-					description: "",
-					type: {
-						key: "ILive2DBlink[]",
-						description: ""
-					},
-					value: "@T:ILive2DBlink[]"
-				},
-				live2dFocus: {
-					key: "live2dFocus",
-					description: "",
-					type: {
-						key: "ILive2DFocus[]",
-						description: ""
-					},
-					value: "@T:ILive2DFocus[]"
-				},
-				currentConcatDialogPrev: {
-					key: "currentConcatDialogPrev",
-					description: "",
-					type: {
-						key: "string",
-						description: ""
-					},
-					value: "string"
-				},
-				enableFilm: {
-					key: "enableFilm",
-					description: "",
-					type: {
-						key: "string",
-						description: ""
-					},
-					value: "string"
-				},
-				isDisableTextbox: {
-					key: "isDisableTextbox",
-					description: "",
-					type: {
-						key: "boolean",
-						description: ""
-					},
-					value: "boolean"
-				},
-				replacedUIlable: {
-					key: "replacedUIlable",
-					description: "",
-					type: {
-						key: "Record<string, string>",
-						description: ""
-					},
-					value: "@R:Record<string, string>"
-				},
-				figureMetaData: {
-					key: "figureMetaData",
-					description: "",
-					type: {
-						key: "figureMetaData",
-						description: ""
-					},
-					value: "@N:figureMetaData"
-				}
-			}
-		},
-		saveScene: {
-			key: "saveScene",
-			description: "",
-			type: {
-				key: "ISaveScene",
-				description: ""
-			},
-			value: {
-				currentSentenceId: {
-					key: "currentSentenceId",
-					description: "当前语句ID",
-					type: {
-						key: "number",
-						description: "当前语句ID"
-					},
-					value: "number"
-				},
-				sceneStack: {
-					key: "sceneStack",
-					description: "场景栈",
-					type: {
-						key: "Array<ISceneEntry>",
-						description: "场景栈"
-					},
-					value: "@A:Array<ISceneEntry>"
-				},
-				sceneName: {
-					key: "sceneName",
-					description: "场景名称",
-					type: {
-						key: "string",
-						description: "场景名称"
-					},
-					value: "string"
-				},
-				sceneUrl: {
-					key: "sceneUrl",
-					description: "场景url",
-					type: {
-						key: "string",
-						description: "场景url"
-					},
-					value: "string"
-				}
-			}
-		}
-	},
-	ISaveData: {
-		nowStageState: {
-			key: "nowStageState",
-			description: "",
-			type: {
-				key: "IStageState",
-				description: ""
-			},
-			value: {
-				oldBgName: {
-					key: "oldBgName",
-					description: "旧背景的文件路径",
-					type: {
-						key: "string",
-						description: "旧背景的文件路径"
-					},
-					value: "string"
-				},
-				bgName: {
-					key: "bgName",
-					description: "背景文件地址（相对或绝对）",
-					type: {
-						key: "string",
-						description: "背景文件地址（相对或绝对）"
-					},
-					value: "string"
-				},
-				figName: {
-					key: "figName",
-					description: "立绘_中 文件地址（相对或绝对）",
-					type: {
-						key: "string",
-						description: "立绘_中 文件地址（相对或绝对）"
-					},
-					value: "string"
-				},
-				figNameLeft: {
-					key: "figNameLeft",
-					description: "立绘_左 文件地址（相对或绝对）",
-					type: {
-						key: "string",
-						description: "立绘_左 文件地址（相对或绝对）"
-					},
-					value: "string"
-				},
-				figNameRight: {
-					key: "figNameRight",
-					description: "立绘_右 文件地址（相对或绝对）",
-					type: {
-						key: "string",
-						description: "立绘_右 文件地址（相对或绝对）"
-					},
-					value: "string"
-				},
-				freeFigure: {
-					key: "freeFigure",
-					description: "",
-					type: {
-						key: "Array<IFreeFigure>",
-						description: ""
-					},
-					value: "@A:Array<IFreeFigure>"
-				},
-				figureAssociatedAnimation: {
-					key: "figureAssociatedAnimation",
-					description: "",
-					type: {
-						key: "Array<IFigureAssociatedAnimation>",
-						description: ""
-					},
-					value: "@A:Array<IFigureAssociatedAnimation>"
-				},
-				showText: {
-					key: "showText",
-					description: "文字",
-					type: {
-						key: "string",
-						description: "文字"
-					},
-					value: "string"
-				},
-				showTextSize: {
-					key: "showTextSize",
-					description: "文字",
-					type: {
-						key: "number",
-						description: "文字"
-					},
-					value: "number"
-				},
-				showName: {
-					key: "showName",
-					description: "人物名",
-					type: {
-						key: "string",
-						description: "人物名"
-					},
-					value: "string"
-				},
-				command: {
-					key: "command",
-					description: "语句指令",
-					type: {
-						key: "string",
-						description: "语句指令"
-					},
-					value: "string"
-				},
-				choose: {
-					key: "choose",
-					description: "选项列表",
-					type: {
-						key: "Array<IChooseItem>",
-						description: "选项列表"
-					},
-					value: "@A:Array<IChooseItem>"
-				},
-				vocal: {
-					key: "vocal",
-					description: "语音 文件地址（相对或绝对）",
-					type: {
-						key: "string",
-						description: "语音 文件地址（相对或绝对）"
-					},
-					value: "string"
-				},
-				playVocal: {
-					key: "playVocal",
-					description: "真实播放语音",
-					type: {
-						key: "string",
-						description: "真实播放语音"
-					},
-					value: "string"
-				},
-				vocalVolume: {
-					key: "vocalVolume",
-					description: "语音 音量调整（0 - 100）",
-					type: {
-						key: "number",
-						description: "语音 音量调整（0 - 100）"
-					},
-					value: "number"
-				},
-				bgm: {
-					key: "bgm",
-					description: "",
-					type: {
-						key: "{\n\t\t// 背景音乐\n\t\tsrc: string; // 背景音乐 文件地址（相对或绝对）\n\t\tenter: number; // 背景音乐 淡入或淡出的毫秒数\n\t\tvolume: number; // 背景音乐 音量调整（0 - 100）\n\t}",
-						description: ""
-					},
-					value: {
-						src: {
-							key: "src",
-							description: "背景音乐 文件地址（相对或绝对）",
-							type: {
-								key: "string",
-								description: "背景音乐 文件地址（相对或绝对）"
-							},
-							value: "string"
-						},
-						enter: {
-							key: "enter",
-							description: "背景音乐 淡入或淡出的毫秒数",
-							type: {
-								key: "number",
-								description: "背景音乐 淡入或淡出的毫秒数"
-							},
-							value: "number"
-						},
-						volume: {
-							key: "volume",
-							description: "背景音乐 音量调整（0 - 100）",
-							type: {
-								key: "number",
-								description: "背景音乐 音量调整（0 - 100）"
-							},
-							value: "number"
-						}
-					}
-				},
-				uiSe: {
-					key: "uiSe",
-					description: "用户界面音效 文件地址（相对或绝对）",
-					type: {
-						key: "string",
-						description: "用户界面音效 文件地址（相对或绝对）"
-					},
-					value: "string"
-				},
-				miniAvatar: {
-					key: "miniAvatar",
-					description: "小头像 文件地址（相对或绝对）",
-					type: {
-						key: "string",
-						description: "小头像 文件地址（相对或绝对）"
-					},
-					value: "string"
-				},
-				GameVar: {
-					key: "GameVar",
-					description: "游戏内变量",
-					type: {
-						key: "IGameVar",
-						description: "游戏内变量"
-					},
-					value: {}
-				},
-				effects: {
-					key: "effects",
-					description: "应用的变换",
-					type: {
-						key: "Array<IEffect>",
-						description: "应用的变换"
-					},
-					value: "@A:Array<IEffect>"
-				},
-				animationSettings: {
-					key: "animationSettings",
-					description: "",
-					type: {
-						key: "Array<IStageAnimationSetting>",
-						description: ""
-					},
-					value: "@A:Array<IStageAnimationSetting>"
-				},
-				bgTransform: {
-					key: "bgTransform",
-					description: "",
-					type: {
-						key: "string",
-						description: ""
-					},
-					value: "string"
-				},
-				bgFilter: {
-					key: "bgFilter",
-					description: "",
-					type: {
-						key: "string",
-						description: ""
-					},
-					value: "string"
-				},
-				PerformList: {
-					key: "PerformList",
-					description: "要启动的演出列表",
-					type: {
-						key: "Array<IRunPerform>",
-						description: "要启动的演出列表"
-					},
-					value: "@A:Array<IRunPerform>"
-				},
-				currentDialogKey: {
-					key: "currentDialogKey",
-					description: "当前对话的key",
-					type: {
-						key: "string",
-						description: "当前对话的key"
-					},
-					value: "string"
-				},
-				live2dMotion: {
-					key: "live2dMotion",
-					description: "",
-					type: {
-						key: "ILive2DMotion[]",
-						description: ""
-					},
-					value: "@T:ILive2DMotion[]"
-				},
-				live2dExpression: {
-					key: "live2dExpression",
-					description: "",
-					type: {
-						key: "ILive2DExpression[]",
-						description: ""
-					},
-					value: "@T:ILive2DExpression[]"
-				},
-				live2dBlink: {
-					key: "live2dBlink",
-					description: "",
-					type: {
-						key: "ILive2DBlink[]",
-						description: ""
-					},
-					value: "@T:ILive2DBlink[]"
-				},
-				live2dFocus: {
-					key: "live2dFocus",
-					description: "",
-					type: {
-						key: "ILive2DFocus[]",
-						description: ""
-					},
-					value: "@T:ILive2DFocus[]"
-				},
-				currentConcatDialogPrev: {
-					key: "currentConcatDialogPrev",
-					description: "",
-					type: {
-						key: "string",
-						description: ""
-					},
-					value: "string"
-				},
-				enableFilm: {
-					key: "enableFilm",
-					description: "",
-					type: {
-						key: "string",
-						description: ""
-					},
-					value: "string"
-				},
-				isDisableTextbox: {
-					key: "isDisableTextbox",
-					description: "",
-					type: {
-						key: "boolean",
-						description: ""
-					},
-					value: "boolean"
-				},
-				replacedUIlable: {
-					key: "replacedUIlable",
-					description: "",
-					type: {
-						key: "Record<string, string>",
-						description: ""
-					},
-					value: "@R:Record<string, string>"
-				},
-				figureMetaData: {
-					key: "figureMetaData",
-					description: "",
-					type: {
-						key: "figureMetaData",
-						description: ""
-					},
-					value: "@N:figureMetaData"
-				}
-			}
-		},
-		backlog: {
-			key: "backlog",
-			description: "舞台数据",
-			type: {
-				key: "Array<IBacklogItem>",
-				description: "舞台数据"
-			},
-			value: "@A:Array<IBacklogItem>"
-		},
-		index: {
-			key: "index",
-			description: "存档的序号",
-			type: {
-				key: "number",
-				description: "存档的序号"
-			},
-			value: "number"
-		},
-		saveTime: {
-			key: "saveTime",
-			description: "保存时间",
-			type: {
-				key: "string",
-				description: "保存时间"
-			},
-			value: "string"
-		},
-		sceneData: {
-			key: "sceneData",
-			description: "场景数据",
-			type: {
-				key: "ISaveScene",
-				description: "场景数据"
-			},
-			value: {
-				currentSentenceId: {
-					key: "currentSentenceId",
-					description: "当前语句ID",
-					type: {
-						key: "number",
-						description: "当前语句ID"
-					},
-					value: "number"
-				},
-				sceneStack: {
-					key: "sceneStack",
-					description: "场景栈",
-					type: {
-						key: "Array<ISceneEntry>",
-						description: "场景栈"
-					},
-					value: "@A:Array<ISceneEntry>"
-				},
-				sceneName: {
-					key: "sceneName",
-					description: "场景名称",
-					type: {
-						key: "string",
-						description: "场景名称"
-					},
-					value: "string"
-				},
-				sceneUrl: {
-					key: "sceneUrl",
-					description: "场景url",
-					type: {
-						key: "string",
-						description: "场景url"
-					},
-					value: "string"
-				}
-			}
-		},
-		previewImage: {
-			key: "previewImage",
-			description: "",
-			type: {
-				key: "string",
-				description: ""
-			},
-			value: "string"
-		},
-		__WG$key: "ISaveData",
-		__WG$description: "\n@interface ISaveData 存档文件接口\n/"
 	},
 	IAppreciationAsset: {
 		name: {
@@ -2553,6 +1016,15 @@ const stateTree: StateTree = {
 				description: ""
 			},
 			value: "string"
+		},
+		order: {
+			key: "order",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
 		}
 	},
 	IAppreciation: {
@@ -2573,6 +1045,345 @@ const stateTree: StateTree = {
 				description: ""
 			},
 			value: "@A:Array<IAppreciationAsset>"
+		}
+	},
+	Point2D: {
+		x: {
+			key: "x",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		y: {
+			key: "y",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		}
+	},
+	Transform: {
+		position: {
+			key: "position",
+			description: "",
+			type: {
+				key: "Point2D",
+				description: ""
+			},
+			value: {
+				x: {
+					key: "x",
+					description: "",
+					type: {
+						key: "number",
+						description: ""
+					},
+					value: "number"
+				},
+				y: {
+					key: "y",
+					description: "",
+					type: {
+						key: "number",
+						description: ""
+					},
+					value: "number"
+				}
+			}
+		},
+		scale: {
+			key: "scale",
+			description: "",
+			type: {
+				key: "Point2D",
+				description: ""
+			},
+			value: {
+				x: {
+					key: "x",
+					description: "",
+					type: {
+						key: "number",
+						description: ""
+					},
+					value: "number"
+				},
+				y: {
+					key: "y",
+					description: "",
+					type: {
+						key: "number",
+						description: ""
+					},
+					value: "number"
+				}
+			}
+		},
+		rotation: {
+			key: "rotation",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		alpha: {
+			key: "alpha",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		blur: {
+			key: "blur",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		brightness: {
+			key: "brightness",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		contrast: {
+			key: "contrast",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		saturation: {
+			key: "saturation",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		gamma: {
+			key: "gamma",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		colorRed: {
+			key: "colorRed",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		colorGreen: {
+			key: "colorGreen",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		colorBlue: {
+			key: "colorBlue",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		bloom: {
+			key: "bloom",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		bloomBrightness: {
+			key: "bloomBrightness",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		bloomBlur: {
+			key: "bloomBlur",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		bloomThreshold: {
+			key: "bloomThreshold",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		bevel: {
+			key: "bevel",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		bevelThickness: {
+			key: "bevelThickness",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		bevelRotation: {
+			key: "bevelRotation",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		bevelSoftness: {
+			key: "bevelSoftness",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		bevelRed: {
+			key: "bevelRed",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		bevelGreen: {
+			key: "bevelGreen",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		bevelBlue: {
+			key: "bevelBlue",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		oldFilm: {
+			key: "oldFilm",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		dotFilm: {
+			key: "dotFilm",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		reflectionFilm: {
+			key: "reflectionFilm",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		glitchFilm: {
+			key: "glitchFilm",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		rgbFilm: {
+			key: "rgbFilm",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		godrayFilm: {
+			key: "godrayFilm",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		shockwaveFilter: {
+			key: "shockwaveFilter",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
+		},
+		radiusAlphaFilter: {
+			key: "radiusAlphaFilter",
+			description: "",
+			type: {
+				key: "number",
+				description: ""
+			},
+			value: "number"
 		}
 	},
 	stage: {
@@ -2621,6 +1432,42 @@ const stateTree: StateTree = {
 			},
 			value: "string"
 		},
+		figNameLeft13: {
+			key: "figNameLeft13",
+			description: "立绘_左 1/3 文件地址（相对或绝对）",
+			type: {
+				key: "string",
+				description: "立绘_左 1/3 文件地址（相对或绝对）"
+			},
+			value: "string"
+		},
+		figNameRight13: {
+			key: "figNameRight13",
+			description: "立绘_右 1/3 文件地址（相对或绝对）",
+			type: {
+				key: "string",
+				description: "立绘_右 1/3 文件地址（相对或绝对）"
+			},
+			value: "string"
+		},
+		figNameLeft14: {
+			key: "figNameLeft14",
+			description: "立绘_左 1/4 文件地址（相对或绝对）",
+			type: {
+				key: "string",
+				description: "立绘_左 1/4 文件地址（相对或绝对）"
+			},
+			value: "string"
+		},
+		figNameRight14: {
+			key: "figNameRight14",
+			description: "立绘_右 1/4 文件地址（相对或绝对）",
+			type: {
+				key: "string",
+				description: "立绘_右 1/4 文件地址（相对或绝对）"
+			},
+			value: "string"
+		},
 		freeFigure: {
 			key: "freeFigure",
 			description: "",
@@ -2630,6 +1477,15 @@ const stateTree: StateTree = {
 			},
 			value: "@A:Array<IFreeFigure>"
 		},
+		characterFigures: {
+			key: "characterFigures",
+			description: "",
+			type: {
+				key: "Array<ICharacterFigure>",
+				description: ""
+			},
+			value: "@A:Array<ICharacterFigure>"
+		},
 		figureAssociatedAnimation: {
 			key: "figureAssociatedAnimation",
 			description: "",
@@ -2638,6 +1494,15 @@ const stateTree: StateTree = {
 				description: ""
 			},
 			value: "@A:Array<IFigureAssociatedAnimation>"
+		},
+		isRead: {
+			key: "isRead",
+			description: "是否已读",
+			type: {
+				key: "boolean",
+				description: "是否已读"
+			},
+			value: "boolean"
 		},
 		showText: {
 			key: "showText",
@@ -2715,7 +1580,7 @@ const stateTree: StateTree = {
 			key: "bgm",
 			description: "",
 			type: {
-				key: "{\n\t\t// 背景音乐\n\t\tsrc: string; // 背景音乐 文件地址（相对或绝对）\n\t\tenter: number; // 背景音乐 淡入或淡出的毫秒数\n\t\tvolume: number; // 背景音乐 音量调整（0 - 100）\n\t}",
+				key: "{\n    // 背景音乐\n    src: string; // 背景音乐 文件地址（相对或绝对）\n    enter: number; // 背景音乐 淡入或淡出的毫秒数\n    volume: number; // 背景音乐 音量调整（0 - 100）\n  }",
 				description: ""
 			},
 			value: {
@@ -2873,6 +1738,28 @@ const stateTree: StateTree = {
 				description: ""
 			},
 			value: "string"
+		},
+		currentDialogSegments: {
+			key: "currentDialogSegments",
+			description:
+				"按 say 语句保存原文分段，避免 concat 重新合并旧节点；旧存档可能缺省",
+			type: {
+				key: "string[]",
+				description:
+					"按 say 语句保存原文分段，避免 concat 重新合并旧节点；旧存档可能缺省"
+			},
+			value: "@T:string[]"
+		},
+		isDialogNotend: {
+			key: "isDialogNotend",
+			description:
+				"notend 的渐显在本句排列结束前完成；旧存档缺省为普通渐显",
+			type: {
+				key: "boolean",
+				description:
+					"notend 的渐显在本句排列结束前完成；旧存档缺省为普通渐显"
+			},
+			value: "boolean"
 		},
 		enableFilm: {
 			key: "enableFilm",
@@ -3065,6 +1952,15 @@ const stateTree: StateTree = {
 						description: ""
 					},
 					value: "@ES:fullScreenOption"
+				},
+				skipAll: {
+					key: "skipAll",
+					description: "快进已读/快进全文",
+					type: {
+						key: "boolean",
+						description: "快进已读/快进全文"
+					},
+					value: "boolean"
 				}
 			}
 		},
@@ -3104,6 +2000,15 @@ const stateTree: StateTree = {
 				description: ""
 			},
 			value: {}
+		},
+		readHistory: {
+			key: "readHistory",
+			description: "",
+			type: {
+				key: "Record<string, string>",
+				description: ""
+			},
+			value: "@R:Record<string, string>"
 		},
 		__WG$key: "IUserData",
 		__WG$description: "\n@interface IUserData 用户数据接口\n/"
