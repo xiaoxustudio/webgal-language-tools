@@ -23,5 +23,5 @@
 		"noFallthroughCasesInSwitch": true,
 		"noUncheckedSideEffectImports": true
 	},
-	"include": ["vite.config.ts", "node/index.cts"]
+	"include": ["vite.config.ts", "node/index.ts"]
 }

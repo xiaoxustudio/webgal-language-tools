@@ -11,10 +11,10 @@
 	"scripts": {
 		"dev": "vite",
 		"dev:ws": "concurrently \"pnpm run lsp\" \"pnpm dev\" ",
-		"lsp": "tsx ./node/index.cts",
+		"lsp": "tsx ./node/index.ts",
 		"build": "tsc -b && vite build",
 		"lint": "eslint .",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "tsc -b",
 		"preview": "vite preview"
 	},
 	"dependencies": {
