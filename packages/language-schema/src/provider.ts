@@ -77,7 +77,6 @@ changeScene:3.txt;
 
 > \`=\` 是赋值符号，不可用于条件判断，\`==\`是相等运算符。
 
-
 任何语句都可以加上 \`-when\` 参数来控制是否执行。通过组合 \`-when\` 参数和 \`jumpLabel\` \`callScene\` \`changeScene\`，你可以实现带条件判断的流程控制。
 `)
 	},
@@ -1693,12 +1692,6 @@ export const WebGALKeywordsKeys = Object.keys(
 	WebGALKeywords
 ) as CommandNameSpecial[];
 
-/**
- * 引擎认识、但官方命令文档没有收录的历史命令。
- *
- * 它们不在补全表里（不给用户新增用法），但**不能**被当成「未知指令」报错，
- * 也不能在参数补全时回退到 `say` 的参数表。
- */
 export const undocumentedCommands = ["if", "chooseLabel", "setFilter"] as const;
 
 export type UndocumentedCommand = (typeof undocumentedCommands)[number];

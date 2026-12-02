@@ -337,13 +337,10 @@ describe("computeHover：状态树的「分支节点」", () => {
 		return result?.kind === "markdown" ? result.markdown : "";
 	};
 
-	// 回归：`getState` 会在最后一段也下钻到 `.value`，hover 拿到子项集合，
-	// 于是 `description` 为 undefined，模板字符串直接打印出 "undefined"。
 	it("中间分支（$stage.bgm）：给出描述与子项，不出现 undefined", async () => {
 		const markdown = await hoverState("$stage.bgm");
 		expect(markdown).not.toContain("undefined");
 		expect(markdown).toContain("### $stage.bgm");
-		// 引擎里 ``// 背景音乐`` 写在对象内部（是 src 的前导注释），bgm 本身没有描述
 		expect(markdown).toContain("子项：src、enter、volume");
 	});
 

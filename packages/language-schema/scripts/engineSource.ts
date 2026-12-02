@@ -1,10 +1,3 @@
-/**
- * 定位 WebGAL 引擎源码并创建 TypeScript Program。
- *
- * 只走**本地**检出：默认仓库同级的 `../../WebGAL`（即 `F:\ex\webgal\WebGAL`），
- * 可用环境变量 `WEBGAL_ENGINE_DIR` 覆盖。CI 上没有引擎源码，所以这里不做远程拉取；
- * 生成物 `index.d.ts` 提交入库，构建与测试只依赖它。
- */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -13,13 +6,11 @@ import ts from "typescript";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
-/** 引擎里提供状态类型的两个入口（相对 `<engine>/packages/webgal`） */
 export const ENGINE_ENTRY_FILES = [
 	"src/Core/Modules/stage/stageInterface.ts",
 	"src/store/userDataInterface.ts"
 ] as const;
 
-/** 状态树的两个根符号，`gen.ts` 依名字把它们映射成 `stage` / `userData` */
 export const ROOT_SYMBOL = {
 	stage: "IStageState",
 	userData: "IUserData"
@@ -27,15 +18,12 @@ export const ROOT_SYMBOL = {
 
 const CANDIDATES = () => [
 	process.env.WEBGAL_ENGINE_DIR,
-	// scripts -> language-schema -> packages -> 仓库根 -> 上级目录/WebGAL
 	resolve(HERE, "../../../../WebGAL"),
 	resolve(HERE, "../../../WebGAL")
 ];
 
 export interface EngineSource {
-	/** 引擎仓库根 */
 	root: string;
-	/** `<root>/packages/webgal` */
 	webgalPackage: string;
 	tsconfigPath: string;
 }
@@ -92,7 +80,6 @@ const readEngineCompilerOptions = (source: EngineSource) => {
 		...parsed.options,
 		noEmit: true,
 		skipLibCheck: true,
-		// 只需要类型，不需要检查：引擎自己的报错不该阻塞生成
 		noResolve: false,
 		types: []
 	} satisfies ts.CompilerOptions;

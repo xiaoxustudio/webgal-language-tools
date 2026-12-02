@@ -5,14 +5,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createNodeFileAccessor } from "../src/node";
 
-/**
- * `@webgal/language-core/node` 的 `FileAccessor` 适配器。
- *
- * 这些用例原本在 `@webgal/language-client` 的 node.test.ts 里：那时
- * `createNodeFileAccessor` 住在 client 包，而它实现的却是 core 的契约，
- * 属于层级错位。现在实现跟着契约走，测试也跟着实现走。
- */
-
 let root: string;
 
 beforeAll(async () => {

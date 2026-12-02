@@ -124,8 +124,6 @@ export const computeHover = async (
 
 	const stateMatch = findPatternAtOffset(text, offset, STATE_PATH_PATTERN);
 	if (stateMatch) {
-		// 注意用 resolveState 而不是 getState：后者会在最后一段也下钻到 `.value`，
-		// 拿到的是「子项集合」而不是属性节点，于是 hover 拿不到描述（会打印 undefined）。
 		const resolved = resolveState(stateMatch.text.slice(1).split("."));
 		if (resolved) {
 			const { node, children } = resolved;
@@ -139,7 +137,6 @@ export const computeHover = async (
 						typeof value === "string" && value.trim().length > 0
 				) ?? "";
 			const parts = [`### ${stateMatch.text}`];
-			// 分支节点的 `type.key` 是一整段对象字面量，展示价值不大；改列子项
 			const typeText = children ? "" : (node.type?.key ?? "");
 			if (typeText) {
 				parts.push(`\`${typeText}\``);

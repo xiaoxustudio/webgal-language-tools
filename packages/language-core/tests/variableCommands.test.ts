@@ -12,12 +12,6 @@ import {
 	variableValueSourceOf
 } from "../src";
 
-/**
- * 「会声明变量的指令」这张表是全仓库唯一来源：
- * 解析器（varDef）、binder（VarSymbol.command）、诊断（变量命名规则）、
- * InlayHint（类型提示）都从它派生。这里钉住表本身和三条派生路径。
- */
-
 const URI = "file:///game/scene/t.txt";
 
 const varDefOf = (text: string) => {
@@ -49,7 +43,6 @@ describe("VARIABLE_DECLARING_COMMANDS 表", () => {
 	});
 
 	it("三种派生判定各自只看自己关心的维度", () => {
-		// 会声明变量（任意位置）
 		for (const command of [
 			"setVar",
 			"getUserInput",
@@ -58,14 +51,11 @@ describe("VARIABLE_DECLARING_COMMANDS 表", () => {
 		]) {
 			expect(isVariableDeclaringCommand(command)).toBe(true);
 		}
-		// 变量名在位置参数里
 		expect(isPositionalVariableDeclaration("setVar")).toBe(true);
 		expect(isPositionalVariableDeclaration("getUserInput")).toBe(true);
-		// callScene 的变量在 flag 里，位置参数是场景文件名
 		expect(isPositionalVariableDeclaration("callScene")).toBe(false);
 		expect(declaringFlagOf("callScene")).toBe("writeReturnTo");
 		expect(declaringFlagOf("setVar")).toBeUndefined();
-		// 位置参数是不是 name=init（决定格式化器要不要美化 = 右侧）
 		expect(hasScriptInitializer("setVar")).toBe(true);
 		expect(hasScriptInitializer("getUserInput")).toBe(false);
 		expect(hasScriptInitializer("callScene")).toBe(false);
@@ -118,7 +108,6 @@ describe("binder 记录声明指令", () => {
 			index.variables.get("hp")!.map((symbol) => symbol.command)
 		).toEqual(["setVar", "setVar"]);
 		expect(index.variables.get("who")![0]!.command).toBe("getUserInput");
-		// 每条符号都必须是表里的指令，否则 InlayHint 会把它过滤掉
 		for (const symbols of index.variables.values()) {
 			for (const symbol of symbols) {
 				expect(isVariableDeclaringCommand(symbol.command)).toBe(true);

@@ -4,17 +4,6 @@ import { posix } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as syntax from "../src/syntax";
 
-/**
- * 语法层边界。
- *
- * `src/syntax.ts` 是对外的第二个出口（`@webgal/language-core/syntax`）。
- * 它之所以值得单独存在，是因为这一层**零外部依赖**：只有文本 → AST。
- * 一旦有人往这里塞了 project / binder / schema 命令表 / formatter / diagnostics，
- * 或者引入了第三方包，这个出口就失去了意义 —— 所以用测试钉住。
- *
- * 这份白名单也正好是「将来真要拆成独立包」时的搬运清单。
- */
-
 const PACKAGE_ROOT = fileURLToPath(new URL("../", import.meta.url)).replace(
 	/\\/g,
 	"/"
@@ -60,7 +49,6 @@ const resolveRelative = (fromFile: string, specifier: string): string =>
 
 const isInsideSyntaxLayer = (resolved: string): boolean =>
 	SYNTAX_FILE_SET.has(`${resolved}.ts`) ||
-	// 允许指向 ast/ 目录本身（`export * from "./ast"` 的写法）
 	(resolved.endsWith("/ast") &&
 		SYNTAX_FILES.some((f) => f.startsWith(`${resolved}/`)));
 
@@ -135,16 +123,6 @@ describe("语法层包边界（src/syntax.ts 出口）", () => {
 			(total, file) => total + sizeOf(file),
 			0
 		);
-		/**
-		 * 原来是「语法层 ≤ 整包 30%」的比例断言。schema（命令表 + 状态表，
-		 * 约 117 KB）独立成 `@webgal/language-schema` 之后，core 的体量大幅下降，
-		 * 比例自然升到 34% —— 比例在这里已经没有意义了：它惩罚的是「表搬走」
-		 * 这个正确的重构。
-		 *
-		 * 换成绝对预算，保留原意（这是个行程开关，不是目标值）：
-		 * 一旦有人把 binder / project / diagnostics 之类塞进白名单，
-		 * 数值会明显跳，就需要重新审视语法层的边界。
-		 */
 		expect(syntaxSize).toBeLessThan(48_000);
 	});
 });
@@ -194,7 +172,6 @@ describe("打包配置与导出表", () => {
 		expect(root.import!.default).toBe("./build/index.mjs");
 		expect(root.require!.types).toBe("./build/index.d.cts");
 		expect(root.require!.default).toBe("./build/index.cjs");
-		// 浏览器条件不能落到 node 产物上
 		expect(root.browser!.default).toBe("./build/index.mjs");
 	});
 

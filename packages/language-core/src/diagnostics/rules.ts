@@ -40,7 +40,6 @@ const missingEndingSemicolonRule: DiagnosticRule = {
 	}
 };
 
-/** `setVar:1abc=1;` —— 变量名不能以数字开头 */
 const varStartsWithNumberRule: DiagnosticRule = {
 	id: "VAR_STARTS_WITH_NUMBER",
 	label: "变量名以数字开头",
@@ -51,8 +50,6 @@ const varStartsWithNumberRule: DiagnosticRule = {
 				break;
 			}
 			const command = statement.command.trim();
-			// 只检查「位置参数就是 name=init」的声明形式；
-			// flag 形式（callScene -writeReturnTo）没有 name=init 可拆。
 			if (
 				!isPositionalVariableDeclaration(command) ||
 				!statement.hasColon
@@ -75,7 +72,6 @@ const varStartsWithNumberRule: DiagnosticRule = {
 	}
 };
 
-/** `{ name }` 里的空格在引擎里不会被 trim，插值会静默失效 */
 const spacesInInterpolationRule: DiagnosticRule = {
 	id: "SPACES_IN_INTERPOLATION",
 	label: "插值内有空格",
@@ -94,7 +90,6 @@ const spacesInInterpolationRule: DiagnosticRule = {
 				if (!/\S/.test(inner) || !/\s/.test(inner)) {
 					continue;
 				}
-				// `-transform={"x": 500}` 这类 JSON 不是变量插值，别误报
 				if (!INTERPOLATION_NAME.test(inner.trim())) {
 					continue;
 				}

@@ -482,9 +482,6 @@ const parseArguments = (statement: Statement, text: string): Argument[] => {
 			valueSpan.end > valueSpan.start &&
 			declaringFlagOf(statement.command) === name
 		) {
-			// flag 形式的变量声明：`callScene:file.txt -writeReturnTo=name;`
-			// 缺值（`-writeReturnTo;` / `-writeReturnTo=;`）不声明变量，
-			// 否则会产生一个空名变量并冒出一条没有锚点的提示。
 			value = parseFlagVarDef(text, statement.command, valueSpan);
 		} else if (isResourceToken) {
 			value = {

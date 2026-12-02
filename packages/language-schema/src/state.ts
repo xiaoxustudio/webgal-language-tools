@@ -54,18 +54,6 @@ export const getState = (
 	return current as StateMap;
 };
 
-/**
- * 定位**最后一段对应的属性节点**，并带回它的子项。
- *
- * `getState` 会在最后一段也下钻到 `.value`，这对补全是对的（要子项列表），
- * 但 hover 需要的是属性节点本身（有 `key` / `description` / `type`）。
- * 直接用 `getState` 拿分支节点（如 `$stage.bgm`）会得到「子项集合」，
- * 于是拿不到描述 —— 曾经的 hover 打印 `undefined` 就是这条。
- *
- * 返回：
- * - `node`：属性节点；顶层接口（`stage` / `userData`）没有 `key`，只有 `__WG$*`
- * - `children`：分支节点的子项（属性节点的 `value` 对象，或接口节点自身的键）
- */
 export interface ResolvedState {
 	node: StateMap;
 	children?: Record<string, StateMap>;
@@ -104,7 +92,6 @@ export const resolveState = (
 		return { node: node as StateMap };
 	}
 
-	// 顶层接口节点（stage / userData）：自身就是子项集合
 	const children: Record<string, StateMap> = {};
 	for (const [key, child] of Object.entries(node)) {
 		if (!key.startsWith("__WG$")) {

@@ -329,8 +329,6 @@ export const buildScriptIndex = (script: WebGalScript): ScriptIndex => {
 
 			const value = arg.value;
 			if (value.kind === "varDef") {
-				// 变量声明可能来自位置参数（setVar / getUserInput），
-				// 也可能来自 flag（callScene -writeReturnTo）—— 两种都收。
 				pushInto(variables, value.name, {
 					name: value.name,
 					span: value.nameSpan,

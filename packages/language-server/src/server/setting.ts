@@ -10,10 +10,6 @@ import type {
 import { TextDocumentSyncKind } from "@volar/language-server";
 import { DEFAULT_WEBGAL_SETTINGS } from "@webgal/language-service";
 
-/**
- * 服务端默认值 = 全仓库唯一来源（`@webgal/language-service`）。
- * 不在这里另写一份数值，否则会和服务端/扩展的默认值漂移。
- */
 export const defaultSettings: WebGalSettings = { ...DEFAULT_WEBGAL_SETTINGS };
 
 export const defaultFeatureOptions: LspFeatureOptions = {

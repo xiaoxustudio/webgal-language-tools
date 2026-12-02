@@ -161,7 +161,6 @@ beforeAll(async () => {
 	initializeResult = await client.sendRequest("initialize", {
 		processId: process.pid,
 		clientInfo: { name: "integration-test", version: "0.0.0" },
-		// 客户端语言：InlayHint 的标签据此本地化
 		locale: "zh-cn",
 		rootUri,
 		workspaceFolders: [{ uri: rootUri, name: "game" }],
@@ -327,7 +326,6 @@ describe("进程入口：真实 server + 假客户端", () => {
 		expect(result.map((hint) => hint.label)).toEqual([
 			": 数字",
 			": 字符串",
-			// callScene -writeReturnTo：被调场景的返回值，静态不可知
 			": 未知"
 		]);
 		expect(result[0]).toMatchObject({

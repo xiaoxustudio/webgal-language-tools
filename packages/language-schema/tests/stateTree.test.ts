@@ -173,9 +173,7 @@ describe("resolveState：取属性节点（而不是子项集合）", () => {
 
 	it("与 getState 的分工：getState 下钻取子项，resolveState 保留属性节点", () => {
 		const path = ["stage", "bgm"];
-		// getState 会在最后一段下钻到 value —— 补全需要的是它
 		expect(Object.keys(getState(path)!)).toContain("src");
-		// resolveState 停在属性节点上 —— hover 需要的是它
 		expect(resolveState(path)!.node.key).toBe("bgm");
 	});
 });

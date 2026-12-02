@@ -187,7 +187,6 @@ describe("computeInlayHints：匹配判据是「声明变量的指令」", () =>
 				name: "hp",
 				span: { start: 4, end: 6 },
 				line: 0,
-				// 伪造一个「非声明指令」产生的符号：旧实现会照样出提示
 				command: "say",
 				isGlobal: false,
 				isGetUserInput: false,

@@ -9,30 +9,12 @@ import {
 	WebGALKeywords
 } from "@webgal/language-schema";
 
-/**
- * 指令用法诊断：拼错命令名、拼错参数名、以及「分号之后的续行不会执行」。
- *
- * 设计约束（WebGAL 的语法本身就是宽松的）：
- * - **任何**无法识别的命令都会退化成对话，所以不能对「未知命令」一律报错，
- *   否则每一句 `角色A:你好;` 都会被标红。这里只报「看起来像某个已知命令」的写法：
- *   大小写不一致，或与已知命令只差 1 个字符且长度 ≥ 5。
- * - 同理，参数只报「像是某个已声明参数的拼写错误」，完全未知的参数交给引擎忽略。
- * - `say` 不检查参数：`-hold` 这类引擎接受但文档未收录的写法仍在使用。
- */
-
 const ASCII_IDENT = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 
 const GLOBAL_ARG_NAMES = new Set<string>(
 	globalArgs.map((arg) => String(arg.label))
 );
 
-/**
- * 任何命令上声明过的参数都算「引擎认识」。
- *
- * 例如 `changeFigure -center`（引擎接受但文档未收录）离 `-enter` 只差一个字符，
- * 只看单条命令的参数表会把它误判成拼写错误。真正的拼写错误（如 `-duraton`）
- * 不会出现在任何命令的参数表里。
- */
 const KNOWN_ARG_NAMES = new Set<string>(
 	Object.values(argsMap).map((arg) => String(arg.label))
 );
@@ -166,7 +148,6 @@ const collectCommandDiagnostics = (
 	if (isKnownCommand(raw)) {
 		return;
 	}
-	// 中文说话人、带空格的句子名等都不是「命令拼写错误」
 	if (!ASCII_IDENT.test(raw)) {
 		return;
 	}
@@ -195,7 +176,6 @@ const collectArgumentDiagnostics = (
 ): void => {
 	const command = statement.command.trim();
 	const declared = declaredArgsOf(command);
-	// 无文档命令（if / chooseLabel / setFilter）与 say 不做参数检查
 	if (declared === undefined || command === "say") {
 		return;
 	}
@@ -212,7 +192,6 @@ const collectArgumentDiagnostics = (
 		) {
 			continue;
 		}
-		// 只报「疑似拼错」：与已声明参数只差一个字符，或只是大小写不同
 		const nearest = suggestArgumentName(command, name);
 		if (nearest === undefined) {
 			continue;

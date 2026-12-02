@@ -3,15 +3,6 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-/**
- * `@webgal/language-schema` 的包边界。
- *
- * 这个包存在的意义就是「可以被任何宿主单独依赖，且不会把 core 拖进来」。
- * 一旦它开始 import `@webgal/*`，依赖方向就反了（core → schema 是唯一正确方向），
- * 一旦它 import 编辑器/Node 内置模块，浏览器/文档站就不能用它。
- * 两个都靠这里钉住。
- */
-
 const PACKAGE_ROOT = fileURLToPath(new URL("../", import.meta.url));
 
 const readText = (relative: string) =>
@@ -41,7 +32,6 @@ describe("language-schema 包边界", () => {
 				/^workspace:/
 			);
 		}
-		// 注释里可以提到 core（说明依赖方向），但代码里不许 import 它
 		expect(stripComments(readText("src/index.ts"))).not.toMatch(
 			/@webgal\//
 		);
@@ -67,7 +57,6 @@ describe("language-schema 包边界", () => {
 			dependencies?: Record<string, string>;
 		};
 		expect(Object.keys(pkg.exports)).toEqual(["."]);
-		// 运行期不该有任何第三方依赖
 		expect(pkg.dependencies ?? {}).toEqual({});
 	});
 

@@ -142,7 +142,6 @@ export const tokenizeWebgal = (
 			continue;
 		}
 
-		// 把紧随其后的续行并入本条语句（对齐官方 sceneTextPreProcess）
 		let lastLineIndex = lineIndex;
 		while (lastLineIndex + 1 < lineStarts.length) {
 			const next = lineRange(text, lineStarts, lastLineIndex + 1);
@@ -173,7 +172,6 @@ export const tokenizeWebgal = (
 			syntaxErrors: []
 		};
 
-		// 命令与内容的分界只在**首行**里找（续行不会另起命令）
 		const headDelimiter = findUnescapedAny(text, cursor, ":;", contentEnd);
 
 		if (headDelimiter.char === ":") {
@@ -209,7 +207,6 @@ export const tokenizeWebgal = (
 			statement.bodySpan = { start: cursor, end: commandEnd };
 			statement.body = text.slice(cursor, commandEnd);
 		} else {
-			// 首行既没有 `:` 也没有 `;`：可能是一条「无冒号语句」在续行里收尾
 			const terminator = findUnescaped(text, cursor, ";", logicalEnd);
 			statement.command = text.slice(cursor, contentEnd);
 			statement.commandSpan = { start: cursor, end: contentEnd };
@@ -221,8 +218,6 @@ export const tokenizeWebgal = (
 				statement.bodySpan = { start: cursor, end: terminator };
 				statement.body = text.slice(cursor, terminator);
 			} else {
-				// 与旧行为一致：没有分隔符也没有分号时，body 为空，
-				// 插值只从 commandSpan 收一次，避免同一处引用被记两遍。
 				statement.bodySpan = { start: contentEnd, end: contentEnd };
 				statement.body = "";
 				statement.syntaxErrors.push({

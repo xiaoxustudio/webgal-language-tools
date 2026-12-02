@@ -2,7 +2,6 @@ import jsBeautify from "js-beautify";
 import { isContinuationLine } from "../lexer";
 import { hasScriptInitializer } from "../variableCommands";
 
-/** 参数前多余空格的收敛（`a.png   -next` → `a.png -next`） */
 const extraSpaces = /(\s{2,}-\S+)/;
 
 /**
@@ -118,8 +117,6 @@ export function formatLine(
 		const leftPart = processedLine.substring(0, equalIndex);
 		const rightPart = processedLine.substring(equalIndex + 1);
 
-		// js-beautify 会把 JSON 对象拆成多行，直接把一条语句写坏；
-		// 含对象字面量时保持原样。
 		if (rightPart.includes("{")) {
 			return processedLine;
 		}

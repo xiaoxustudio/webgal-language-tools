@@ -8,13 +8,6 @@ import type {
 	VirtualFileSystemChangeListener
 } from "./vfs/types";
 
-/**
- * `@webgal/language-client/node`：基于 node:fs 的 `VirtualFileSystem`。
- *
- * 这里只做「客户端 VFS 的 Node 实现」。`FileAccessor`（core 的宿主契约）
- * 的 Node 适配器在 `@webgal/language-core/node` —— 两者不是同一层的东西：
- * 前者是 LSP 客户端侧的文件树，后者是 core 读盘用的字节通道。
- */
 export type NodeFileSystemOptions = {
 	root: string;
 	ignoreDirs?: string[];

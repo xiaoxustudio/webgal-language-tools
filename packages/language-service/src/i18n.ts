@@ -1,16 +1,5 @@
 import type { VariableValueType } from "@webgal/language-core";
 
-/**
- * InlayHint 等**用户可见文案**的本地化。
- *
- * 语言服务里大部分文案（诊断、悬停的说明）目前只有中文；但 InlayHint 的标签
- * 是紧贴在代码里的「`: number`」这种极短标记，跟着编辑器语言走才不会和
- * VS Code 界面语言打架，所以它是第一处做 i18n 的地方。
- *
- * locale 来自 LSP 的 `InitializeParams.locale`（VS Code 会发 `zh-cn` / `en`
- * 这类 BCP-47 标签）。这里只做「主语言」粒度：中文 / 英语，其余回退英语。
- */
-
 export type SupportedLocale = "zh-CN" | "en";
 
 const FALLBACK_LOCALE: SupportedLocale = "en";

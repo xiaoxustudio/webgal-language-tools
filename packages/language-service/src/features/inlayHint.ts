@@ -20,7 +20,6 @@ export interface InlayHintInput {
 	script: WebGalScript;
 	index: ScriptIndex;
 	showHint: IsShowHintMode;
-	/** 客户端 locale（LSP `InitializeParams.locale`）；省略时用英语 */
 	locale?: string;
 }
 

@@ -77,12 +77,10 @@ describe("表达式美化只作用于「位置参数带初值」的指令", () =
 	});
 
 	it("名字相近但不是声明指令时不动表达式", () => {
-		// 旧实现用 `startsWith("setVar")`，会把 setVarX 也美化
 		expect(formatLine("setVarX:a=1+2;")).toBe("setVarX: a=1+2;");
 	});
 
 	it("getUserInput 行内的 = 属于 flag，不会被当成表达式美化", () => {
-		// 回归：一旦误判，js-beautify 会把 -buttonText=y 拆成 `- buttonText = y`
 		expect(formatLine("getUserInput:name -title=x -buttonText=y;")).toBe(
 			"getUserInput: name -title=x -buttonText=y;"
 		);

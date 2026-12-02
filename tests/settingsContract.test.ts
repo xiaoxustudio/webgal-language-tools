@@ -7,21 +7,6 @@ import {
 	type WebGalSettings
 } from "@webgal/language-service";
 
-/**
- * 仓库级契约测试：**配置项只有一个真相**。
- *
- * 同一组开关散落在三处：扩展 `package.json`（用户看到的默认值）、
- * 服务端默认值、客户端回退值。历史上它们互相打架（UI 默认 500、
- * 服务端按 1000 截断），而且没人会发现。这里把三处钉在一起：
- *
- * - 默认值：`@webgal/language-service` 的 `DEFAULT_WEBGAL_SETTINGS`
- * - 枚举值：`IS_SHOW_HINT_MODES`
- * - 扩展 `package.json` 的 `contributes.configuration` 必须与上面一致
- *
- * 放在仓库根目录而不是某个包里，是因为它检验的是**跨包**一致性，
- * 归任何一个包都会变成那个包的跨包耦合（见之前的跨包测试问题）。
- */
-
 const EXTENSION_ROOT = fileURLToPath(
 	new URL("../extension/vscode-extension/", import.meta.url)
 );
@@ -130,7 +115,6 @@ describe("配置默认值的单一来源", () => {
 			"utf8"
 		);
 		expect(settingSource).toContain("DEFAULT_WEBGAL_SETTINGS");
-		// 不许再出现第二个 1000/500 之类的硬编码默认值
 		expect(settingSource).not.toMatch(/maxNumberOfProblems:\s*\d+/);
 	});
 });

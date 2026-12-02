@@ -1,16 +1,4 @@
 // @ts-nocheck
-/**
- * 从**已安装**的 `webgal-parser` 重新生成官方命令表快照。
- *
- * 用法：
- *   pnpm --filter @webgal/language-core gen:commands
- *   WEBGAL_PARSER_DIR=/path/to/webgal-parser pnpm --filter @webgal/language-core gen:commands
- *
- * 只重写 `tests/officialCommandTable.ts` 的命令 / 枚举 / next 列表与版本号；
- * `tests/officialCommandArgs.ts` 里的参数来自官方文档与引擎实现，不在这里生成。
- *
- * 安全策略：已安装版本比现有快照旧时**拒绝写入**（否则会把快照降级）。
- */
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -80,7 +68,6 @@ const readEnumMembers = (dir) => {
 	if (!body) {
 		return [];
 	}
-	// 枚举成员可能显式写值（`say = 0,`），也可能省略——都按顺序兜底
 	return body
 		.split(",")
 		.map((line) => line.trim())
@@ -172,7 +159,6 @@ const main = async () => {
 	);
 	emitList(
 		"OFFICIAL_ADD_NEXT_ARG_LIST",
-		// 这里保存的是**枚举成员名**，与测试里的 type → scriptString 映射约定一致
 		addNext.map((type) => {
 			const name =
 				members.find((member) => member.value === type)?.name ?? type;

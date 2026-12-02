@@ -1,13 +1,3 @@
-/**
- * 从 WebGAL 引擎源码生成状态类型的 d.ts 文本（纯函数，不碰文件系统）。
- *
- * 为什么是「声明切片」而不是重新打印类型：`gen.ts` 的属性描述取自**尾注释**
- * （`bgm: { ... } // 背景音乐`），引擎源码通篇如此。把声明原文连同注释、JSDoc
- * 一起搬过来，注释就自动保住了；用 checker 重新格式化会把它们丢掉。
- *
- * 只沿**类型引用**做可达性遍历（从 `IStageState` / `IUserData` 出发），
- * 产出一份自包含、可按源文件顺序 review 的最小 d.ts。
- */
 import ts from "typescript";
 import type { EngineSource } from "./engineSource";
 import {
@@ -68,7 +58,6 @@ const typeReferenceNamesOf = (node: ts.Node): ts.Node[] => {
 	const names: ts.Node[] = [];
 	const visit = (child: ts.Node) => {
 		if (ts.isTypeReferenceNode(child)) {
-			// `Array<X>` / `Record<K,V>`：登记被引用的名字，泛型实参继续往下走
 			names.push(child.typeName);
 			child.typeArguments?.forEach(visit);
 			return;
@@ -84,7 +73,6 @@ const typeReferenceNamesOf = (node: ts.Node): ts.Node[] => {
 	return names;
 };
 
-/** 语言内置 / 全局可用的名字：出现在 d.ts 里但不需要额外声明 */
 const GLOBAL_TYPE_NAMES = new Set([
 	"string",
 	"number",
@@ -222,11 +210,8 @@ export const generateEngineDts = (source: EngineSource): string => {
 		for (const referenceNode of typeReferenceNamesOf(node)) {
 			let symbol = checker.getSymbolAtLocation(referenceNode);
 			if (!symbol) {
-				// 关键字 / 泛型参数等，不是可搬运的声明
 				continue;
 			}
-			// 经 import 引入的类型，这里拿到的是 alias 符号（声明是 ImportSpecifier）；
-			// 必须解到真正的声明，否则会把 import 语句当成声明搬过去。
 			if (symbol.flags & ts.SymbolFlags.Alias) {
 				try {
 					symbol = checker.getAliasedSymbol(symbol);
@@ -272,7 +257,6 @@ export const generateEngineDts = (source: EngineSource): string => {
 			: comparePath(leftFile, rightFile);
 	});
 
-	// 同名不同声明在 d.ts 里会互相覆盖，宁可报错也不要静默生成错误数据
 	const byName = new Map<string, CollectedDeclaration>();
 	for (const declaration of declarations) {
 		const existing = byName.get(declaration.name);

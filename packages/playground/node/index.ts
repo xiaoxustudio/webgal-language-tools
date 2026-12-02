@@ -61,14 +61,6 @@ const getTreePayload = async (forceRefresh: boolean) => {
 	return { root: treeRootUri, tree: cachedTree };
 };
 
-/**
- * 语言服务器：直接调用库 API。
- *
- * 以前这里要先把 `--ws` / `--wsPort` / `--wsPath` 塞进 `process.argv`，
- * 再 `import "@webgal/language-server"` 触发它的顶层副作用 —— 因为那个
- * 入口既是库又是进程入口。现在进程入口独立为 `@webgal/language-server/cli`，
- * 库出口 `@webgal/language-server/node` 没有启动副作用。
- */
 void startWebSocketServer(
 	getWsOptions([`--wsPort=${lspPort}`, `--wsPath=${lspPath}`])
 );

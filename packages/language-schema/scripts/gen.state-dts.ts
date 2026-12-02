@@ -1,11 +1,3 @@
-/**
- * CLI：把引擎源码生成到 `scripts/index.d.ts`。
- *
- *   pnpm gen:state          # 生成并写盘
- *   pnpm gen:state --check  # 只比对（漂移检查），不一致退出码 1
- *
- * 生成逻辑见 `generateEngineDts.ts`；引擎定位见 `engineSource.ts`。
- */
 import { existsSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
