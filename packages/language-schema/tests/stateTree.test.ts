@@ -2,7 +2,12 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { generateStateTree } from "../scripts/gen";
-import { getState, stateTree, stripStateMeta } from "../src/state";
+import {
+	getState,
+	resolveState,
+	stateTree,
+	stripStateMeta
+} from "../src/state";
 import stateTreeGenerated from "../src/state.generated";
 
 describe("getState 路径语义", () => {
@@ -133,5 +138,44 @@ describe("生成物漂移守卫", () => {
 			typeDef.replace(/\n/g, "\r\n")
 		);
 		expect(crlf).toBe(lf);
+	});
+});
+
+describe("resolveState：取属性节点（而不是子项集合）", () => {
+	it("分支节点：拿到属性节点本身与子项", () => {
+		const resolved = resolveState(["stage", "bgm"]);
+		expect(resolved).toBeDefined();
+		expect(resolved!.node.key).toBe("bgm");
+		expect(Object.keys(resolved!.children ?? {})).toEqual([
+			"src",
+			"enter",
+			"volume"
+		]);
+	});
+
+	it("叶节点：只有节点、没有子项", () => {
+		const resolved = resolveState(["stage", "bgm", "volume"]);
+		expect(resolved!.node.key).toBe("volume");
+		expect(resolved!.node.type?.key).toBe("number");
+		expect(resolved!.children).toBeUndefined();
+	});
+
+	it("顶层接口：自身就是子项集合", () => {
+		const resolved = resolveState(["stage"]);
+		expect(resolved!.node.__WG$key).toBe("IStageState");
+		expect(Object.keys(resolved!.children ?? {})).toContain("bgm");
+	});
+
+	it("路径不存在 / 空路径返回 undefined", () => {
+		expect(resolveState(["stage", "nope"])).toBeUndefined();
+		expect(resolveState([])).toBeUndefined();
+	});
+
+	it("与 getState 的分工：getState 下钻取子项，resolveState 保留属性节点", () => {
+		const path = ["stage", "bgm"];
+		// getState 会在最后一段下钻到 value —— 补全需要的是它
+		expect(Object.keys(getState(path)!)).toContain("src");
+		// resolveState 停在属性节点上 —— hover 需要的是它
+		expect(resolveState(path)!.node.key).toBe("bgm");
 	});
 });

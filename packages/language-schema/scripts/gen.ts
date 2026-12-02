@@ -216,14 +216,13 @@ export function generateStateTree(
 				.substring(range.pos, range.end)
 				.trim();
 			const cleaned = fullComment
+				// 先去掉块注释的开头 `/**` 与结尾 `*/`：逐行处理时
+				// `*/` 会先被「去掉行首 *」吃掉一半，留下一个孤零零的 `/`
+				.replace(/\/\*\*?/, "")
+				.replace(/\*\/\s*$/, "")
 				.split("\n")
-				.map((line) => {
-					return line
-						.replace(/^\s*\/\*\*/, "")
-						.replace(/^\s*\*/, "")
-						.replace(/\*\/\s*$/, "")
-						.trim();
-				})
+				.map((line) => line.replace(/^\s*\*/, "").trim())
+				.filter((line) => line.length > 0)
 				.join("\n");
 			finalResult[name] = {
 				...finalResult[name],

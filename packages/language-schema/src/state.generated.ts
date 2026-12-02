@@ -4,7 +4,7 @@ import type { StateTree } from "./types";
 const stateTree: StateTree = {
 	IGameVar: {
 		__WG$key: "IGameVar",
-		__WG$description: "\n游戏内变量\n@interface IGameVar\n/"
+		__WG$description: "游戏内变量\n@interface IGameVar"
 	},
 	IChooseItem: {
 		key: {
@@ -35,7 +35,7 @@ const stateTree: StateTree = {
 			value: "boolean"
 		},
 		__WG$key: "IChooseItem",
-		__WG$description: "\n单个选项\n@interface IChooseItem\n/"
+		__WG$description: "单个选项\n@interface IChooseItem"
 	},
 	IEffect: {
 		target: {
@@ -57,7 +57,7 @@ const stateTree: StateTree = {
 			value: "@N:ITransform"
 		},
 		__WG$key: "IEffect",
-		__WG$description: "\n基本效果接口\n@interface IEffect\n/"
+		__WG$description: "基本效果接口\n@interface IEffect"
 	},
 	IStageAnimationSetting: {
 		target: {
@@ -436,7 +436,7 @@ const stateTree: StateTree = {
 			}
 		},
 		__WG$key: "IRunPerform",
-		__WG$description: "\n启动演出接口\n@interface IRunPerform\n/"
+		__WG$description: "启动演出接口\n@interface IRunPerform"
 	},
 	ILive2DMotion: {
 		target: {
@@ -650,7 +650,7 @@ const stateTree: StateTree = {
 			value: "@U:string | boolean | number"
 		},
 		__WG$key: "arg",
-		__WG$description: "\n单个参数接口\n@interface arg\n/"
+		__WG$description: "单个参数接口\n@interface arg"
 	},
 	IAsset: {
 		name: {
@@ -690,7 +690,7 @@ const stateTree: StateTree = {
 			value: "number"
 		},
 		__WG$key: "IAsset",
-		__WG$description: "\n资源接口\n@interface IAsset\n/"
+		__WG$description: "资源接口\n@interface IAsset"
 	},
 	ISentence: {
 		command: {
@@ -766,7 +766,7 @@ const stateTree: StateTree = {
 			value: "boolean"
 		},
 		__WG$key: "ISentence",
-		__WG$description: "\n单条语句接口\n@interface ISentence\n/"
+		__WG$description: "单条语句接口\n@interface ISentence"
 	},
 	BlinkParam: {
 		blinkInterval: {
@@ -848,7 +848,7 @@ const stateTree: StateTree = {
 	},
 	fileType: {
 		__WG$key: "fileType",
-		__WG$description: "\n内置资源类型的枚举\n/"
+		__WG$description: "内置资源类型的枚举"
 	},
 	IOptionData: {
 		volumeMain: {
@@ -987,7 +987,7 @@ const stateTree: StateTree = {
 			value: "boolean"
 		},
 		__WG$key: "IOptionData",
-		__WG$description: "\n@interface IOptionData 用户设置数据接口\n/"
+		__WG$description: "@interface IOptionData 用户设置数据接口"
 	},
 	IAppreciationAsset: {
 		name: {
@@ -1798,7 +1798,7 @@ const stateTree: StateTree = {
 			value: "@N:figureMetaData"
 		},
 		__WG$key: "IStageState",
-		__WG$description: "\n@interface IStageState 游戏舞台数据接口\n/"
+		__WG$description: "@interface IStageState 游戏舞台数据接口"
 	},
 	userData: {
 		scriptManagedGlobalVar: {
@@ -2011,7 +2011,7 @@ const stateTree: StateTree = {
 			value: "@R:Record<string, string>"
 		},
 		__WG$key: "IUserData",
-		__WG$description: "\n@interface IUserData 用户数据接口\n/"
+		__WG$description: "@interface IUserData 用户数据接口"
 	}
 };
 

@@ -104,9 +104,9 @@ describe("computeHover：参数文档", () => {
 			commandType: "changeBg"
 		});
 		expect(result?.kind).toBe("markdown");
-		expect(
-			(result as { markdown: string }).markdown
-		).toContain("### enter");
+		expect((result as { markdown: string }).markdown).toContain(
+			"### enter"
+		);
 	});
 
 	it("光标落在 flag 名字上时给出参数文档（AST 优先）", async () => {
@@ -320,6 +320,58 @@ describe("computeHover：图片预览", () => {
 			host: createHost({ background: [] })
 		});
 		expect(result).toBeUndefined();
+	});
+});
+
+describe("computeHover：状态树的「分支节点」", () => {
+	const hoverState = async (statement: string) => {
+		const text = `say:{${statement}};`;
+		const document = prepare(text);
+		const result = await hover(text.indexOf("$"), {
+			text,
+			script: document.script,
+			index: document.index,
+			commandType: "say"
+		});
+		expect(result?.kind).toBe("markdown");
+		return result?.kind === "markdown" ? result.markdown : "";
+	};
+
+	// 回归：`getState` 会在最后一段也下钻到 `.value`，hover 拿到子项集合，
+	// 于是 `description` 为 undefined，模板字符串直接打印出 "undefined"。
+	it("中间分支（$stage.bgm）：给出描述与子项，不出现 undefined", async () => {
+		const markdown = await hoverState("$stage.bgm");
+		expect(markdown).not.toContain("undefined");
+		expect(markdown).toContain("### $stage.bgm");
+		// 引擎里 ``// 背景音乐`` 写在对象内部（是 src 的前导注释），bgm 本身没有描述
+		expect(markdown).toContain("子项：src、enter、volume");
+	});
+
+	it("叶节点保持原有信息：类型 + 描述", async () => {
+		const markdown = await hoverState("$stage.bgm.volume");
+		expect(markdown).toContain("### $stage.bgm.volume");
+		expect(markdown).toContain("`number`");
+		expect(markdown).toContain("音量调整");
+	});
+
+	it("数组节点展示元素类型", async () => {
+		const markdown = await hoverState("$stage.freeFigure");
+		expect(markdown).not.toContain("undefined");
+		expect(markdown).toContain("Array<IFreeFigure>");
+	});
+
+	it("$userData 的中间分支同样不出现 undefined", async () => {
+		const markdown = await hoverState("$userData.optionData");
+		expect(markdown).not.toContain("undefined");
+		expect(markdown).toContain("### $userData.optionData");
+		expect(markdown).toMatch(/子项：|共 \d+ 个子项/);
+	});
+
+	it("顶层接口（$stage）给出接口说明与子项数量", async () => {
+		const markdown = await hoverState("$stage");
+		expect(markdown).not.toContain("undefined");
+		expect(markdown).toContain("### $stage");
+		expect(markdown).toMatch(/子项：|共 \d+ 个子项/);
 	});
 });
 
