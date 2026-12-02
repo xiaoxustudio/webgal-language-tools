@@ -7,7 +7,7 @@ export default defineConfig({
 	// - node   → Node 宿主的 FileAccessor 适配器，只在 Node 里可用
 	entry: ["src/index.ts", "src/syntax.ts", "src/node.ts"],
 	format: ["esm", "cjs"],
-	dts: true,
+	dts: { sourcemap: true },
 	outDir: "build",
 	fixedExtension: true,
 	deps: {

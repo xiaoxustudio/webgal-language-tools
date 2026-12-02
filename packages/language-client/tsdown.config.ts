@@ -9,7 +9,7 @@ export default defineConfig({
 		"src/themes.ts"
 	],
 	format: ["esm", "cjs"],
-	dts: true,
+	dts: { sourcemap: true },
 	outDir: "build",
 	fixedExtension: true,
 	deps: {

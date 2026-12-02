@@ -11,7 +11,7 @@ export default defineConfig({
 		utils: "src/utils/index.ts"
 	},
 	format: ["esm", "cjs"],
-	dts: true,
+	dts: { sourcemap: true },
 	outDir: "build",
 	fixedExtension: true,
 	deps: {
