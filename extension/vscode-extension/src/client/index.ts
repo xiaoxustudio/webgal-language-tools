@@ -79,6 +79,7 @@ export async function createClient(
 		showTip: (message: string) => client.info(message)
 	});
 
+
 	registerWebgalClientHandlers(client, handlers);
 
 	/**

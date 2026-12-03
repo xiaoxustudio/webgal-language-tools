@@ -25,7 +25,7 @@ describe("provideInlayHints：locale 透传", () => {
 			["setVar:hp=1;", "getUserInput:who -title=名字;"].join("\n")
 		);
 		const hints = await onInlayHint(() => "zh-cn")(index, script, CONFIG);
-		expect(hints.map((hint) => hint.label)).toEqual([": 数字", ": 字符串"]);
+		expect(hints.map((hint) => hint.label)).toEqual(["数字", "字符串"]);
 		expect(hints[0]).toMatchObject({
 			kind: 1,
 			paddingLeft: true,
@@ -37,7 +37,7 @@ describe("provideInlayHints：locale 透传", () => {
 	it("未提供 locale 时是英文", async () => {
 		const { index, script } = build("setVar:hp=1;");
 		const hints = await onInlayHint(() => undefined)(index, script, CONFIG);
-		expect(hints[0]!.label).toBe(": number");
+		expect(hints[0]!.label).toBe("number");
 	});
 
 	it("每次请求重新读取 locale（不在启动时冻结）", async () => {
@@ -46,10 +46,10 @@ describe("provideInlayHints：locale 透传", () => {
 		const { index, script } = build("setVar:hp=1;");
 
 		expect((await handler(index, script, CONFIG))[0]!.label).toBe(
-			": number"
+			"number"
 		);
 		locale = "zh-cn";
-		expect((await handler(index, script, CONFIG))[0]!.label).toBe(": 数字");
+		expect((await handler(index, script, CONFIG))[0]!.label).toBe("数字");
 	});
 
 	it("没有 index / script 时返回空数组", async () => {

@@ -78,7 +78,7 @@ export const computeInlayHints = (
 					symbol.span,
 					showHint
 				),
-				label: `: ${variableTypeLabel(symbol.inferredType, locale)}`,
+				label: `${variableTypeLabel(symbol.inferredType, locale)}`,
 				kind: KIND_TYPE,
 				paddingLeft: showHint === "变量名后" || showHint === "最后面",
 				paddingRight: showHint === "最前面" || showHint === "变量名前"

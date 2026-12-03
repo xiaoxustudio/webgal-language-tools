@@ -72,10 +72,14 @@ export const computeHover = async (
 				host: input.host
 			});
 			if (resolvedPath && isImageFile(resolvedPath)) {
+				const lineStart = lineStarts[candidate.line] ?? 0;
 				return {
 					kind: "image-preview",
 					path: resolvedPath,
-					span: { start: candidate.start, end: candidate.end }
+					span: {
+						start: lineStart + candidate.start,
+						end: lineStart + candidate.end
+					}
 				};
 			}
 		}

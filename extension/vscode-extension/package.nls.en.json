@@ -6,6 +6,7 @@
   "extension.RunLineScript": "(webgal) Run to Current Line",
   "extension.initFmtConfig": "(webgal) Initialize Format Config",
   "extension.restartLspServer": "(webgal) Restart Language Server",
+  "extension.diagnoseHover": "(webgal) Diagnose Image Preview (Hover)",
   "webgal for vscode": "WebGal Tools",
   "Webgal Debug": "WebGal Debug",
   "debugger.program.description": "Scene to debug (filename only, no path): filename.extension",

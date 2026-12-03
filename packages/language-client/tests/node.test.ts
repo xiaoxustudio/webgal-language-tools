@@ -43,6 +43,7 @@ describe("createNodeFileSystem：目录与文件", () => {
 		);
 	});
 
+
 	it("readDirectory 懒加载并列出子项", async () => {
 		const vfs = createNodeFileSystem({ root });
 		const top = await vfs.readDirectory(root);

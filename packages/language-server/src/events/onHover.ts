@@ -52,10 +52,7 @@ export default function (host: WebGalHost) {
 
 		const value =
 			result.kind === "image-preview"
-				? buildImagePreviewMarkdown(
-						URI.file(result.path).toString(),
-						result.path
-					)
+				? buildImagePreviewMarkdown(URI.file(result.path).toString())
 				: result.markdown;
 		const hover: Hover = {
 			contents: { kind: MarkupKind.Markdown, value } as MarkupContent

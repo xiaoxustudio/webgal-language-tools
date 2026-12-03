@@ -39,7 +39,7 @@ describe("computeInlayHints", () => {
 		expect(hints).toHaveLength(2);
 		const [hp] = hints;
 		expect(TEXT.slice(hp!.offset - 2, hp!.offset)).toBe("hp");
-		expect(hp!.label).toBe(": number");
+		expect(hp!.label).toBe("number");
 		expect(hp!.paddingLeft).toBe(true);
 		expect(hp!.paddingRight).toBe(false);
 	});
@@ -85,8 +85,8 @@ describe("computeInlayHints", () => {
 			showHint: "变量名后"
 		});
 		expect(hints.map((hint) => hint.label)).toEqual([
-			": number",
-			": string"
+			"number",
+			"string"
 		]);
 	});
 
@@ -119,27 +119,27 @@ describe("computeInlayHints：标签跟随 locale", () => {
 	};
 
 	it("zh-cn → 中文标签", () => {
-		expect(labels("zh-cn")).toEqual([": 数字", ": 字符串", ": 布尔值"]);
+		expect(labels("zh-cn")).toEqual(["数字", "字符串", "布尔值"]);
 	});
 
 	it("zh 的各种写法都归到中文", () => {
 		for (const locale of ["zh", "zh-CN", "zh_CN", "zh-Hans"]) {
-			expect(labels(locale)[0]).toBe(": 数字");
+			expect(labels(locale)[0]).toBe("数字");
 		}
 	});
 
 	it("en / 未提供（历史行为）→ 英文标签", () => {
 		for (const locale of ["en", "en-US", undefined] as const) {
 			expect(labels(locale)).toEqual([
-				": number",
-				": string",
-				": boolean"
+				"number",
+				"string",
+				"boolean"
 			]);
 		}
 	});
 
 	it("暂不支持的语言回退英语", () => {
-		expect(labels("ja")[0]).toBe(": number");
+		expect(labels("ja")[0]).toBe("number");
 	});
 });
 
@@ -154,8 +154,8 @@ describe("computeInlayHints：匹配判据是「声明变量的指令」", () =>
 			showHint: "变量名后"
 		});
 		expect(hints.map((hint) => hint.label)).toEqual([
-			": number",
-			": string"
+			"number",
+			"string"
 		]);
 	});
 
@@ -169,14 +169,14 @@ describe("computeInlayHints：匹配判据是「声明变量的指令」", () =>
 			showHint: "变量名后",
 			locale: "zh-cn"
 		});
-		expect(zh.map((hint) => hint.label)).toEqual([": 未知"]);
+		expect(zh.map((hint) => hint.label)).toEqual(["未知"]);
 
 		const en = computeInlayHints({
 			script: document.script,
 			index: document.index,
 			showHint: "变量名后"
 		});
-		expect(en.map((hint) => hint.label)).toEqual([": unknown"]);
+		expect(en.map((hint) => hint.label)).toEqual(["unknown"]);
 	});
 
 	it("来源指令不在声明表里的符号不产生提示", () => {

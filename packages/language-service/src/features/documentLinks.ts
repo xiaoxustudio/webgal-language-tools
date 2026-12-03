@@ -13,14 +13,9 @@ export const isImageFile = (path: string): boolean =>
 
 /**
  * 构建图片预览 Markdown。
- *
- * `fileUri` 是宿主侧的 URI 形式（`vscode` 的图片预览靠它取内容），
- * `filePath` 是给人看的真实路径。
  */
-export const buildImagePreviewMarkdown = (
-	fileUri: string,
-	filePath: string
-): string => `![Preview](${fileUri}|height=200)\n\n${filePath}`;
+export const buildImagePreviewMarkdown = (fileUri: string): string =>
+	`![Preview](${fileUri}|height=200)`;
 
 /**
  * 把一个「命令 + 文件名」候选解析成宿主侧的绝对路径。

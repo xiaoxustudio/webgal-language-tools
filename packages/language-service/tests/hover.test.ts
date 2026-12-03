@@ -296,6 +296,31 @@ describe("computeHover：图片预览", () => {
 		});
 	});
 
+	it("图片在后续行时 span 用文档绝对偏移（不是列号）", async () => {
+		const multiLine = ["label:start;", "changeBg:bg.webp;"].join("\n");
+		const document = prepare(multiLine);
+		const candidatesOnLine1: DocumentLinkCandidate[] = [
+			{
+				line: 1,
+				start: "changeBg:".length,
+				end: "changeBg:bg.webp".length,
+				text: "bg.webp",
+				command: "changeBg"
+			}
+		];
+		const result = await hover(multiLine.indexOf("bg.webp") + 2, {
+			text: multiLine,
+			script: document.script,
+			index: document.index,
+			commandType: "changeBg",
+			candidates: candidatesOnLine1
+		});
+		expect(result?.kind).toBe("image-preview");
+		expect(
+			multiLine.slice(result!.span!.start, result!.span!.end)
+		).toBe("bg.webp");
+	});
+
 	it("关闭图片预览时跳过这一支（回落到参数/命令文档）", async () => {
 		const document = prepare(text);
 		const result = await hover(text.indexOf("bg.webp") + 2, {

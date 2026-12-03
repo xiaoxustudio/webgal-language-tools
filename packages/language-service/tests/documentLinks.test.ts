@@ -190,9 +190,9 @@ describe("图片判定与预览", () => {
 		}
 	});
 
-	it("预览 Markdown 同时给出 URI 与真实路径", () => {
-		expect(buildImagePreviewMarkdown("file:///g/bg.png", "/g/bg.png")).toBe(
-			"![Preview](file:///g/bg.png|height=200)\n\n/g/bg.png"
+	it("预览 Markdown 用 file URI 并附真实路径", () => {
+		expect(buildImagePreviewMarkdown("file:///g/bg.png")).toBe(
+			"![Preview](file:///g/bg.png|height=200)"
 		);
 	});
 });

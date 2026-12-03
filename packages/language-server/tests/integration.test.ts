@@ -258,6 +258,30 @@ describe("进程入口：真实 server + 假客户端", () => {
 		expect(values.join("\n")).toContain("changeBg:testBG03.jpg");
 	});
 
+	it("hover：图片路径返回 file URI 预览（不被 100k 截断）", async () => {
+		const result = await client.sendRequest<Hover | null>(
+			"textDocument/hover",
+			{
+				textDocument: { uri: MAIN_URI.toString() },
+				position: { line: 1, character: 12 }
+			}
+		);
+		expect(result).toBeTruthy();
+		const hover = result!.contents;
+		const value = Array.isArray(hover)
+			? hover
+					.map((part) =>
+						typeof part === "string" ? part : part.value
+					)
+					.join("\n")
+			: typeof hover === "string"
+				? hover
+				: hover.value;
+		expect(value).toContain("![Preview](file://");
+		expect(value).toContain("bg.webp");
+		expect(value.length).toBeLessThan(100_000);
+	});
+
 	it("definition：jumpLabel 跳到同文件 label", async () => {
 		const result = await client.sendRequest<
 			LocationLink[] | Location | Location[] | null
@@ -324,9 +348,9 @@ describe("进程入口：真实 server + 假客户端", () => {
 			}
 		);
 		expect(result.map((hint) => hint.label)).toEqual([
-			": 数字",
-			": 字符串",
-			": 未知"
+			"数字",
+			"字符串",
+			"未知"
 		]);
 		expect(result[0]).toMatchObject({
 			position: { line: 0, character: 9 },
