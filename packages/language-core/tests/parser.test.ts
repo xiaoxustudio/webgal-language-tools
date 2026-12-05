@@ -195,6 +195,22 @@ describe("派生分析", () => {
 		expect(links.map((l) => l.text)).toEqual(["bg.webp", "a.mp3"]);
 	});
 
+	it("documentLinks：多级资源路径整体识别（支持两种路径分隔符）", () => {
+		const paths = [
+			"figure/1/closed_eyes.png",
+			String.raw`figure\1\closed_eyes.png`
+		];
+		const text = paths
+			.map((path) => `changeFigure:${path};`)
+			.join("\n");
+		const links = scriptToDocumentLinks(parseWebgalScript(text));
+
+		expect(links.map((link) => link.text)).toEqual(paths);
+		expect(links.map((link) => [link.start, link.end])).toEqual(
+			paths.map((path) => [13, 13 + path.length])
+		);
+	});
+
 	it("documentLinks：插值与数字不是链接", () => {
 		const links = scriptToDocumentLinks(
 			parseWebgalScript("changeBg:{bg};\nbgm:a.mp3 -enter=3000;\n")
