@@ -30,8 +30,9 @@ const RESOURCE_EXT_PATTERN = new RegExp(
 	"g"
 );
 
+const RESOURCE_PATH_SEGMENT = String.raw`[^\\/:*?"<>|\s]+`;
 const RESOURCE_NAME = new RegExp(
-	String.raw`^[^\\/:*?"<>|\s]+\.(?:${RESOURCE_EXT})$`,
+	String.raw`^(?:${RESOURCE_PATH_SEGMENT}[\\/])*${RESOURCE_PATH_SEGMENT}\.(?:${RESOURCE_EXT})$`,
 	"i"
 );
 const looksLikeResource = (text: string) => RESOURCE_NAME.test(text);
