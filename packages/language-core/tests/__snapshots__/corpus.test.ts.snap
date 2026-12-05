@@ -139,8 +139,8 @@ exports[`文档链接快照 > demo_animation.txt 1`] = `
     "command": "changeFigure",
     "end": 30,
     "line": 6,
-    "start": 15,
-    "text": "open_mouth.webp",
+    "start": 13,
+    "text": "1/open_mouth.webp",
   },
   {
     "command": "changeFigure",
@@ -181,8 +181,8 @@ exports[`文档链接快照 > demo_animation.txt 1`] = `
     "command": "changeFigure",
     "end": 30,
     "line": 9,
-    "start": 15,
-    "text": "open_mouth.webp",
+    "start": 13,
+    "text": "2/open_mouth.webp",
   },
   {
     "command": "changeFigure",
@@ -223,8 +223,8 @@ exports[`文档链接快照 > demo_animation.txt 1`] = `
     "command": "changeFigure",
     "end": 30,
     "line": 12,
-    "start": 15,
-    "text": "open_mouth.webp",
+    "start": 13,
+    "text": "3/open_mouth.webp",
   },
   {
     "command": "changeFigure",
